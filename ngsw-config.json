@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "navigationRequestStrategy": "freshness",
+  "assetGroups": [
+    {
+      "name": "application",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/index.csr.html",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/*.js",
+          "/polices/*.woff2",
+          "/logos/*.svg",
+          "/favicon.svg"
+        ]
+      }
+    },
+    {
+      "name": "images",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/icons/*.png"]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "catalogue",
+      "urls": [
+        "/api/v1/quartiers",
+        "/api/v1/taux",
+        "/api/v1/parametres",
+        "/api/v1/logements",
+        "/api/v1/logements/*"
+      ],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 60,
+        "maxAge": "7d",
+        "timeout": "8s"
+      }
+    },
+    {
+      "name": "photos",
+      "urls": ["/medias/**/*.webp"],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 150,
+        "maxAge": "30d"
+      }
+    }
+  ]
+}

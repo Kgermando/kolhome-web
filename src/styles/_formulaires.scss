@@ -1,0 +1,81 @@
+.saisie {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--espace-4);
+  border: 1px solid var(--trait-champ);
+  border-radius: 12px;
+  background: var(--surface-carte);
+  color: var(--encre);
+  // 16 px au moins : en dessous, l'iPhone zoome sur le champ.
+  font: 400 1rem/1.5rem var(--font-texte);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    border-color: var(--encre);
+  }
+  &:focus-visible {
+    outline: none;
+    border-color: var(--or-fonce);
+    box-shadow: 0 0 0 3px rgb(242 107 29 / 35%);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--alerte);
+  }
+}
+// Flèche maison : la flèche du système change d'un téléphone à l'autre.
+select.saisie {
+  appearance: none;
+  padding-inline-end: var(--espace-12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2314202c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--espace-4) center;
+  cursor: pointer;
+}
+textarea.saisie {
+  padding-block: var(--espace-3);
+}
+.formulaire {
+  display: grid;
+  gap: var(--espace-4);
+  max-width: 440px;
+}
+.alerte {
+  color: var(--alerte);
+  font-weight: 600;
+}
+.page-client {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-6);
+  max-width: 760px;
+  padding-block: var(--espace-6) var(--espace-12);
+}
+.encadre {
+  display: grid;
+  gap: var(--espace-3);
+  padding: var(--espace-4);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-md);
+}
+.lignes {
+  display: grid;
+  gap: var(--espace-2);
+  margin: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espace-4);
+  }
+  dt {
+    color: var(--encre-douce);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+}

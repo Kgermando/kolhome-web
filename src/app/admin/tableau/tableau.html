@@ -1,0 +1,68 @@
+<div class="page-gestion">
+  <h1 i18n="@@admin.tableau.bonjour" class="titre-1">Bonjour</h1>
+  @if (tableau.hasValue()) {
+    @let t = tableau.value();
+    <section class="section" aria-labelledby="titre-faire">
+      <h2 i18n="@@admin.tableau.faire" id="titre-faire" class="titre-3">À faire</h2>
+      <ul class="tuiles">
+        @for (x of taches(); track x.lien + x.libelle) {
+          <li i18n="@@admin.tableau.0-routerlink-x-lien">
+            <a
+              class="tuile"
+              [class.a-faire]="x.nombre > 0"
+              [routerLink]="x.lien"
+              [queryParams]="x.parametres"
+            >
+              <strong>{{ x.nombre }}</strong>
+              <span>{{ x.libelle }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="titre-arrivees">
+      <h2 i18n="@@admin.tableau.arrivees-aujourd-hui-demain" id="titre-arrivees" class="titre-3">
+        Arrivées aujourd'hui et demain
+      </h2>
+      @for (a of t.arrivees; track a.reservationId) {
+        <article class="carte">
+          <p>
+            <strong>{{ a.arrivee | date: 'EEEE d MMMM' }}</strong> · {{ a.logement }}
+          </p>
+          <p i18n="@@admin.tableau.pers">{{ a.client }} · {{ a.personnes }} pers.</p>
+          <div i18n="@@admin.tableau.appeler-voir-reservation" class="actions">
+            <a [href]="'tel:' + a.telephone">Appeler {{ a.telephone }}</a>
+            <a [routerLink]="['/admin/reservations', a.reservationId]">Voir la réservation</a>
+          </div>
+        </article>
+      } @empty {
+        <p i18n="@@admin.tableau.aucune-arrivee-prevue" class="doux">Aucune arrivée prévue.</p>
+      }
+    </section>
+
+    <section class="section" aria-labelledby="titre-mois">
+      <h2 i18n="@@admin.tableau.mois-ci" id="titre-mois" class="titre-3">Ce mois-ci</h2>
+      <ul class="tuiles">
+        <li i18n="@@admin.tableau.recus-clients" class="tuile">
+          <strong>{{ t.encaisseMoisCents | dollars }}</strong><span>reçus des clients</span>
+        </li>
+        <li i18n="@@admin.tableau.commission-sejours-mois" class="tuile">
+          <strong>{{ t.commissionMoisCents | dollars }}</strong><span
+            >de commission (séjours du mois)</span
+          >
+        </li>
+        <li i18n="@@admin.tableau.sejours-confirmes" class="tuile">
+          <strong>{{ t.sejoursMois }}</strong><span>séjours confirmés</span>
+        </li>
+        <li i18n="@@admin.tableau.logements-ligne" class="tuile">
+          <strong>{{ t.logementsPublies }}</strong><span>logements en ligne</span>
+        </li>
+      </ul>
+    </section>
+  } @else if (tableau.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@admin.tableau.chargement" role="status">Chargement…</p>
+  }
+</div>

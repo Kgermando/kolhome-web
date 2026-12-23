@@ -1,0 +1,105 @@
+@let r = resultat();
+@if (r.etat === 'ok') {
+  <div class="conteneur page-client">
+    <app-fil-ariane [etapes]="ariane()" />
+    <h1 class="titre-2" [attr.lang]="r.valeur.langueTexte">{{ r.valeur.nom }}</h1>
+
+    <section class="bloc">
+      <h2 class="titre-3" i18n="@@reserver.dates">Choisissez vos dates</h2>
+      @if (datesPrises.error(); as e) {
+        <p class="alerte" role="alert">{{ messageErreur(e) }}</p>
+      } @else {
+        <app-calendrier [occupees]="datesPrises.value()" [(arrivee)]="debut" [(depart)]="fin" />
+      }
+      <p class="petit" aria-live="polite">
+        @if (debut() && fin()) {
+          <ng-container i18n="@@reserver.sejour"
+            >Du {{ debut() | date: 'd MMMM y' }} au {{ fin() | date: 'd MMMM y' }}</ng-container
+          >
+        } @else if (debut()) {
+          <ng-container i18n="@@reserver.choisir-depart"
+            >Choisissez le jour du départ.</ng-container
+          >
+        } @else {
+          <ng-container i18n="@@reserver.choisir-arrivee"
+            >Choisissez le jour de l'arrivée.</ng-container
+          >
+        }
+      </p>
+    </section>
+
+    <app-champ
+      class="voyageurs"
+      pour="voyageurs"
+      libelle="Nombre de personnes"
+      i18n-libelle="@@reserver.personnes"
+    >
+      <select
+        id="voyageurs"
+        class="saisie"
+        aria-describedby="voyageurs-note"
+        (change)="choisirVoyageurs($event)"
+      >
+        @for (n of capacites(); track n) {
+          <option [value]="n" [selected]="n === voyageurs()">{{ personnes(n) }}</option>
+        }
+      </select>
+    </app-champ>
+
+    @if (devis.hasValue()) {
+      @let d = devis.value();
+      <section class="encadre">
+        <h2 class="titre-3" i18n="@@reserver.prix">Prix de votre séjour</h2>
+        <dl class="lignes">
+          <div>
+            <dt i18n="@@reserver.nuits">Nuits</dt>
+            <dd>{{ d.nuits }}</dd>
+          </div>
+          <div>
+            <dt i18n="@@reserver.total">Total</dt>
+            <dd>{{ d.total | montant }}</dd>
+          </div>
+          @if (d.solde.cents > 0) {
+            <div>
+              <dt i18n="@@reserver.maintenant">À payer maintenant</dt>
+              <dd>{{ d.acompte | montant }}</dd>
+            </div>
+            <div>
+              <dt i18n="@@reserver.solde">
+                À payer au plus tard le {{ d.soldeAvant | date: 'd MMMM' }}
+              </dt>
+              <dd>{{ d.solde | montant }}</dd>
+            </div>
+          }
+        </dl>
+        @if (d.jourTaux; as jour) {
+          <p class="petit" i18n="@@reserver.francs">
+            Soit {{ d.total | montant: 'CDF' }} au total, au taux BCC du
+            {{ jour | date: 'dd/MM/yyyy' }}. Vous pouvez payer en dollars ou en francs.
+          </p>
+        }
+      </section>
+      @if (parametres.hasValue()) {
+        <app-conditions-annulation [reglages]="parametres.value().reglages" />
+      }
+    } @else if (devis.error(); as e) {
+      <p class="alerte" role="alert">{{ messageErreur(e) }}</p>
+    }
+
+    @if (erreur()) {
+      <p class="alerte" role="alert">{{ erreur() }}</p>
+    }
+    <button
+      appBouton
+      variante="principal"
+      type="button"
+      [disabled]="!devis.hasValue() || envoi()"
+      (click)="reserver()"
+      i18n="@@reserver.bouton"
+    >
+      Réserver
+    </button>
+  </div>
+} @else {
+  <app-etat-page [etat]="r.etat" />
+}

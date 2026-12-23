@@ -1,0 +1,118 @@
+<p i18n="@@admin.versements.sejour-proprietaire-quand-client" class="note">
+  Un séjour est dû au propriétaire quand le client est arrivé et a tout payé. Envoyez la somme par
+  mobile money, puis notez la référence ici.
+</p>
+<p class="reussite" role="status">{{ action.message() }}</p>
+<p class="alerte" role="alert">{{ action.erreur() }}</p>
+<section class="section" aria-labelledby="titre-a-verser">
+  <h2 i18n="@@admin.versements.verser" id="titre-a-verser" class="titre-3">À verser</h2>
+  @if (aFaire.hasValue()) {
+    <ul class="cartes">
+      @for (a of aFaire.value(); track a.proprietaire.id) {
+        <li class="carte">
+          <p class="montant">{{ a.montantCents | dollars }}</p>
+          <p i18n="@@admin.versements.sejour">
+            {{ a.proprietaire.nom }} · {{ a.reservations }} séjour(s)
+          </p>
+          <p class="petit">
+            <a [href]="'tel:' + a.proprietaire.telephone">{{ a.proprietaire.telephone }}</a>
+          </p>
+          @if (ouvert() === a.proprietaire.id) {
+            <label
+              i18n="@@admin.versements.operateur-utilise"
+              class="petit"
+              [for]="'op-' + a.proprietaire.id"
+              >Opérateur utilisé</label
+            >
+            <select
+              class="saisie"
+              [id]="'op-' + a.proprietaire.id"
+              (change)="lire('operateur', $event)"
+            >
+              @for (o of operateurs; track o[0]) {
+                <option [value]="o[0]" [selected]="o[0] === operateur()">{{ o[1] }}</option>
+              }
+            </select>
+            <label
+              i18n="@@admin.versements.reference-transaction"
+              class="petit"
+              [for]="'ref-' + a.proprietaire.id"
+              >Référence de la transaction</label
+            >
+            <input
+              class="saisie"
+              type="text"
+              autocapitalize="characters"
+              spellcheck="false"
+              [id]="'ref-' + a.proprietaire.id"
+              (input)="lire('reference', $event)"
+            />
+            <div class="actions">
+              <button
+                i18n="@@admin.versements.enregistrer-versement"
+                appBouton
+                type="button"
+                [disabled]="action.enCours()"
+                (click)="enregistrer(a)"
+              >
+                Enregistrer le versement
+              </button>
+              <button
+                i18n="@@admin.versements.annuler"
+                appBouton
+                variante="contour"
+                type="button"
+                (click)="ouvert.set('')"
+              >
+                Annuler
+              </button>
+            </div>
+          } @else {
+            <button
+              i18n="@@admin.versements.j-ai-envoye-argent"
+              appBouton
+              variante="contour"
+              type="button"
+              (click)="ouvert.set(a.proprietaire.id)"
+            >
+              J'ai envoyé l'argent
+            </button>
+          }
+        </li>
+      } @empty {
+        <li i18n="@@admin.versements.rien-verser-instant" class="doux">
+          Rien à verser pour l'instant.
+        </li>
+      }
+    </ul>
+  } @else if (aFaire.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  }
+</section>
+<section class="section" aria-labelledby="titre-verses">
+  <h2 i18n="@@admin.versements.derniers-versements" id="titre-verses" class="titre-3">
+    Derniers versements
+  </h2>
+  @if (faits.hasValue()) {
+    <ul class="cartes">
+      @for (v of faits.value(); track v.id) {
+        <li class="carte">
+          <p>
+            <strong>{{ v.montantCents | dollars }}</strong> à {{ v.proprietaire }}
+          </p>
+          <p i18n="@@admin.versements.sejour-2" class="petit doux">
+            {{ v.creeLe | date: 'd MMM y' }} · {{ v.operateur }} ·
+            <span class="code">{{ v.reference }}</span> · {{ v.reservations }} séjour(s)
+          </p>
+          <p i18n="@@admin.versements.releve-pdf" class="petit">
+            <a [href]="'/api/v1/admin/reversements/' + v.id + '/releve.pdf'" download
+              >Relevé (PDF)</a
+            >
+          </p>
+        </li>
+      } @empty {
+        <li i18n="@@admin.versements.aucun-versement" class="doux">Aucun versement.</li>
+      }
+    </ul>
+  }
+</section>

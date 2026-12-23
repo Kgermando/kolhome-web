@@ -1,0 +1,104 @@
+.page {
+  display: grid;
+  gap: var(--espace-8);
+  padding-block: var(--espace-6) var(--espace-12);
+}
+header {
+  display: grid;
+  gap: var(--espace-3);
+  max-width: 44rem;
+}
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--espace-6);
+}
+.carte {
+  display: grid;
+  gap: var(--espace-3);
+  align-content: start;
+  justify-items: start;
+  padding: var(--espace-6);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-lg);
+  background: var(--surface-carte);
+  box-shadow: 0 8px 24px rgb(20 32 44 / 6%);
+
+  p {
+    color: var(--encre-douce);
+  }
+}
+.pastille {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--or-pale);
+  color: var(--or-texte);
+  font-size: 1.25rem;
+}
+.numero {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--encre);
+  font-weight: 600;
+}
+.faq {
+  display: grid;
+  gap: var(--espace-3);
+  max-width: 48rem;
+
+  h2 {
+    margin-bottom: var(--espace-2);
+  }
+}
+details {
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  background: var(--surface-carte);
+
+  > :not(summary) {
+    margin: 0 var(--espace-4) var(--espace-4);
+    color: var(--encre-douce);
+  }
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  min-height: 56px;
+  padding: var(--espace-3) var(--espace-4);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &::after {
+    content: '+';
+    color: var(--or-texte);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+details[open] summary::after {
+  content: '−';
+}
+.operateurs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+
+  li {
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-pilule);
+    background: var(--sable);
+    color: var(--encre);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}

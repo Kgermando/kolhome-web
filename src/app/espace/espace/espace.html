@@ -1,0 +1,21 @@
+<div class="conteneur espace">
+  <nav [attr.aria-label]="titre()">
+    <p class="nom">{{ titre() }}</p>
+    <ul>
+      @for (l of liens(); track l.chemin) {
+        <li>
+          <a
+            [routerLink]="l.chemin"
+            routerLinkActive="actif"
+            [routerLinkActiveOptions]="{ exact: !!l.exact }"
+            ariaCurrentWhenActive="page"
+          >
+            <app-icone [nom]="l.icone" />
+            <span>{{ l.libelle }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <div class="contenu"><router-outlet /></div>
+</div>

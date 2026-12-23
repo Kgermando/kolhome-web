@@ -1,0 +1,225 @@
+<div class="page-gestion">
+  <p i18n="@@admin.logement.tous-logements" class="petit">
+    <a routerLink="/admin/logements">Tous les logements</a>
+  </p>
+  @if (ressource.hasValue()) {
+    @let a = ressource.value();
+    <header class="section">
+      <h1 class="titre-2">{{ a.nom }}</h1>
+      <p><app-statut-annonce [statut]="a.statut" /></p>
+      <p class="petit">
+        {{ a.proprietaire.nom }} ·
+        <a [href]="'tel:' + a.proprietaire.telephone">{{ a.proprietaire.telephone }}</a>
+      </p>
+      @if (a.statut === 'publie') {
+        <p i18n="@@admin.logement.voir-page-publique" class="petit">
+          <a [routerLink]="['/logement', a.slug]">Voir la page publique</a>
+        </p>
+      }
+    </header>
+
+    <p class="reussite" role="status">{{ action.message() }}</p>
+    <p class="alerte" role="alert">{{ action.erreur() }}</p>
+
+    <section class="section encadre" aria-labelledby="titre-publication">
+      <h2 i18n="@@admin.logement.publication" id="titre-publication" class="titre-3">
+        Publication
+      </h2>
+      @if (a.exemple) {
+        <p i18n="@@admin.logement.annonce-exemple-jamais-verifiee" class="note">
+          Annonce d'exemple : jamais vérifiée, jamais montrée en production.
+        </p>
+      }
+
+      @if (!admin()) {
+        <p class="note">
+          @if (a.commissionBps) {
+            <span i18n="@@admin.logement.commission-fixee"
+              >Commission : {{ pourcentage(a.commissionBps) }}.</span
+            >
+          } @else {
+            <span i18n="@@admin.logement.commission-pas-fixee">Commission : pas encore fixée.</span>
+          }
+          <span i18n="@@admin.logement.commission-decidee-admin"
+            >La commission et la publication sont décidées par l'admin.</span
+          >
+        </p>
+      } @else {
+        <div class="ligne">
+          <label i18n="@@admin.logement.commission-15-18" for="commission"
+            >Commission (de 15 à 18 %)</label
+          >
+          <div class="actions">
+            <input
+              id="commission"
+              class="saisie court"
+              type="number"
+              inputmode="decimal"
+              min="15"
+              max="18"
+              step="0.5"
+              [value]="commission()"
+              (input)="lire('commission', $event)"
+            />
+            <button
+              i18n="@@admin.logement.enregistrer"
+              appBouton
+              variante="contour"
+              type="button"
+              [disabled]="action.enCours()"
+              (click)="fixerCommission()"
+            >
+              Enregistrer
+            </button>
+          </div>
+          @if (a.commissionBps; as bps) {
+            <p i18n="@@admin.logement.actuelle-proprietaire-recoit" class="petit doux">
+              Actuelle : {{ pourcentage(bps) }}. Sur {{ a.prixNuitCents | dollars }}, le
+              propriétaire reçoit
+              {{ a.prixNuitCents - Math.round((a.prixNuitCents * bps) / 10000) | dollars }}.
+            </p>
+          } @else {
+            <p i18n="@@admin.logement.pas-encore-commission-publication" class="petit alerte">
+              Pas encore de commission : publication impossible.
+            </p>
+          }
+        </div>
+      }
+
+      @if (!a.exemple) {
+        <div class="ligne">
+          @if (a.verifie) {
+            <p i18n="@@admin.logement.badge-donne" class="reussite">
+              Badge « Vérifié par KolHome » donné.
+            </p>
+            @if (a.statut !== 'publie') {
+              <button
+                i18n="@@admin.logement.retirer-badge"
+                appBouton
+                variante="contour"
+                type="button"
+                (click)="verifier(false)"
+              >
+                Retirer le badge
+              </button>
+            }
+          } @else {
+            <p i18n="@@admin.logement.logement-visite-conforme-photos">
+              Logement visité, conforme aux photos et à la description ?
+            </p>
+            <app-confirmer
+              i18n-libelle="@@admin.logement.donner-badge-verifie"
+              i18n-oui="@@admin.logement.oui-verifie"
+              i18n-question="@@admin.logement.avez-visite-logement-correspond"
+              libelle="Donner le badge « Vérifié »"
+              question="Avez-vous visité ce logement, et correspond-il à l'annonce ?"
+              oui="Oui, vérifié"
+              variante="secondaire"
+              (valide)="verifier(true)"
+            />
+          }
+        </div>
+      }
+
+      @if (admin()) {
+        <div class="ligne">
+          @switch (a.statut) {
+            @case ('publie') {
+              <app-confirmer
+                i18n-libelle="@@admin.logement.suspendre-annonce"
+                i18n-oui="@@admin.logement.suspendre"
+                i18n-question="@@admin.logement.annonce-disparaitra-site-reservations"
+                libelle="Suspendre l'annonce"
+                question="L'annonce disparaîtra du site. Les réservations faites restent."
+                oui="Suspendre"
+                (valide)="changerStatut('suspendu')"
+              />
+            }
+            @case ('archive') {
+              <p i18n="@@admin.logement.annonce-archivee-sa-page" class="doux">
+                Annonce archivée : sa page répond « retirée ».
+              </p>
+            }
+            @default {
+              @if (manques().length) {
+                <p i18n="@@admin.logement.avant-publier" class="petit">
+                  Avant de publier : {{ manques().join(', ') }}.
+                </p>
+              }
+              <button
+                i18n="@@admin.logement.publier"
+                appBouton
+                type="button"
+                [disabled]="manques().length > 0 || action.enCours()"
+                (click)="changerStatut('publie')"
+              >
+                Publier
+              </button>
+            }
+          }
+        </div>
+
+        @if (a.statut === 'soumis' || a.statut === 'suspendu') {
+          <div class="ligne">
+            <label i18n="@@admin.logement.renvoyer-proprietaire-avec-il" for="remarque"
+              >Renvoyer au propriétaire, avec ce qu'il doit corriger</label
+            >
+            <textarea
+              id="remarque"
+              class="saisie"
+              maxlength="500"
+              (input)="lire('remarque', $event)"
+            ></textarea>
+            <button
+              i18n="@@admin.logement.renvoyer"
+              appBouton
+              variante="contour"
+              type="button"
+              (click)="changerStatut('brouillon')"
+            >
+              Renvoyer
+            </button>
+          </div>
+        }
+        @if (a.statut !== 'publie' && a.statut !== 'archive') {
+          <app-confirmer
+            i18n-libelle="@@admin.logement.archiver"
+            i18n-oui="@@admin.logement.archiver"
+            i18n-question="@@admin.logement.archiver-logement-il-ne"
+            libelle="Archiver"
+            question="Archiver ce logement ? Il ne pourra plus être réservé."
+            oui="Archiver"
+            (valide)="changerStatut('archive')"
+          />
+        }
+      }
+    </section>
+
+    <app-photos-annonce [annonce]="a" (modifiee)="actualiser($event)" />
+
+    <section class="section" aria-labelledby="titre-contenu">
+      <h2 i18n="@@admin.logement.description" id="titre-contenu" class="titre-3">Description</h2>
+      <app-formulaire-annonce
+        [annonce]="a"
+        [envoi]="action.enCours()"
+        (enregistre)="enregistrer($event)"
+      />
+    </section>
+
+    <section class="section" aria-labelledby="titre-traductions">
+      <h2 i18n="@@admin.logement.traductions" id="titre-traductions" class="titre-3">
+        Traductions
+      </h2>
+      <p i18n="@@admin.logement.proprietaire-ecrit-francais-sans" class="petit doux">
+        Le propriétaire écrit en français. Sans traduction, le site anglais et swahili montre le
+        texte français.
+      </p>
+      <app-traduction-annonce [annonce]="a" langue="en" (modifiee)="actualiser($event)" />
+      <app-traduction-annonce [annonce]="a" langue="sw" (modifiee)="actualiser($event)" />
+    </section>
+  } @else if (ressource.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@admin.logement.chargement" role="status">Chargement…</p>
+  }
+</div>

@@ -1,0 +1,149 @@
+<div class="page-gestion">
+  <h1 i18n="@@admin.comptes.comptes" class="titre-1">Comptes</h1>
+
+  @if (provisoire(); as p) {
+    <section class="note section" role="status">
+      <p i18n="@@admin.comptes.mot-passe-provisoire">
+        Mot de passe provisoire de <strong>{{ p.nom }}</strong> ({{ p.telephone }}) :
+      </p>
+      <p class="montant code">{{ p.motDePasse }}</p>
+      <p i18n="@@admin.comptes.donnez-personne-vive-voix" class="petit">
+        Donnez-le à la personne, de vive voix ou par téléphone. Il ne sera plus affiché. Elle le
+        changera dans « Mon compte ».
+      </p>
+      <button
+        i18n="@@admin.comptes.c-note"
+        appBouton
+        variante="contour"
+        type="button"
+        (click)="provisoire.set(null)"
+      >
+        C'est noté
+      </button>
+    </section>
+  }
+  <p class="reussite" role="status">{{ action.message() }}</p>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+
+  <section class="section" aria-labelledby="titre-ajout">
+    <h2 i18n="@@admin.comptes.ajouter-compte" id="titre-ajout" class="titre-3">
+      Ajouter un compte
+    </h2>
+    <form class="formulaire" [formRoot]="f">
+      <fieldset>
+        <legend i18n="@@admin.comptes.type-compte">Type de compte</legend>
+        <div class="choix">
+          <label
+            ><input type="radio" value="proprietaire" [formField]="f.role" /><span
+              i18n="@@admin.comptes.role-proprietaire"
+              >Propriétaire</span
+            ></label
+          >
+          <label
+            ><input type="radio" value="equipe" [formField]="f.role" /><span
+              i18n="@@admin.comptes.role-equipe"
+              >Équipe KolHome</span
+            ></label
+          >
+        </div>
+        <p i18n="@@admin.comptes.equipe-confirme-paiements-suit" class="petit doux">
+          L'équipe confirme les paiements, suit les séjours et vérifie les logements. Commissions,
+          publication, versements, comptes, taux et réglages restent à l'admin.
+        </p>
+      </fieldset>
+      <app-champ
+        i18n-libelle="@@admin.comptes.nom-complet"
+        pour="compte-nom"
+        libelle="Nom complet"
+        [erreur]="premiereErreur(f.nom())"
+      >
+        <input
+          id="compte-nom"
+          class="saisie"
+          type="text"
+          aria-describedby="compte-nom-note"
+          [formField]="f.nom"
+        />
+      </app-champ>
+      <app-champ
+        i18n-libelle="@@admin.comptes.telephone"
+        pour="compte-tel"
+        libelle="Téléphone"
+        [erreur]="premiereErreur(f.telephone())"
+      >
+        <input
+          id="compte-tel"
+          class="saisie"
+          type="tel"
+          aria-describedby="compte-tel-note"
+          [formField]="f.telephone"
+        />
+      </app-champ>
+      <button
+        i18n="@@admin.comptes.creer-compte"
+        appBouton
+        type="submit"
+        [disabled]="action.enCours()"
+      >
+        Créer le compte
+      </button>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="titre-liste">
+    <h2 i18n="@@admin.comptes.chercher-compte" id="titre-liste" class="titre-3">
+      Chercher un compte
+    </h2>
+    <label i18n="@@admin.comptes.nom-ou-telephone" for="compte-recherche" class="sr-only"
+      >Nom ou téléphone</label
+    >
+    <input
+      i18n-placeholder="@@admin.comptes.nom-ou-telephone"
+      id="compte-recherche"
+      class="saisie"
+      type="search"
+      placeholder="Nom ou téléphone"
+      (change)="chercher($event)"
+    />
+    @if (liste.hasValue()) {
+      <ul class="cartes">
+        @for (c of liste.value(); track c.id) {
+          <li class="carte">
+            <p>
+              <strong>{{ c.nom }}</strong> · {{ roles[c.role] }}
+            </p>
+            <p class="petit">
+              <a [href]="'tel:' + c.telephone">{{ c.telephone }}</a>
+            </p>
+            @if (c.role !== 'admin') {
+              <div class="actions">
+                <app-confirmer
+                  i18n-libelle="@@admin.comptes.nouveau-mot-passe"
+                  i18n-oui="@@admin.comptes.creer"
+                  libelle="Nouveau mot de passe"
+                  [question]="questionMotDePasse(c)"
+                  oui="Créer"
+                  (valide)="reinitialiser(c)"
+                />
+                @if (c.role === 'client') {
+                  <app-confirmer
+                    i18n-libelle="@@admin.comptes.rendre-proprietaire"
+                    i18n-oui="@@admin.comptes.rendre-proprietaire"
+                    libelle="Rendre propriétaire"
+                    [question]="questionProprietaire(c)"
+                    oui="Rendre propriétaire"
+                    (valide)="rendreProprietaire(c)"
+                  />
+                }
+              </div>
+            }
+          </li>
+        } @empty {
+          <li i18n="@@admin.comptes.aucun-compte-trouve" class="doux">Aucun compte trouvé.</li>
+        }
+      </ul>
+    } @else if (liste.error(); as e) {
+      <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+    }
+  </section>
+</div>

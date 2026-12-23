@@ -1,0 +1,74 @@
+article {
+  position: relative;
+  display: grid;
+  gap: var(--espace-2);
+}
+.ligne {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  margin-top: var(--espace-1);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+
+  // Toute la carte est cliquable, avec un seul lien pour les lecteurs d'écran.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--rayon-md);
+  }
+  &:hover {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+  }
+}
+app-prix {
+  flex: none;
+}
+.infos {
+  color: var(--encre-douce);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+app-photo-logement {
+  border-radius: var(--rayon-lg);
+}
+.visuel {
+  position: relative;
+}
+// Badge « Nouveau » posé sur le coin supérieur gauche de la photo.
+.coin {
+  position: absolute;
+  top: var(--espace-3);
+  left: var(--espace-3);
+
+  app-badge {
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: 999px;
+    background: var(--or-fonce);
+    color: #fff;
+    box-shadow: 0 2px 6px rgb(20 32 44 / 25%);
+  }
+}
+article:hover app-photo-logement {
+  box-shadow: 0 10px 24px rgb(20 32 44 / 16%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  app-photo-logement {
+    transition: box-shadow 0.2s;
+  }
+}

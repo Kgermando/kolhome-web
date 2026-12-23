@@ -1,0 +1,60 @@
+dialog {
+  width: min(calc(100% - 2 * var(--espace-4)), 420px);
+  max-height: calc(100% - 2 * var(--espace-4));
+  margin: auto;
+  padding: var(--espace-8) var(--espace-6) var(--espace-6);
+  border: 0;
+  border-radius: var(--rayon-lg);
+  background: var(--surface-carte);
+  color: var(--encre);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 30%);
+  text-align: center;
+}
+dialog[open] {
+  display: grid;
+  gap: var(--espace-4);
+  justify-items: center;
+}
+dialog::backdrop {
+  background: rgb(12 20 29 / 60%);
+}
+.icone {
+  width: 44px;
+  height: auto;
+}
+p {
+  color: var(--encre-douce);
+}
+.avantages {
+  display: grid;
+  gap: var(--espace-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  li::before {
+    content: '✓ ';
+    color: var(--verifie);
+  }
+}
+.actions {
+  display: grid;
+  gap: var(--espace-3);
+  width: 100%;
+  margin-top: var(--espace-2);
+
+  button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: apparition 0.2s ease-out;
+  }
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@let r = resultat();
+@if (r.etat === 'ok') {
+  <div class="conteneur page">
+    <app-fil-ariane [etapes]="ariane" />
+    <div class="entete">
+      <h1 class="titre-1" i18n="@@logements.titre">Logements meublés à Kolwezi</h1>
+      <p class="compte" i18n="@@logements.compte">
+        {r.valeur.total, plural,
+          =0 {Aucun logement}
+          =1 {1 logement}
+          other {{{ r.valeur.total }} logements}
+        }
+      </p>
+    </div>
+    <div class="outils">
+      <app-filtre-prix [actif]="prix() ?? null" />
+      <app-bascule-monnaie />
+    </div>
+    <app-grille-logements [logements]="r.valeur.logements" />
+    <app-pagination [page]="r.valeur.page" [pages]="r.valeur.pages" />
+  </div>
+} @else {
+  <app-etat-page [etat]="r.etat" />
+}

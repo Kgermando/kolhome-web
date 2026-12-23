@@ -1,0 +1,13 @@
+<!-- La place est réservée dès le départ : rien ne bouge quand le taux arrive. -->
+@if (monnaie.taux(); as taux) {
+  <button type="button" (click)="monnaie.basculer()">
+    @if (monnaie.devise() === 'USD') {
+      <ng-container i18n="@@monnaie.fc">Voir en FC</ng-container>
+    } @else {
+      <ng-container i18n="@@monnaie.usd">Voir en $</ng-container>
+    }
+  </button>
+  @if (monnaie.devise() === 'CDF') {
+    <p class="petit" i18n="@@monnaie.taux">Taux BCC du {{ taux.jour | date: 'dd/MM/yyyy' }}</p>
+  }
+}

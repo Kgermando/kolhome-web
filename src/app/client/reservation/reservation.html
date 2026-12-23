@@ -1,0 +1,211 @@
+<div class="conteneur page-client">
+  <p class="petit">
+    <a routerLink="/compte/reservations" i18n="@@reservations.titre">Mes réservations</a>
+  </p>
+  @if (detail.hasValue()) {
+    @let r = detail.value();
+    <header>
+      <h1 class="titre-2">{{ r.logement.nom }}</h1>
+      <p class="petit" i18n="@@reservation.numero">Réservation {{ r.reference }}</p>
+      <p class="titre-3" role="status">{{ statuts[r.statut] }}</p>
+    </header>
+
+    @switch (r.statut) {
+      @case ('attente_acompte') {
+        <app-echeance [fin]="r.expireLe" (terminee)="detail.reload()" />
+      }
+      @case ('acompte_a_verifier') {
+        <p i18n="@@reservation.verification">
+          Vos dates sont gardées. Notre équipe vérifie votre paiement sous 2 heures, de 7 h à 21 h.
+          Un paiement reçu la nuit est vérifié avant 9 h. Revenez sur cette page pour voir la
+          réponse.
+        </p>
+      }
+      @case ('rejetee') {
+        <p i18n="@@reservation.rejetee">
+          Notre équipe n'a pas trouvé votre paiement, et les dates ont été libérées. Le motif est
+          sous « Mes paiements ». Si vous avez bien envoyé l'argent, contactez-nous avec votre
+          référence.
+        </p>
+      }
+      @case ('expiree') {
+        @if (aRembourser()) {
+          <p i18n="@@reservation.rembourser">
+            Nous avons reçu votre référence, mais les dates avaient déjà été reprises. Notre équipe
+            vérifie votre paiement et vous rembourse.
+          </p>
+        } @else {
+          <p i18n="@@reservation.expiree">
+            Le délai de paiement est dépassé et les dates ont été libérées. N'envoyez plus d'argent
+            pour cette réservation.
+          </p>
+        }
+      }
+    }
+
+    @for (b of r.remboursements; track $index) {
+      <p>
+        @if (b.statut === 'fait') {
+          <ng-container i18n="@@remboursement.fait"
+            >Nous vous avons remboursé
+            {{ { cents: b.montantCents, cdf: null } | montant }}.</ng-container
+          >
+        } @else {
+          <ng-container i18n="@@remboursement.a-faire"
+            >Notre équipe va vous rembourser
+            {{ { cents: b.montantCents, cdf: null } | montant }}.</ng-container
+          >
+        }
+      </p>
+    }
+
+    <dl class="lignes encadre">
+      <div>
+        <dt i18n="@@reservation.arrivee">Arrivée</dt>
+        <dd>{{ r.arrivee | date: 'd MMMM y' }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@reservation.depart">Départ</dt>
+        <dd>{{ r.depart | date: 'd MMMM y' }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@reserver.personnes">Nombre de personnes</dt>
+        <dd>{{ personnes(r.personnes) }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@reserver.total">Total</dt>
+        <dd>{{ r.total | montant }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@paiement.acompte">Acompte</dt>
+        <dd>{{ r.acompte | montant }}</dd>
+      </div>
+      @if (soldeAttendu()) {
+        <div>
+          <dt i18n="@@reserver.solde">
+            À payer au plus tard le {{ r.soldeAvant | date: 'd MMMM' }}
+          </dt>
+          <dd>{{ r.solde | montant }}</dd>
+        </div>
+      }
+    </dl>
+
+    @if (r.aPayer; as du) {
+      @if (parametres.hasValue()) {
+        @if (r.statut === 'expiree') {
+          <details>
+            <summary i18n="@@reservation.deja-paye">
+              Vous aviez déjà envoyé l'argent ? Donnez votre référence
+            </summary>
+            <app-paiement
+              [reservation]="r"
+              [du]="du"
+              [operateurs]="parametres.value().operateurs"
+              [tardif]="true"
+              (declare)="actualiser($event)"
+            />
+          </details>
+        } @else {
+          <app-paiement
+            [reservation]="r"
+            [du]="du"
+            [operateurs]="parametres.value().operateurs"
+            (declare)="actualiser($event)"
+          />
+        }
+      }
+    }
+
+    @if (r.paiements.length) {
+      <section class="bloc">
+        <h2 class="titre-3" i18n="@@reservation.paiements">Mes paiements</h2>
+        <ul>
+          @for (p of r.paiements; track p.reference) {
+            <li class="encadre">
+              <p>
+                <strong>{{ typesPaiement[p.type] }}</strong> · {{ p.montant | montant: p.devise }}
+              </p>
+              <p class="petit">
+                {{ p.reference }} ·
+                @switch (p.statut) {
+                  @case ('a_verifier') {
+                    <ng-container i18n="@@paiement.a-verifier">En vérification</ng-container>
+                  }
+                  @case ('confirme') {
+                    <ng-container i18n="@@paiement.confirme">Reçu</ng-container>
+                  }
+                  @case ('rejete') {
+                    <ng-container i18n="@@paiement.rejete">Rejeté</ng-container>
+                    @if (p.motifRejet) {
+                      : {{ p.motifRejet }}
+                    }
+                  }
+                }
+              </p>
+            </li>
+          }
+        </ul>
+        @if (recu(); as lien) {
+          <p>
+            <a [href]="lien" download i18n="@@reservation.recu">Télécharger le reçu (PDF)</a>
+          </p>
+        }
+      </section>
+    }
+
+    @if (r.annulation.possible) {
+      <section class="bloc">
+        @if (confirmation()) {
+          <p role="alert">
+            @if (r.annulation.remboursementCents > 0) {
+              <ng-container i18n="@@annulation.rembourse"
+                >Si vous annulez maintenant, nous vous remboursons
+                {{ { cents: r.annulation.remboursementCents, cdf: null } | montant }}.</ng-container
+              >
+            } @else if (r.statut === 'attente_acompte') {
+              <ng-container i18n="@@annulation.sans-frais"
+                >Vos dates seront libérées. N'annulez pas si vous avez déjà envoyé
+                l'argent.</ng-container
+              >
+            } @else {
+              <ng-container i18n="@@annulation.sans-remboursement"
+                >Si vous annulez maintenant, votre paiement n'est pas remboursé.</ng-container
+              >
+            }
+          </p>
+          <div class="actions">
+            <button appBouton type="button" (click)="annuler()" i18n="@@annulation.confirmer">
+              Confirmer l'annulation
+            </button>
+            <button
+              appBouton
+              variante="contour"
+              type="button"
+              (click)="confirmation.set(false)"
+              i18n="@@annulation.garder"
+            >
+              Garder ma réservation
+            </button>
+          </div>
+        } @else {
+          <button
+            appBouton
+            variante="contour"
+            type="button"
+            (click)="confirmation.set(true)"
+            i18n="@@annulation.annuler"
+          >
+            Annuler la réservation
+          </button>
+        }
+        @if (erreur()) {
+          <p class="alerte" role="alert">{{ erreur() }}</p>
+        }
+      </section>
+    }
+  } @else if (detail.error(); as e) {
+    <p class="alerte" role="alert">{{ messageErreur(e) }}</p>
+  } @else {
+    <p role="status" i18n="@@chargement">Chargement…</p>
+  }
+</div>

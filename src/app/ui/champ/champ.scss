@@ -1,0 +1,18 @@
+:host {
+  display: grid;
+  gap: var(--espace-1);
+}
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+p {
+  color: var(--encre-douce);
+
+  &:empty {
+    display: none;
+  }
+  &.erreur {
+    color: var(--alerte);
+  }
+}

@@ -1,0 +1,22 @@
+<div class="page-gestion">
+  <h1 i18n="@@admin.plus.plus" class="titre-1">Plus</h1>
+  <ul class="menu">
+    @if (admin()) {
+      <li i18n="@@admin.plus.comptes-proprietaires-equipe-mots">
+        <a routerLink="/admin/comptes"
+          >Comptes<span>Propriétaires, équipe, mots de passe oubliés</span></a
+        >
+      </li>
+      <li i18n="@@admin.plus.taux-change-taux-bcc">
+        <a routerLink="/admin/taux">Taux de change<span>Taux BCC, saisie de secours</span></a>
+      </li>
+      <li i18n="@@admin.plus.reglages-whatsapp-numeros-marchands">
+        <a routerLink="/admin/reglages">Réglages<span>WhatsApp, numéros marchands</span></a>
+      </li>
+    }
+    <li i18n="@@admin.plus.mon-compte-mot-passe">
+      <a routerLink="/admin/compte">Mon compte<span>Mot de passe, déconnexion</span></a>
+    </li>
+    <li i18n="@@admin.plus.voir-site"><a routerLink="/">Voir le site</a></li>
+  </ul>
+</div>

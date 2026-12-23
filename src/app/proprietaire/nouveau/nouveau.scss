@@ -1,0 +1,9 @@
+.etapes {
+  display: grid;
+  gap: var(--espace-1);
+  color: var(--encre-douce);
+
+  strong {
+    color: var(--encre);
+  }
+}

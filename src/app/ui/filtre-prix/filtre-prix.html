@@ -1,0 +1,14 @@
+<nav aria-label="Filtrer par prix" i18n-aria-label="@@prix.filtrer">
+  <ul>
+    @for (t of tranches; track t.code) {
+      <li>
+        <a
+          [routerLink]="[]"
+          [queryParams]="{ prix: t.code }"
+          [attr.aria-current]="t.code === actif() ? 'true' : null"
+          >{{ t.libelle }}</a
+        >
+      </li>
+    }
+  </ul>
+</nav>

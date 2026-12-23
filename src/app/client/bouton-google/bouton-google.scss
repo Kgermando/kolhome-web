@@ -1,0 +1,30 @@
+:host {
+  display: grid;
+  gap: var(--espace-4);
+  max-width: 440px;
+}
+:host:empty {
+  display: none;
+}
+// Place réservée au bouton de Google : rien ne bouge quand il arrive.
+.emplacement {
+  min-height: 44px;
+}
+.ou {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  color: var(--encre-douce);
+  font-size: 0.875rem;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--trait);
+  }
+}
+button {
+  justify-self: start;
+}

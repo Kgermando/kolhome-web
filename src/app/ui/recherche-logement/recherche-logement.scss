@@ -1,0 +1,37 @@
+.recherche {
+  display: grid;
+  gap: var(--espace-3);
+  width: 100%;
+  padding: var(--espace-4);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-lg);
+  background: var(--surface-carte);
+  color: var(--encre);
+  box-shadow: 0 2px 8px rgb(20 32 44 / 6%);
+  --focus: var(--encre);
+}
+.champ {
+  display: grid;
+  gap: var(--espace-1);
+}
+label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--encre);
+}
+button {
+  width: 100%;
+  min-height: 52px;
+}
+@media (min-width: 720px) {
+  .recherche {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: var(--espace-4);
+    padding: var(--espace-4) var(--espace-6) var(--espace-6);
+  }
+  button {
+    width: auto;
+    padding-inline: var(--espace-8);
+  }
+}

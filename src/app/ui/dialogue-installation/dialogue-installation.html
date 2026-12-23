@@ -1,0 +1,41 @@
+<dialog #dialogue aria-labelledby="installation-titre" (cancel)="fermer()">
+  @switch (installation.proposition()) {
+    @case ('bouton') {
+      <img class="icone" ngSrc="favicon.svg" width="44" height="56" alt="" />
+      <h2 id="installation-titre" class="titre-2" i18n="@@appli.installer.titre">
+        Installer KolHome
+      </h2>
+      <p i18n="@@appli.installer.texte">Ajoutez KolHome à l'écran d'accueil de votre téléphone.</p>
+      <ul class="avantages">
+        <li i18n="@@appli.installer.rapide">Ouverture rapide, comme une application</li>
+        <li i18n="@@appli.installer.hors-ligne">Pages déjà vues lisibles sans connexion</li>
+      </ul>
+      <div class="actions">
+        <button appBouton type="button" (click)="installer()" i18n="@@appli.installer.bouton">
+          Installer
+        </button>
+        <button
+          appBouton
+          variante="contour"
+          type="button"
+          (click)="fermer()"
+          i18n="@@appli.plus-tard"
+        >
+          Plus tard
+        </button>
+      </div>
+    }
+    @case ('geste') {
+      <img class="icone" ngSrc="favicon.svg" width="44" height="56" alt="" />
+      <h2 id="installation-titre" class="titre-2" i18n="@@appli.installer.titre">
+        Installer KolHome
+      </h2>
+      <p i18n="@@appli.installer.iphone">
+        Pour ajouter KolHome à l'écran d'accueil : touchez Partager, puis « Sur l'écran d'accueil ».
+      </p>
+      <div class="actions">
+        <button appBouton type="button" (click)="fermer()" i18n="@@appli.compris">Compris</button>
+      </div>
+    }
+  }
+</dialog>

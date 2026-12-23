@@ -1,0 +1,81 @@
+<section class="section" aria-labelledby="titre-dates">
+  <h2 i18n="@@espace.dates-bloquees.dates-prises" id="titre-dates" class="titre-3">Dates prises</h2>
+  @if (dates.value().length) {
+    <ul class="liste">
+      @for (d of dates.value(); track d.id) {
+        <li class="carte">
+          <p i18n="@@espace.dates-bloquees.au">
+            <strong>{{ d.debut | date: 'd MMM y' }}</strong> au
+            <strong>{{ dernierJour(d) | date: 'd MMM y' }}</strong>
+          </p>
+          @if (d.client) {
+            <p i18n="@@espace.dates-bloquees.reserve-par-client" class="petit doux">
+              Réservé par un client
+            </p>
+          } @else {
+            <app-confirmer
+              i18n-libelle="@@espace.dates-bloquees.liberer-ces-dates"
+              i18n-oui="@@espace.dates-bloquees.liberer"
+              i18n-question="@@espace.dates-bloquees.remettre-ces-nuits-vente"
+              libelle="Libérer ces dates"
+              question="Remettre ces nuits en vente ?"
+              oui="Libérer"
+              (valide)="liberer(d.id)"
+            />
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <p i18n="@@espace.dates-bloquees.aucune-date-prise-instant" class="doux">
+      Aucune date prise pour l'instant.
+    </p>
+  }
+
+  <div class="ajout">
+    <p i18n="@@espace.dates-bloquees.bloquer-nuits-ne-voulez" class="petit">
+      Bloquer des nuits que vous ne voulez pas louer :
+    </p>
+    <div class="deux">
+      <app-champ
+        i18n-libelle="@@espace.dates-bloquees.premier-jour"
+        pour="date-premier"
+        libelle="Premier jour"
+      >
+        <input
+          id="date-premier"
+          class="saisie"
+          type="date"
+          [min]="aujourdhui"
+          [value]="premier()"
+          (change)="lire('premier', $event)"
+        />
+      </app-champ>
+      <app-champ
+        i18n-libelle="@@espace.dates-bloquees.dernier-jour"
+        pour="date-dernier"
+        libelle="Dernier jour"
+      >
+        <input
+          id="date-dernier"
+          class="saisie"
+          type="date"
+          [min]="premier() || aujourdhui"
+          [value]="dernier()"
+          (change)="lire('dernier', $event)"
+        />
+      </app-champ>
+    </div>
+    <button
+      i18n="@@espace.dates-bloquees.bloquer-ces-dates"
+      appBouton
+      type="button"
+      [disabled]="action.enCours()"
+      (click)="bloquer()"
+    >
+      Bloquer ces dates
+    </button>
+  </div>
+  <p class="reussite" role="status">{{ action.message() }}</p>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+</section>

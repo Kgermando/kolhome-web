@@ -1,0 +1,35 @@
+@if (clientId()) {
+  @if (demandeTelephone()) {
+    <form class="formulaire" (submit)="terminer($event)">
+      <p i18n="@@google.telephone">
+        Dernière étape : votre numéro de téléphone. L'équipe KolHome vous appelle si besoin pour
+        votre séjour.
+      </p>
+      <app-champ
+        pour="google-telephone"
+        libelle="Numéro de téléphone"
+        i18n-libelle="@@champ.telephone"
+        aide="Par exemple 0990 000 000, ou +32… pour un numéro étranger."
+        i18n-aide="@@champ.telephone.aide"
+      >
+        <input
+          id="google-telephone"
+          class="saisie"
+          type="tel"
+          autocomplete="tel"
+          aria-describedby="google-telephone-note"
+          (input)="lireTelephone($event)"
+        />
+      </app-champ>
+      <button appBouton type="submit" [disabled]="envoi()" i18n="@@google.terminer">
+        Terminer
+      </button>
+    </form>
+  } @else {
+    <div #emplacement class="emplacement"></div>
+  }
+  @if (erreur()) {
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+  }
+  <p class="ou" i18n="@@google.ou">ou avec votre numéro</p>
+}

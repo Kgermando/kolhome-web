@@ -1,0 +1,19 @@
+.menu {
+  display: grid;
+  border-top: 1px solid var(--trait);
+}
+a {
+  display: grid;
+  gap: 2px;
+  padding: var(--espace-4) 0;
+  border-bottom: 1px solid var(--trait);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+
+  span {
+    color: var(--encre-douce);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}

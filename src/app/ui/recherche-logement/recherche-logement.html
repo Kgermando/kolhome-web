@@ -1,0 +1,20 @@
+<form class="recherche" [formRoot]="f" role="search" aria-label="Chercher un logement" i18n-aria-label="@@recherche.libelle">
+  <div class="champ">
+    <label for="recherche-quartier" i18n="@@recherche.quartier">Quartier</label>
+    <select id="recherche-quartier" class="saisie" [formField]="f.quartier">
+      <option value="" i18n="@@recherche.tous-quartiers">Tout Kolwezi</option>
+      @for (q of quartiers(); track q.id) {
+        <option [value]="q.slug">{{ q.nom }}</option>
+      }
+    </select>
+  </div>
+  <div class="champ">
+    <label for="recherche-prix" i18n="@@recherche.budget">Budget par nuit</label>
+    <select id="recherche-prix" class="saisie" [formField]="f.prix">
+      @for (t of tranches; track t.code) {
+        <option [value]="t.code ?? ''">{{ t.libelle }}</option>
+      }
+    </select>
+  </div>
+  <button appBouton type="submit" i18n="@@recherche.bouton">Rechercher</button>
+</form>

@@ -1,0 +1,17 @@
+ol {
+  display: flex;
+  flex-wrap: wrap;
+}
+li:not(:last-child)::after {
+  content: '/';
+  margin-inline: var(--espace-2);
+  color: var(--encre-douce);
+}
+a,
+span {
+  display: inline-block;
+  padding-block: var(--espace-1);
+}
+span {
+  color: var(--encre-douce);
+}

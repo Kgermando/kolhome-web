@@ -1,0 +1,130 @@
+<div class="page-gestion">
+  <p i18n="@@admin.reservation.toutes-reservations" class="petit">
+    <a routerLink="/admin/reservations">Toutes les réservations</a>
+  </p>
+  @if (detail.hasValue()) {
+    @let r = detail.value();
+    <header class="section">
+      <h1 class="titre-2">{{ r.reference }}</h1>
+      <p class="titre-3" role="status">{{ statuts[r.statut] }}</p>
+      <p>{{ r.logement.nom }} · {{ r.logement.quartier }}</p>
+    </header>
+
+    <dl class="lignes encadre">
+      <div>
+        <dt i18n="@@admin.reservation.arrivee">Arrivée</dt>
+        <dd>{{ r.arrivee | date: 'EEE d MMM y' }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@admin.reservation.depart">Départ</dt>
+        <dd>{{ r.depart | date: 'EEE d MMM y' }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@admin.reservation.personnes">Personnes</dt>
+        <dd>{{ r.personnes }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@admin.reservation.total">Total</dt>
+        <dd>{{ r.total | montant }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@admin.reservation.acompte">Acompte</dt>
+        <dd>{{ r.acompte | montant }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@admin.reservation.solde-avant">
+          Solde, avant le {{ r.soldeAvant | date: 'd MMM' }}
+        </dt>
+        <dd>{{ r.total.cents - r.acompte.cents | dollars }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@admin.reservation.commission-kolhome">Commission KolHome</dt>
+        <dd>{{ r.commissionCents | dollars }}</dd>
+      </div>
+      <div>
+        <dt i18n="@@admin.reservation.part-proprietaire">Part du propriétaire</dt>
+        <dd>
+          {{ r.partProprietaireCents | dollars }}
+          @if (r.reversee) {
+            <span i18n="@@admin.reservation.versee">, versée</span>
+          }
+        </dd>
+      </div>
+    </dl>
+
+    <section i18n-aria-label="@@admin.reservation.contacts" class="cartes" aria-label="Contacts">
+      <div class="carte">
+        <p i18n="@@admin.reservation.client" class="petit doux">Client</p>
+        <p>
+          <strong>{{ r.client.nom }}</strong>
+        </p>
+        <div i18n="@@admin.reservation.whatsapp" class="actions">
+          <a [href]="'tel:' + r.client.telephone">{{ r.client.telephone }}</a>
+          <a [href]="whatsapp()" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="carte">
+        <p i18n="@@admin.reservation.proprietaire" class="petit doux">Propriétaire</p>
+        <p>
+          <strong>{{ r.proprietaire.nom }}</strong>
+        </p>
+        <a [href]="'tel:' + r.proprietaire.telephone">{{ r.proprietaire.telephone }}</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-paiements">
+      <h2 i18n="@@admin.reservation.paiements" id="titre-paiements" class="titre-3">Paiements</h2>
+      @for (p of r.paiements; track p.reference) {
+        <div class="carte">
+          <p>
+            <strong>{{ types[p.type] }}</strong> · {{ p.montant | montant: p.devise }} ·
+            {{ operateurs[p.operateur] ?? p.operateur }}
+          </p>
+          <p class="petit">
+            <span class="code">{{ p.reference }}</span> · {{ p.declareLe | date: formatDate }} ·
+            {{ etatsPaiement[p.statut] }}
+            @if (p.motifRejet) {
+              : {{ p.motifRejet }}
+            }
+          </p>
+        </div>
+      } @empty {
+        <p i18n="@@admin.reservation.aucun-paiement-declare" class="doux">
+          Aucun paiement déclaré.
+        </p>
+      }
+      @for (b of r.remboursements; track $index) {
+        <p i18n="@@admin.reservation.remboursement" class="note">
+          Remboursement de {{ b.montantCents | dollars }} : {{ etatsRemboursement[b.statut] }}.
+        </p>
+      }
+    </section>
+
+    @if (r.annulable) {
+      <section class="section" aria-labelledby="titre-annuler">
+        <h2 i18n="@@admin.reservation.logement-plus-disponible" id="titre-annuler" class="titre-3">
+          Le logement n'est plus disponible ?
+        </h2>
+        <p i18n="@@admin.reservation.annuler-ici-rend-client" class="petit doux">
+          Annuler ici rend au client tout ce qu'il a payé.
+        </p>
+        <app-confirmer
+          i18n-libelle="@@admin.reservation.annuler-client"
+          i18n-oui="@@admin.reservation.annuler-rembourser"
+          i18n-question="@@admin.reservation.annuler-cette-reservation-tout"
+          libelle="Annuler pour le client"
+          question="Annuler cette réservation et tout rembourser au client ?"
+          oui="Annuler et rembourser"
+          [desactive]="action.enCours()"
+          (valide)="annuler()"
+        />
+      </section>
+    }
+    <p class="reussite" role="status">{{ action.message() }}</p>
+    <p class="alerte" role="alert">{{ action.erreur() }}</p>
+  } @else if (detail.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@admin.reservation.chargement" role="status">Chargement…</p>
+  }
+</div>

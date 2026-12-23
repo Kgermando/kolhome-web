@@ -1,0 +1,13 @@
+<nav aria-label="Fil d'Ariane" i18n-aria-label="@@ariane.titre">
+  <ol class="petit">
+    @for (e of etapes(); track e.chemin) {
+      <li>
+        @if ($last) {
+          <span aria-current="page">{{ e.libelle }}</span>
+        } @else {
+          <a [routerLink]="'/' + e.chemin">{{ e.libelle }}</a>
+        }
+      </li>
+    }
+  </ol>
+</nav>

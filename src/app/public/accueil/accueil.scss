@@ -1,0 +1,151 @@
+.hero {
+  padding-block: clamp(var(--espace-8), 5vw, var(--espace-12)) var(--espace-8);
+  border-bottom: 1px solid var(--trait);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(242 107 29 / 10%), transparent 70%),
+    var(--creme);
+
+  .conteneur {
+    display: grid;
+    gap: var(--espace-6);
+    justify-items: start;
+  }
+  app-recherche-logement {
+    justify-self: stretch;
+    margin-top: var(--espace-2);
+  }
+  em {
+    font-style: normal;
+    white-space: nowrap;
+    color: var(--or-texte);
+  }
+  .intro {
+    max-width: 34em;
+    margin-top: calc(-1 * var(--espace-2));
+    color: var(--encre-douce);
+  }
+}
+.bloc {
+  display: grid;
+  gap: var(--espace-6);
+  padding-block: clamp(var(--espace-8), 5vw, var(--espace-12));
+}
+.entete-bloc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espace-2) var(--espace-4);
+}
+.voir-tout {
+  color: var(--or-texte);
+  font-weight: 700;
+}
+.etapes-fond {
+  background: var(--sable);
+}
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--espace-4);
+  counter-reset: etape;
+
+  li {
+    display: grid;
+    gap: var(--espace-2);
+    align-content: start;
+    padding: var(--espace-6);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon-lg);
+    background: var(--surface-carte);
+  }
+  p {
+    color: var(--encre-douce);
+  }
+}
+.pastille {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--espace-2);
+  border-radius: 50%;
+  background: var(--or-pale);
+  color: var(--or-texte);
+  font-size: 1.25rem;
+
+  &.grande {
+    width: 72px;
+    height: 72px;
+    font-size: 2rem;
+  }
+}
+.verifie {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+
+  > div {
+    display: grid;
+    gap: var(--espace-3);
+    justify-items: start;
+  }
+}
+@media (max-width: 599px) {
+  .verifie {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.quartiers-fond {
+  background: var(--sable);
+}
+.quartiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--espace-4);
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--espace-3);
+    padding: var(--espace-4);
+    border: 1px solid var(--trait);
+    border-radius: var(--rayon-lg);
+    background: var(--surface-carte);
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .pastille {
+    margin: 0;
+  }
+  li:hover {
+    box-shadow: var(--ombre-carte);
+    transform: translateY(-2px);
+  }
+  a {
+    color: var(--encre);
+    text-decoration: none;
+
+    // Toute la carte est cliquable.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--rayon-lg);
+    }
+    &:focus-visible {
+      outline: none;
+    }
+    &:focus-visible::after {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quartiers li {
+    transition: none;
+  }
+  .quartiers li:hover {
+    transform: none;
+  }
+}

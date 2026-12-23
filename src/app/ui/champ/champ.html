@@ -1,0 +1,5 @@
+<label [for]="pour()">{{ libelle() }}</label>
+<ng-content />
+<p [id]="pour() + '-note'" class="petit" [class.erreur]="erreur()" aria-live="polite">
+  {{ erreur() || aide() }}
+</p>

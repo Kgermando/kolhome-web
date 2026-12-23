@@ -1,0 +1,47 @@
+// Tailles fluides : elles grandissent avec la largeur de l'écran, de 360 px (téléphone) à 1280 px.
+// Poppins est une police large : les minimums restent modestes pour tenir sur un petit téléphone.
+.affiche,
+.titre-1,
+.titre-2,
+.titre-3 {
+  font-family: var(--font-titre);
+  overflow-wrap: break-word;
+}
+.affiche,
+.titre-1,
+.titre-2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.affiche {
+  font-weight: 700;
+  font-size: clamp(2rem, 1.1rem + 4.2vw, 4.25rem);
+  line-height: 1.05;
+}
+.titre-1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+  line-height: 1.15;
+}
+.titre-2 {
+  font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  line-height: 1.2;
+}
+.titre-3,
+.prix {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.prix {
+  font-variant-numeric: tabular-nums;
+}
+.intro {
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.6;
+}
+.petit {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-weight: 500;
+}

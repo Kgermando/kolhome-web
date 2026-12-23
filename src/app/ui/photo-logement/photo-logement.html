@@ -1,0 +1,13 @@
+@if (photo(); as p) {
+  <img
+    [ngSrc]="'photo:' + p.chemin"
+    [ngSrcset]="srcset"
+    width="1280"
+    height="960"
+    [sizes]="sizes()"
+    [priority]="prioritaire()"
+    [alt]="alt()"
+  />
+} @else {
+  <div class="attente"><img src="favicon.svg" width="44" height="56" alt="" /></div>
+}

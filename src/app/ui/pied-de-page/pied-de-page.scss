@@ -1,0 +1,58 @@
+footer {
+  padding-block: var(--espace-12) var(--espace-6);
+  background: var(--nuit-profond);
+  color: var(--on-nuit);
+  --focus: var(--or);
+}
+.colonnes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-8);
+}
+.marque {
+  display: grid;
+  gap: var(--espace-3);
+  align-content: start;
+
+  img {
+    width: 150px;
+    height: auto;
+  }
+  .petit {
+    max-width: 30ch;
+    color: rgb(245 241 234 / 75%);
+  }
+}
+.slogan {
+  color: var(--or);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.titre-pied {
+  margin-bottom: var(--espace-3);
+  font-family: var(--font-titre);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+ul {
+  display: grid;
+  gap: var(--espace-1);
+}
+a {
+  display: inline-block;
+  padding-block: var(--espace-2);
+  color: var(--on-nuit);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--or-clair);
+    text-decoration: underline;
+  }
+}
+.droits {
+  margin-top: var(--espace-8);
+  padding-top: var(--espace-4);
+  border-top: 1px solid rgb(245 241 234 / 15%);
+  color: rgb(245 241 234 / 70%);
+}

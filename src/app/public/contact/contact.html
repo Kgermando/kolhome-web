@@ -1,0 +1,99 @@
+<div class="conteneur page">
+  <app-fil-ariane [etapes]="ariane" />
+  <header>
+    <h1 class="titre-1" i18n="@@contact.titre">Contactez KolHome</h1>
+    <p class="intro" i18n="@@contact.intro">
+      Une question sur un logement, une réservation ou un paiement ? L'équipe KolHome vous répond
+      sur WhatsApp.
+    </p>
+  </header>
+
+  <div class="cartes">
+    <section class="carte" aria-labelledby="contact-client">
+      <span class="pastille"><app-icone nom="telephone" /></span>
+      <h2 id="contact-client" class="titre-3" i18n="@@contact.client.titre">Écrire à l'équipe</h2>
+      @if (numero(); as n) {
+        <p i18n="@@contact.client.texte">
+          Envoyez-nous un message : nous vous répondons pendant la journée.
+        </p>
+        <a appBouton [href]="whatsapp(messageClient)" rel="noopener" i18n="@@contact.whatsapp"
+          >Écrire sur WhatsApp</a
+        >
+        <a class="numero" [href]="'tel:' + n">
+          <ng-container i18n="@@contact.appeler">Appeler le</ng-container>&nbsp;{{ n }}
+        </a>
+      } @else if (parametres.isLoading()) {
+        <p class="petit" i18n="@@contact.chargement">Chargement…</p>
+      } @else {
+        <p i18n="@@contact.sans-numero">
+          Le numéro de contact sera bientôt disponible. En attendant, vous pouvez réserver
+          directement depuis la page d'un logement.
+        </p>
+        <a appBouton variante="contour" routerLink="/logements" i18n="@@contact.voir-logements"
+          >Voir les logements</a
+        >
+      }
+    </section>
+
+    <section class="carte" aria-labelledby="contact-proprietaire">
+      <span class="pastille"><app-icone nom="logement" /></span>
+      <h2 id="contact-proprietaire" class="titre-3" i18n="@@contact.proprietaire.titre">
+        Vous avez un logement à Kolwezi ?
+      </h2>
+      <p i18n="@@contact.proprietaire.texte">
+        Publiez-le sur KolHome. L'équipe vient le contrôler, le photographier et le filmer avant sa
+        mise en ligne. KolHome prend une commission sur chaque séjour, sans abonnement.
+      </p>
+      @if (numero()) {
+        <a
+          appBouton
+          variante="contour"
+          [href]="whatsapp(messageProprietaire)"
+          rel="noopener"
+          i18n="@@contact.proprietaire.bouton"
+          >Proposer mon logement</a
+        >
+      }
+    </section>
+  </div>
+
+  <section class="faq" aria-labelledby="contact-faq">
+    <h2 id="contact-faq" class="titre-2" i18n="@@contact.faq.titre">Questions fréquentes</h2>
+    <details>
+      <summary i18n="@@contact.faq.reserver">Comment réserver ?</summary>
+      <p i18n="@@contact.faq.reserver.texte">
+        Choisissez un logement, cliquez sur les dates libres dans le calendrier, puis sur « Réserver
+        ». Vous créez votre compte à ce moment-là, avec votre numéro de téléphone.
+      </p>
+    </details>
+    <details>
+      <summary i18n="@@contact.faq.payer">Comment payer ?</summary>
+      @if (reglages(); as g) {
+        <p i18n="@@contact.faq.payer.texte">
+          Par mobile money. Vous payez d'abord un acompte de {{ g.acomptePct }} %, puis le reste
+          avant l'arrivée. L'équipe KolHome confirme chaque paiement.
+        </p>
+      }
+      @if (operateurs().length) {
+        <ul class="operateurs">
+          @for (o of operateurs(); track o.code) {
+            <li>{{ o.nom }}</li>
+          }
+        </ul>
+      }
+    </details>
+    <details>
+      <summary i18n="@@contact.faq.annuler">Et si j'annule ?</summary>
+      @if (reglages(); as g) {
+        <app-conditions-annulation [reglages]="g" />
+      }
+    </details>
+    <details>
+      <summary i18n="@@contact.faq.verifie">Les logements sont-ils réels ?</summary>
+      <p i18n="@@contact.faq.verifie.texte">
+        Oui. L'équipe KolHome contrôle, photographie et filme chaque logement avant sa mise en
+        ligne. Les annonces d'exemple sont signalées comme telles.
+      </p>
+    </details>
+  </section>
+</div>

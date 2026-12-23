@@ -1,0 +1,60 @@
+<div class="entete">
+  <button
+    type="button"
+    class="mois"
+    [disabled]="!debutPossible()"
+    (click)="changerMois(-1)"
+    aria-label="Mois précédent"
+    i18n-aria-label="@@calendrier.precedent"
+  >
+    ‹
+  </button>
+  <p class="titre-3" aria-live="polite">{{ mois() + '-01' | date: 'LLLL y' }}</p>
+  <button
+    type="button"
+    class="mois"
+    [disabled]="!finPossible()"
+    (click)="changerMois(1)"
+    aria-label="Mois suivant"
+    i18n-aria-label="@@calendrier.suivant"
+  >
+    ›
+  </button>
+</div>
+<div class="grille">
+  @for (j of semaine; track j) {
+    <span class="semaine" aria-hidden="true">{{ j }}</span>
+  }
+  @for (v of grille().vides; track v) {
+    <span></span>
+  }
+  @for (j of grille().jours; track j.jour) {
+    <button
+      type="button"
+      class="jour"
+      [class.dedans]="j.dedans"
+      [class.occupe]="j.occupe"
+      [disabled]="!j.possible"
+      [attr.aria-pressed]="j.borne"
+      [attr.aria-label]="
+        j.occupe ? (j.jour | date: 'fullDate') + ', ' + libelleOccupe : (j.jour | date: 'fullDate')
+      "
+      (click)="choisir(j.jour)"
+    >
+      {{ j.numero }}
+    </button>
+  }
+</div>
+<ul class="legende">
+  <li>
+    <span class="pastille libre"></span><ng-container i18n="@@calendrier.libre">Libre</ng-container>
+  </li>
+  <li>
+    <span class="pastille pris"></span
+    ><ng-container i18n="@@calendrier.occupe">Occupé</ng-container>
+  </li>
+  <li>
+    <span class="pastille choisi"></span
+    ><ng-container i18n="@@calendrier.choisi">Vos dates</ng-container>
+  </li>
+</ul>

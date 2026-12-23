@@ -1,0 +1,70 @@
+<div class="conteneur page-client">
+  <h1 class="titre-1" i18n="@@inscription.titre">Créer un compte</h1>
+  <app-bouton-google [retour]="retour()" />
+  <form class="formulaire" [formRoot]="f">
+    <app-champ
+      pour="nom"
+      libelle="Nom complet"
+      i18n-libelle="@@champ.nom"
+      [erreur]="premiereErreur(f.nom())"
+    >
+      <input
+        id="nom"
+        class="saisie"
+        type="text"
+        autocomplete="name"
+        aria-describedby="nom-note"
+        [attr.aria-invalid]="!!premiereErreur(f.nom())"
+        [formField]="f.nom"
+      />
+    </app-champ>
+    <app-champ
+      pour="telephone"
+      libelle="Numéro de téléphone"
+      i18n-libelle="@@champ.telephone"
+      aide="Par exemple 0990 000 000, ou +32… pour un numéro étranger."
+      i18n-aide="@@champ.telephone.aide"
+      [erreur]="premiereErreur(f.telephone())"
+    >
+      <input
+        id="telephone"
+        class="saisie"
+        type="tel"
+        autocomplete="username"
+        aria-describedby="telephone-note"
+        [attr.aria-invalid]="!!premiereErreur(f.telephone())"
+        [formField]="f.telephone"
+      />
+    </app-champ>
+    <app-champ
+      pour="mot-de-passe"
+      libelle="Mot de passe"
+      i18n-libelle="@@champ.mot-de-passe"
+      aide="8 caractères au moins."
+      i18n-aide="@@champ.mot-de-passe.aide"
+      [erreur]="premiereErreur(f.motDePasse())"
+    >
+      <input
+        id="mot-de-passe"
+        class="saisie"
+        type="password"
+        autocomplete="new-password"
+        aria-describedby="mot-de-passe-note"
+        [attr.aria-invalid]="!!premiereErreur(f.motDePasse())"
+        [formField]="f.motDePasse"
+      />
+    </app-champ>
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+    <button appBouton type="submit" [disabled]="f().submitting()" i18n="@@inscription.bouton">
+      Créer un compte
+    </button>
+  </form>
+  <p>
+    <ng-container i18n="@@inscription.deja">Déjà un compte ?</ng-container>&ngsp;<a
+      routerLink="/connexion"
+      [queryParams]="parametres()"
+      i18n="@@connexion.titre"
+      >Se connecter</a
+    >
+  </p>
+</div>

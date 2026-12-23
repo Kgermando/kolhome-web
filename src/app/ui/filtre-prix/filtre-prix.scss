@@ -1,0 +1,25 @@
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+a {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 var(--espace-4);
+  border: 1px solid var(--trait-champ);
+  border-radius: var(--rayon-sm);
+  background: var(--surface-carte);
+  color: var(--encre);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+
+  &[aria-current] {
+    border-color: var(--nuit);
+    background: var(--nuit);
+    color: var(--on-nuit);
+  }
+}

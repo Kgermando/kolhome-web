@@ -1,0 +1,18 @@
+<div class="messages" role="status">
+  @if (!connexion.enLigne()) {
+    <p class="bandeau hors-ligne">
+      <ng-container i18n="@@appli.hors-ligne"
+        >Vous êtes hors connexion. Les pages déjà vues restent lisibles ; réserver et payer
+        demandent une connexion.</ng-container
+      >
+    </p>
+  }
+  @if (miseAJour.prete()) {
+    <p class="bandeau">
+      <span i18n="@@appli.mise-a-jour">Une nouvelle version de KolHome est prête.</span>
+      <button type="button" class="lien" (click)="miseAJour.recharger()" i18n="@@appli.recharger">
+        Recharger
+      </button>
+    </p>
+  }
+</div>

@@ -1,0 +1,28 @@
+<footer>
+  <div class="conteneur colonnes">
+    <div class="marque">
+      <img
+        ngSrc="logos/kolhome-logo-horizontal-negatif.svg"
+        width="763"
+        height="270"
+        alt="KolHome"
+        disableOptimizedSrcset
+      />
+      <p class="slogan" i18n="@@pied.slogan">Réservez · Vivez · Kolwezi</p>
+      <p class="petit" i18n="@@pied.presentation">
+        Appartements et maisons meublés à la nuitée, contrôlés par l'équipe KolHome.
+      </p>
+    </div>
+    <nav aria-labelledby="pied-compte">
+      <h2 id="pied-compte" class="titre-pied" i18n="@@pied.compte">Votre compte</h2>
+      <ul>
+        <li><a routerLink="/connexion" i18n="@@pied.connexion">Se connecter</a></li>
+        <li><a routerLink="/inscription" i18n="@@pied.inscription">Créer un compte</a></li>
+        <li>
+          <a routerLink="/compte/reservations" i18n="@@pied.reservations">Mes réservations</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <p class="conteneur droits petit">© KolHome · Kolwezi</p>
+</footer>

@@ -1,0 +1,94 @@
+<p i18n="@@admin.paiements.chaque-paiement-ouvrez-compte" class="note">
+  Pour chaque paiement, ouvrez le compte marchand. Confirmez seulement si la référence et le montant
+  y sont. En cas de doute, appelez le client avant de rejeter.
+</p>
+<p class="reussite" role="status">{{ action.message() }}</p>
+<p class="alerte" role="alert">{{ action.erreur() }}</p>
+@if (liste.hasValue()) {
+  <ul class="cartes">
+    @for (p of liste.value(); track p.id) {
+      <li class="carte">
+        <p class="montant">{{ p.montant | montant: p.devise }}</p>
+        <p i18n="@@admin.paiements.recu">
+          {{ types[p.type] }} · {{ operateurs[p.operateur] ?? p.operateur }} · reçu le
+          {{ p.declareLe | date: formatDate }}
+        </p>
+        <p i18n="@@admin.paiements.reference">
+          Référence : <span class="code">{{ p.reference }}</span>
+        </p>
+        <p i18n="@@admin.paiements.arrivee" class="petit doux">
+          <a [routerLink]="['/admin/reservations', p.reservationId]">{{ p.reservation }}</a> ·
+          {{ p.logement }} · arrivée le {{ p.arrivee | date: 'd MMM' }}
+        </p>
+        <p class="petit">
+          {{ p.client.nom }} · <a [href]="'tel:' + p.client.telephone">{{ p.client.telephone }}</a>
+        </p>
+        @if (p.statutReservation === 'expiree') {
+          <p i18n="@@admin.paiements.paye-apres-fin-delai" class="petit note">
+            Payé après la fin du délai. Si vous confirmez sans dates libres, un remboursement sera
+            créé.
+          </p>
+        }
+        @if (aRejeter() === p.id) {
+          <label i18n="@@admin.paiements.motif-lu-par-client" class="petit" [for]="'motif-' + p.id"
+            >Motif, lu par le client</label
+          >
+          <textarea
+            class="saisie"
+            [id]="'motif-' + p.id"
+            maxlength="300"
+            (input)="lireMotif($event)"
+          ></textarea>
+          <div class="actions">
+            <button
+              i18n="@@admin.paiements.rejeter-paiement"
+              appBouton
+              type="button"
+              [disabled]="action.enCours()"
+              (click)="rejeter(p)"
+            >
+              Rejeter le paiement
+            </button>
+            <button
+              i18n="@@admin.paiements.annuler"
+              appBouton
+              variante="contour"
+              type="button"
+              (click)="aRejeter.set('')"
+            >
+              Annuler
+            </button>
+          </div>
+        } @else {
+          <div class="actions">
+            <app-confirmer
+              i18n-libelle="@@admin.paiements.argent-recu"
+              libelle="Argent reçu"
+              variante="secondaire"
+              [question]="question(p)"
+              [desactive]="action.enCours()"
+              (valide)="confirmer(p)"
+            />
+            <button
+              i18n="@@admin.paiements.pas-recu"
+              appBouton
+              variante="contour"
+              type="button"
+              (click)="aRejeter.set(p.id)"
+            >
+              Pas reçu
+            </button>
+          </div>
+        }
+      </li>
+    } @empty {
+      <li i18n="@@admin.paiements.aucun-paiement-attente" class="doux">
+        Aucun paiement en attente.
+      </li>
+    }
+  </ul>
+} @else if (liste.error(); as e) {
+  <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+} @else {
+  <p i18n="@@admin.paiements.chargement" role="status">Chargement…</p>
+}

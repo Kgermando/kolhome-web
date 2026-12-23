@@ -1,0 +1,29 @@
+@let a = annonce();
+<article class="carte">
+  @if (a.photos[0]; as p) {
+    <img
+      [ngSrc]="'photo:' + p.chemin"
+      [ngSrcset]="srcset"
+      sizes="96px"
+      width="96"
+      height="72"
+      alt=""
+    />
+  } @else {
+    <div class="sans-photo" aria-hidden="true"></div>
+  }
+  <div class="texte">
+    <h2 class="titre-3">
+      <a [routerLink]="lien()">{{ a.nom }}</a>
+    </h2>
+    <p i18n="@@espace.carte-annonce.nuit" class="petit doux">
+      {{ a.quartier.nom }} · {{ a.prixNuitCents | dollars }} / nuit
+    </p>
+    <p class="etat">
+      <app-statut-annonce [statut]="a.statut" [pourProprietaire]="pourProprietaire()" />
+      @if (!pourProprietaire()) {
+        <span class="petit doux">{{ a.proprietaire.nom }}</span>
+      }
+    </p>
+  </div>
+</article>

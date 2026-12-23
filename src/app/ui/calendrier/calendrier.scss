@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  max-width: 400px;
+}
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.titre-3::first-letter {
+  text-transform: uppercase;
+}
+button {
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: 600 0.9375rem/1 var(--font-texte);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+.mois {
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+
+  &:disabled {
+    opacity: 0.35;
+  }
+}
+.grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: var(--espace-1);
+  text-align: center;
+}
+.semaine {
+  padding-block: var(--espace-2);
+  color: var(--encre-douce);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.jour {
+  height: 44px;
+  margin-inline: 1px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-sm);
+  background: var(--surface-carte);
+  font-variant-numeric: tabular-nums;
+
+  &:not(:disabled):hover {
+    border-color: var(--encre);
+  }
+  &:disabled {
+    border-color: transparent;
+    background: none;
+    color: var(--encre-douce);
+    font-weight: 400;
+    opacity: 0.55;
+  }
+  // Nuit déjà réservée : barrée, sur fond rosé.
+  &.occupe {
+    background: #f7e1dc;
+    color: var(--alerte);
+    text-decoration: line-through;
+    opacity: 1;
+  }
+  &.dedans {
+    border-color: transparent;
+    background: var(--or-pale);
+  }
+  &[aria-pressed='true'] {
+    border-color: var(--nuit);
+    background: var(--nuit);
+    color: var(--on-nuit);
+  }
+}
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2) var(--espace-4);
+  margin-top: var(--espace-3);
+  color: var(--encre-douce);
+  font-size: 0.8125rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+  }
+}
+.pastille {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+
+  &.libre {
+    border: 1px solid var(--trait-champ);
+    background: var(--surface-carte);
+  }
+  &.pris {
+    background: #f7e1dc;
+    border: 1px solid var(--alerte);
+  }
+  &.choisi {
+    background: var(--nuit);
+  }
+}

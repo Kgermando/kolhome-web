@@ -1,0 +1,47 @@
+// Thème clair uniquement : les couleurs de la charte ne sont pas adaptées au mode sombre.
+// Accent orange (à la place de l'or de la charte), demandé par le propriétaire du projet.
+// Valeurs de la charte (charte/tokens.css), plus trois jetons ajoutés pour le contraste WCAG AA :
+// --nouveau-texte, --trait-champ et --focus.
+:root {
+  --nuit: #14202c;
+  --nuit-profond: #0c141d;
+  --or: #f26b1d;
+  --or-clair: #fdba74;
+  --or-fonce: #c2410c;
+  --or-texte: #c2410c;
+  --or-pale: #ffedd5;
+  --fond: #ffffff;
+  --sable: #f7f5f1;
+  --surface-carte: #ffffff;
+  --trait: #e8e4dd;
+  --encre: #14202c;
+  --encre-douce: #5d6873;
+  --on-nuit: #f5f1ea;
+  --on-or: #14202c;
+  --creme: #fff7ed;
+  --ombre-carte: 0 1px 2px rgb(20 32 44 / 6%), 0 8px 24px rgb(20 32 44 / 8%);
+  --verifie: #2e6b3a;
+  --verifie-pale: #e3efe0;
+  --alerte: #a33a2b;
+  --nouveau-texte: #9a3412;
+  --trait-champ: #857f73;
+  --focus: #14202c;
+
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-6: 24px;
+  --espace-8: 32px;
+  --espace-12: 48px;
+
+  --rayon-sm: 6px;
+  --rayon-md: 8px;
+  --rayon-lg: 20px;
+  --rayon-pilule: 999px;
+
+  --font-titre: 'Poppins', 'Poppins attente', Arial, sans-serif;
+  --font-texte: 'Poppins', 'Poppins attente', Arial, sans-serif;
+
+  color-scheme: light;
+}

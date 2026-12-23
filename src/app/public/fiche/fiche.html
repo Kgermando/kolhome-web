@@ -1,0 +1,195 @@
+@let r = resultat();
+@if (r.etat === 'ok') {
+  @let l = r.valeur;
+  <article class="conteneur page">
+    <app-fil-ariane [etapes]="ariane()" />
+
+    <header>
+      <div class="badges">
+        @if (l.verifie) {
+          <app-badge type="verifie" />
+        }
+        @if (l.exemple) {
+          <app-badge type="exemple" />
+        }
+        @if (l.complet) {
+          <app-badge type="complet" />
+        } @else if (l.nouveau) {
+          <app-badge type="nouveau" />
+        }
+      </div>
+      <h1 class="titre-2" [attr.lang]="l.langueTexte">{{ l.nom }}</h1>
+      <p class="petit lieu">{{ lieu(l) }}</p>
+    </header>
+
+    @if (l.photos.length > 1) {
+      <div
+        class="galerie"
+        tabindex="0"
+        role="region"
+        aria-label="Photos du logement"
+        i18n-aria-label="@@fiche.photos"
+      >
+        <ul>
+          @for (p of l.photos; track p.chemin) {
+            <li>
+              <app-photo-logement
+                [logement]="l"
+                [photo]="p"
+                [prioritaire]="$first"
+                [sizes]="
+                  $first ? '(min-width: 960px) 560px, 92vw' : '(min-width: 960px) 280px, 92vw'
+                "
+              />
+            </li>
+          }
+        </ul>
+      </div>
+    } @else {
+      <app-photo-logement
+        class="unique"
+        [logement]="l"
+        [photo]="l.photo"
+        [prioritaire]="true"
+        sizes="(min-width: 960px) 760px, 100vw"
+      />
+    }
+
+    <div class="colonnes">
+      <div class="contenu">
+        <ul class="points">
+          <li><app-icone nom="lit" />{{ chambres(l.chambres) }}</li>
+          <li><app-icone nom="personnes" />{{ personnes(l.capacite) }}</li>
+        </ul>
+
+        <section class="disponibilites" aria-labelledby="titre-dispo">
+          <h2 id="titre-dispo" class="titre-3" i18n="@@fiche.disponibilites">Disponibilités</h2>
+          @defer (on viewport) {
+            @if (datesPrises.error()) {
+              <p class="alerte" role="alert" i18n="@@fiche.dispo.erreur">
+                Le calendrier n'a pas pu être chargé. Réessayez dans un instant.
+              </p>
+            } @else {
+              <app-calendrier
+                [occupees]="datesPrises.value()"
+                [(arrivee)]="debut"
+                [(depart)]="fin"
+              />
+            }
+            <p class="petit consigne" aria-live="polite">
+              @if (debut() && fin()) {
+                <ng-container i18n="@@reserver.sejour"
+                  >Du {{ debut() | date: 'd MMMM y' }} au
+                  {{ fin() | date: 'd MMMM y' }}</ng-container
+                >
+                <button
+                  type="button"
+                  class="effacer"
+                  (click)="effacer()"
+                  i18n="@@fiche.dispo.effacer"
+                >
+                  Effacer les dates
+                </button>
+              } @else if (debut()) {
+                <ng-container i18n="@@reserver.choisir-depart"
+                  >Choisissez le jour du départ.</ng-container
+                >
+              } @else {
+                <ng-container i18n="@@reserver.choisir-arrivee"
+                  >Choisissez le jour de l'arrivée.</ng-container
+                >
+              }
+            </p>
+          } @placeholder {
+            <div class="calendrier-attente"></div>
+          }
+        </section>
+
+        @if (l.description) {
+          <section>
+            <h2 class="titre-3" i18n="@@fiche.description">Le logement</h2>
+            <p class="description" [attr.lang]="l.langueTexte">{{ l.description }}</p>
+          </section>
+        }
+
+        @if (l.equipements.length) {
+          <section>
+            <h2 class="titre-3" i18n="@@fiche.equipements">Équipements</h2>
+            <ul class="points">
+              @for (e of l.equipements; track e) {
+                <li><app-icone [nom]="e" />{{ equipements[e] }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        @if (l.video; as v) {
+          <section>
+            <h2 class="titre-3" i18n="@@fiche.video">Vidéo de la visite</h2>
+            <video controls playsinline preload="none" [src]="'/medias/' + v.chemin"></video>
+          </section>
+        }
+      </div>
+
+      <aside class="carte-resa" aria-labelledby="titre-resa">
+        <h2 id="titre-resa" class="sr-only" i18n="@@fiche.resa.titre">Réservation</h2>
+        <app-prix class="prix-nuit" [cents]="l.prixNuitCents" />
+        <app-bascule-monnaie />
+        @if (devis.hasValue() && debut() && fin()) {
+          @let d = devis.value();
+          <dl class="lignes devis">
+            <div>
+              <dt i18n="@@reserver.nuits">Nuits</dt>
+              <dd>{{ d.nuits }}</dd>
+            </div>
+            <div class="total">
+              <dt i18n="@@reserver.total">Total</dt>
+              <dd>{{ d.total | montant }}</dd>
+            </div>
+          </dl>
+        } @else {
+          <p class="petit astuce" i18n="@@fiche.astuce-dates">
+            Choisissez vos dates sur le calendrier.
+          </p>
+        }
+        <a
+          class="resa-large"
+          appBouton
+          variante="principal"
+          [routerLink]="['/reserver', l.slug]"
+          [queryParams]="dates()"
+          i18n="@@reserver.titre"
+          >Réserver</a
+        >
+        <app-contact-whatsapp [message]="question(l.nom)" />
+        <p class="petit note" i18n="@@fiche.resa.note">
+          Acompte de 50 % par mobile money. Le reste est à payer avant l'arrivée.
+        </p>
+      </aside>
+    </div>
+
+    <div class="barre-resa">
+      @if (devis.hasValue() && debut() && fin()) {
+        <p class="prix-nuit">
+          {{ devis.value().total | montant }}
+          <span class="petit" i18n="@@fiche.barre-nuits">{devis.value().nuits, plural,
+            =1 {1 nuit}
+            other {{{ devis.value().nuits }} nuits}
+          }</span>
+        </p>
+      } @else {
+        <app-prix class="prix-nuit" [cents]="l.prixNuitCents" />
+      }
+      <a
+        appBouton
+        variante="principal"
+        [routerLink]="['/reserver', l.slug]"
+        [queryParams]="dates()"
+        i18n="@@reserver.titre"
+        >Réserver</a
+      >
+    </div>
+  </article>
+} @else {
+  <app-etat-page [etat]="r.etat" />
+}

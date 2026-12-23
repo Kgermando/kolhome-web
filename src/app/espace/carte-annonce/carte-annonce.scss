@@ -1,0 +1,28 @@
+.carte {
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espace-3);
+  padding: var(--espace-3);
+}
+img,
+.sans-photo {
+  width: 96px;
+  height: 72px;
+  border-radius: var(--rayon-sm);
+  object-fit: cover;
+  background: var(--sable);
+}
+.texte {
+  display: grid;
+  gap: var(--espace-1);
+  min-width: 0;
+}
+h2 a {
+  color: var(--encre);
+}
+.etat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}

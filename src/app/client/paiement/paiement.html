@@ -1,0 +1,74 @@
+<section class="encadre">
+  @if (!tardif()) {
+    <h2 class="titre-3">
+      @if (du().type === 'solde') {
+        <ng-container i18n="@@paiement.payer-solde">Payer le solde</ng-container>
+      } @else {
+        <ng-container i18n="@@paiement.payer">Payer pour garder vos dates</ng-container>
+      }
+    </h2>
+  }
+  <form class="formulaire" [formRoot]="f">
+    @if (du().montant.cdf !== null) {
+      <fieldset>
+        <legend i18n="@@paiement.monnaie">Dans quelle monnaie ?</legend>
+        <label>
+          <input type="radio" value="USD" [formField]="f.devise" />{{ du().montant | montant }}
+        </label>
+        <label>
+          <input type="radio" value="CDF" [formField]="f.devise" />{{
+            du().montant | montant: 'CDF'
+          }}
+        </label>
+      </fieldset>
+    }
+    <fieldset>
+      <legend i18n="@@paiement.operateur">Avec quel opérateur ?</legend>
+      @for (o of operateurs(); track o.code) {
+        <label><input type="radio" [value]="o.code" [formField]="f.operateur" />{{ o.nom }}</label>
+      }
+      @if (premiereErreur(f.operateur()); as message) {
+        <p class="petit alerte">{{ message }}</p>
+      }
+    </fieldset>
+
+    @if (!tardif() && operateur(); as o) {
+      <div class="consigne" aria-live="polite">
+        <p i18n="@@paiement.envoyez">
+          Envoyez <strong>{{ du().montant | montant: devise() }}</strong> au numéro marchand :
+        </p>
+        <p class="numero">{{ o.numero }}</p>
+        @if (o.nomMarchand) {
+          <p class="petit" i18n="@@paiement.nom">Nom affiché : {{ o.nomMarchand }}</p>
+        }
+      </div>
+    }
+
+    <app-champ
+      pour="reference"
+      libelle="Référence de la transaction"
+      i18n-libelle="@@paiement.reference"
+      aide="Elle est dans le SMS de votre opérateur."
+      i18n-aide="@@paiement.reference.aide"
+      [erreur]="premiereErreur(f.reference())"
+    >
+      <input
+        id="reference"
+        class="saisie"
+        type="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        aria-describedby="reference-note"
+        [attr.aria-invalid]="!!premiereErreur(f.reference())"
+        [formField]="f.reference"
+      />
+    </app-champ>
+    @if (erreur()) {
+      <p class="alerte" role="alert">{{ erreur() }}</p>
+    }
+    <button appBouton type="submit" [disabled]="f().submitting()" i18n="@@paiement.envoyer">
+      Envoyer la référence
+    </button>
+  </form>
+</section>

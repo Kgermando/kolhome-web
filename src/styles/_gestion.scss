@@ -1,0 +1,158 @@
+// Pièces communes aux espaces admin et propriétaire.
+main:has(app-espace) ~ app-pied-de-page {
+  display: none;
+}
+.page-gestion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-6);
+  padding-block: var(--espace-6) var(--espace-8);
+}
+.section {
+  display: grid;
+  gap: var(--espace-3);
+}
+.entete-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+.cartes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-3);
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.carte {
+  display: grid;
+  align-content: start;
+  gap: var(--espace-2);
+  padding: var(--espace-4);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-md);
+  background: var(--surface-carte);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+.montant {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.doux {
+  color: var(--encre-douce);
+}
+.code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.reussite {
+  color: var(--verifie);
+  font-weight: 600;
+}
+.alerte:empty,
+.reussite:empty {
+  display: none;
+}
+.note {
+  padding: var(--espace-3) var(--espace-4);
+  border-left: 3px solid var(--or);
+  border-radius: var(--rayon-sm);
+  background: var(--sable);
+}
+// Filtres en pastilles, qui défilent sur un petit écran.
+.filtres {
+  display: flex;
+  gap: var(--espace-2);
+  margin-inline: calc(-1 * var(--espace-4));
+  padding: 0 var(--espace-4) var(--espace-1);
+  overflow-x: auto;
+
+  a {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--espace-4);
+    border: 1px solid var(--trait-champ);
+    border-radius: var(--rayon-pilule);
+    color: var(--encre);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &[aria-current='page'] {
+      border-color: var(--nuit);
+      background: var(--nuit);
+      color: var(--on-nuit);
+    }
+  }
+}
+.tuiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-3);
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tuile {
+  display: grid;
+  gap: var(--espace-1);
+  padding: var(--espace-4);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-md);
+  color: var(--encre);
+  text-decoration: none;
+
+  strong {
+    font-size: 1.75rem;
+    line-height: 2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  span {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  &.a-faire {
+    border-color: var(--or);
+    background: var(--or-pale);
+  }
+}
+a.tuile:hover {
+  border-color: var(--trait-champ);
+}
+textarea.saisie {
+  min-height: 120px;
+  resize: vertical;
+}
+
+// Dans les espaces, sur téléphone, les messages de l'application restent au-dessus de la barre de navigation.
+@media (max-width: 959px) {
+  body:has(app-espace) app-bandeau-appli {
+    bottom: calc(61px + env(safe-area-inset-bottom));
+    padding-bottom: 0;
+  }
+}
+
+// Sur la fiche d'un logement, les messages restent au-dessus de la barre « Réserver ».
+@media (max-width: 959px) {
+  body:has(.barre-resa) app-bandeau-appli {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    padding-bottom: 0;
+  }
+}

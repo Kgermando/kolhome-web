@@ -1,0 +1,106 @@
+<div class="page-gestion">
+  <p i18n="@@proprietaire.logement.mes-logements" class="petit">
+    <a routerLink="/proprietaire/logements">Mes logements</a>
+  </p>
+  @if (ressource.hasValue()) {
+    @let a = ressource.value();
+    <header class="section">
+      <h1 class="titre-2">{{ a.nom }}</h1>
+      <p><app-statut-annonce [statut]="a.statut" [pourProprietaire]="true" /></p>
+      <p>{{ explications[a.statut] }}</p>
+      @if (a.remarque && a.statut === 'brouillon') {
+        <p i18n="@@proprietaire.logement.corriger" class="note">
+          <strong>À corriger :</strong> {{ a.remarque }}
+        </p>
+      }
+      @if (a.statut === 'publie') {
+        <p i18n="@@proprietaire.logement.voir-page-site" class="petit">
+          <a [routerLink]="['/logement', a.slug]">Voir la page sur le site</a>
+        </p>
+      }
+    </header>
+    <p class="reussite" role="status">{{ action.message() }}</p>
+    <p class="alerte" role="alert">{{ action.erreur() }}</p>
+
+    @if (a.commissionBps; as bps) {
+      <p i18n="@@proprietaire.logement.commission-kolhome-nuit-recevez" class="encadre">
+        Commission KolHome : <strong>{{ pourcentage(bps) }}</strong>. Sur une nuit à
+        {{ a.prixNuitCents | dollars }}, vous recevez <strong>{{ part()! | dollars }}</strong>.
+      </p>
+    }
+
+    @if (a.statut === 'brouillon') {
+      <app-photos-annonce [annonce]="a" (modifiee)="actualiser($event)" />
+      <section class="section" aria-labelledby="titre-envoi">
+        <h2 i18n="@@proprietaire.logement.pret" id="titre-envoi" class="titre-3">Prêt ?</h2>
+        <app-confirmer
+          i18n-libelle="@@proprietaire.logement.envoyer-kolhome"
+          i18n-oui="@@proprietaire.logement.envoyer"
+          i18n-question="@@proprietaire.logement.apres-envoi-seul-kolhome"
+          libelle="Envoyer à KolHome"
+          variante="secondaire"
+          question="Après l'envoi, seul KolHome pourra changer la description et les photos. Envoyer ?"
+          oui="Envoyer"
+          [desactive]="!a.photos.length || action.enCours()"
+          (valide)="envoyer()"
+        />
+        @if (!a.photos.length) {
+          <p i18n="@@proprietaire.logement.ajoutez-abord-moins-photo" class="petit doux">
+            Ajoutez d'abord au moins une photo.
+          </p>
+        }
+      </section>
+      <section class="section" aria-labelledby="titre-description">
+        <h2 i18n="@@proprietaire.logement.description" id="titre-description" class="titre-3">
+          Description
+        </h2>
+        <app-formulaire-annonce
+          [annonce]="a"
+          [envoi]="action.enCours()"
+          (enregistre)="enregistrer($event)"
+        />
+      </section>
+    } @else {
+      @if (a.statut === 'publie' || a.statut === 'suspendu') {
+        <section class="section" aria-labelledby="titre-prix">
+          <h2 i18n="@@proprietaire.logement.prix-nuit" id="titre-prix" class="titre-3">
+            Prix d'une nuit
+          </h2>
+          <p i18n="@@proprietaire.logement.reservations-deja-faites-gardent" class="petit doux">
+            Les réservations déjà faites gardent leur prix.
+          </p>
+          <label i18n="@@proprietaire.logement.dollars" for="prix" class="petit">En dollars</label>
+          <div class="actions">
+            <input
+              id="prix"
+              class="saisie court"
+              type="number"
+              inputmode="decimal"
+              min="5"
+              max="2000"
+              step="0.5"
+              [value]="prix()"
+              (input)="lirePrix($event)"
+            />
+            <button
+              i18n="@@proprietaire.logement.changer-prix"
+              appBouton
+              variante="contour"
+              type="button"
+              [disabled]="action.enCours()"
+              (click)="changerPrix()"
+            >
+              Changer le prix
+            </button>
+          </div>
+        </section>
+        <app-dates-bloquees [logement]="a.id" />
+      }
+      <app-photos-annonce [annonce]="a" [modifiable]="false" />
+    }
+  } @else if (ressource.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@proprietaire.logement.chargement" role="status">Chargement…</p>
+  }
+</div>

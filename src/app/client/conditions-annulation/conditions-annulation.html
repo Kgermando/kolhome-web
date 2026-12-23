@@ -1,0 +1,15 @@
+@let g = reglages();
+<h2 class="titre-3" i18n="@@annulation.conditions">Si vous annulez</h2>
+<ul class="petit">
+  <li i18n="@@annulation.totale">
+    Jusqu'à {{ jours() }} jours avant l'arrivée : tout ce que vous avez payé est remboursé.
+  </li>
+  <li i18n="@@annulation.partielle">
+    De {{ jours() }} jours à {{ g.remboursementPartielHeures }} heures avant :
+    {{ g.remboursementPartielPct }} % sont remboursés.
+  </li>
+  <li i18n="@@annulation.aucune">
+    Moins de {{ g.remboursementPartielHeures }} heures avant, ou si vous ne venez pas : pas de
+    remboursement.
+  </li>
+</ul>

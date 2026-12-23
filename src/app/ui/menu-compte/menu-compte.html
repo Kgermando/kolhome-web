@@ -1,0 +1,50 @@
+<button
+  #bouton
+  type="button"
+  class="declencheur"
+  aria-controls="menu-compte"
+  [attr.aria-expanded]="ouvert()"
+  (click)="basculer()"
+>
+  @if (utilisateur()) {
+    <app-icone nom="compte" />
+    <span class="libelle" i18n="@@menu.mon-compte">Mon compte</span>
+  } @else {
+    <app-icone nom="langue" />
+    <span aria-hidden="true">{{ langue.toUpperCase() }}</span>
+    <span class="sr-only" i18n="@@menu.options">Langue et options</span>
+  }
+  <app-icone class="chevron" nom="chevron" />
+</button>
+
+<div id="menu-compte" class="panneau" [hidden]="!ouvert()">
+  @if (utilisateur(); as u) {
+    <div class="qui">
+      <p class="nom">{{ u.nom }}</p>
+      <p class="petit doux">{{ u.telephone }}</p>
+    </div>
+    <ul class="liens">
+      @for (l of liens(); track l.chemin) {
+        <li>
+          <a [routerLink]="l.chemin" (click)="fermer()">{{ l.libelle }}</a>
+        </li>
+      }
+    </ul>
+  }
+
+  <!-- Le menu des langues porte déjà le nom « Langue » pour les lecteurs d’écran. -->
+  <p class="rubrique" aria-hidden="true" i18n="@@menu.langue">Langue</p>
+  <app-selecteur-langue />
+
+  <div class="pied">
+    @if (utilisateur()) {
+      <button type="button" class="action" (click)="deconnecter()" i18n="@@menu.deconnecter">
+        Se déconnecter
+      </button>
+    } @else {
+      <a class="action" routerLink="/connexion" (click)="fermer()" i18n="@@menu.connecter"
+        >Se connecter</a
+      >
+    }
+  </div>
+</div>

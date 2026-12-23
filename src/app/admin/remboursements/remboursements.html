@@ -1,0 +1,41 @@
+<p i18n="@@admin.remboursements.envoyez-argent-numero-client" class="note">
+  Envoyez l'argent au numéro du client, puis notez-le ici. Le client voit le remboursement dans son
+  compte.
+</p>
+<p class="reussite" role="status">{{ action.message() }}</p>
+<p class="alerte" role="alert">{{ action.erreur() }}</p>
+@if (liste.hasValue()) {
+  <ul class="cartes">
+    @for (b of liste.value(); track b.id) {
+      <li class="carte">
+        <p class="montant">{{ b.montantCents | dollars }}</p>
+        <p i18n="@@admin.remboursements.le">
+          {{ motifs[b.motif] ?? b.motif }} · le {{ b.creeLe | date: 'd MMM' }}
+        </p>
+        <p>
+          {{ b.client.nom }} · <a [href]="'tel:' + b.client.telephone">{{ b.client.telephone }}</a>
+        </p>
+        <p class="petit">
+          <a [routerLink]="['/admin/reservations', b.reservationId]">{{ b.reservation }}</a>
+        </p>
+        <app-confirmer
+          i18n-libelle="@@admin.remboursements.argent-renvoye"
+          i18n-oui="@@admin.remboursements.oui-c-envoye"
+          libelle="Argent renvoyé"
+          variante="secondaire"
+          [question]="question(b)"
+          oui="Oui, c'est envoyé"
+          (valide)="fait(b)"
+        />
+      </li>
+    } @empty {
+      <li i18n="@@admin.remboursements.aucun-remboursement-faire" class="doux">
+        Aucun remboursement à faire.
+      </li>
+    }
+  </ul>
+} @else if (liste.error(); as e) {
+  <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+} @else {
+  <p i18n="@@admin.remboursements.chargement" role="status">Chargement…</p>
+}

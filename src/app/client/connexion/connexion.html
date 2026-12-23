@@ -1,0 +1,53 @@
+<div class="conteneur page-client">
+  <h1 class="titre-1" i18n="@@connexion.titre">Se connecter</h1>
+  <app-bouton-google [retour]="retour()" />
+  <form class="formulaire" [formRoot]="f">
+    <app-champ
+      pour="telephone"
+      libelle="Numéro de téléphone"
+      i18n-libelle="@@champ.telephone"
+      [erreur]="premiereErreur(f.telephone())"
+    >
+      <input
+        id="telephone"
+        class="saisie"
+        type="tel"
+        autocomplete="username"
+        aria-describedby="telephone-note"
+        [attr.aria-invalid]="!!premiereErreur(f.telephone())"
+        [formField]="f.telephone"
+      />
+    </app-champ>
+    <app-champ
+      pour="mot-de-passe"
+      libelle="Mot de passe"
+      i18n-libelle="@@champ.mot-de-passe"
+      [erreur]="premiereErreur(f.motDePasse())"
+    >
+      <input
+        id="mot-de-passe"
+        class="saisie"
+        type="password"
+        autocomplete="current-password"
+        aria-describedby="mot-de-passe-note"
+        [attr.aria-invalid]="!!premiereErreur(f.motDePasse())"
+        [formField]="f.motDePasse"
+      />
+    </app-champ>
+    <p class="alerte" role="alert">{{ erreur() }}</p>
+    <button appBouton type="submit" [disabled]="f().submitting()" i18n="@@connexion.bouton">
+      Se connecter
+    </button>
+  </form>
+  <p>
+    <ng-container i18n="@@connexion.pas-de-compte">Pas encore de compte ?</ng-container>&ngsp;<a
+      routerLink="/inscription"
+      [queryParams]="parametres()"
+      i18n="@@inscription.titre"
+      >Créer un compte</a
+    >
+  </p>
+  <p class="petit" i18n="@@connexion.oubli">
+    Mot de passe oublié ? Contactez l'équipe KolHome, qui vérifiera votre identité.
+  </p>
+</div>

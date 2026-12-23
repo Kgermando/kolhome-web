@@ -1,0 +1,35 @@
+<a class="evitement" href="#contenu" (click)="allerAuContenu($event)" i18n="@@entete.contenu"
+  >Aller au contenu</a
+>
+<header>
+  <div class="conteneur">
+    <a class="logo" routerLink="/" aria-label="KolHome, accueil" i18n-aria-label="@@entete.accueil">
+      <img
+        ngSrc="logos/kolhome-logo-horizontal.svg"
+        width="763"
+        height="270"
+        alt=""
+        loading="eager"
+        disableOptimizedSrcset
+      />
+    </a>
+    <nav class="liens" aria-label="Menu principal" i18n-aria-label="@@entete.menu">
+      <a
+        class="large"
+        routerLink="/logements"
+        routerLinkActive="actif"
+        ariaCurrentWhenActive="page"
+        i18n="@@entete.logements"
+        >Logements</a
+      >
+      <a
+        routerLink="/contact"
+        routerLinkActive="actif"
+        ariaCurrentWhenActive="page"
+        i18n="@@entete.contact"
+        >Contact</a
+      >
+    </nav>
+    <app-menu-compte />
+  </div>
+</header>

@@ -1,0 +1,82 @@
+<div class="page-gestion">
+  <h1 i18n="@@admin.reglages.reglages" class="titre-1">Réglages</h1>
+  <p class="reussite" role="status">{{ action.message() }}</p>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+  @if (donnees.hasValue()) {
+    @let d = donnees.value();
+    <section class="section encadre" aria-labelledby="titre-whatsapp">
+      <h2 i18n="@@admin.reglages.whatsapp-kolhome" id="titre-whatsapp" class="titre-3">
+        WhatsApp de KolHome
+      </h2>
+      <p i18n="@@admin.reglages.numero-bouton-contacter-whatsapp" class="petit doux">
+        Numéro du bouton « Contacter sur WhatsApp ». Vide : le bouton est caché.
+      </p>
+      <label i18n="@@admin.reglages.numero" for="whatsapp" class="petit">Numéro</label>
+      <div class="actions">
+        <input id="whatsapp" class="saisie" type="tel" [value]="d.reglages.whatsapp ?? ''" />
+        <button
+          i18n="@@admin.reglages.enregistrer"
+          appBouton
+          variante="contour"
+          type="button"
+          [disabled]="action.enCours()"
+          (click)="whatsapp()"
+        >
+          Enregistrer
+        </button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titre-marchands">
+      <h2 i18n="@@admin.reglages.numeros-marchands" id="titre-marchands" class="titre-3">
+        Numéros marchands
+      </h2>
+      <p i18n="@@admin.reglages.client-envoie-argent-ces" class="petit doux">
+        Le client envoie l'argent à ces numéros. Un opérateur sans numéro n'est pas proposé.
+      </p>
+      <ul class="cartes">
+        @for (o of d.operateurs; track o.code) {
+          <li class="carte">
+            <p>
+              <strong>{{ o.nom }}</strong>
+            </p>
+            <label i18n="@@admin.reglages.numero-marchand" [for]="'numero-' + o.code" class="petit"
+              >Numéro marchand</label
+            >
+            <input
+              [id]="'numero-' + o.code"
+              class="saisie"
+              type="text"
+              inputmode="tel"
+              [value]="o.numero ?? ''"
+            />
+            <label
+              i18n="@@admin.reglages.nom-affiche-chez-operateur"
+              [for]="'nom-' + o.code"
+              class="petit"
+              >Nom affiché chez l'opérateur</label
+            >
+            <input
+              [id]="'nom-' + o.code"
+              class="saisie"
+              type="text"
+              [value]="o.nomMarchand ?? ''"
+            />
+            <button
+              i18n="@@admin.reglages.enregistrer"
+              appBouton
+              variante="contour"
+              type="button"
+              [disabled]="action.enCours()"
+              (click)="operateur(o)"
+            >
+              Enregistrer
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else if (donnees.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  }
+</div>

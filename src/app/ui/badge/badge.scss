@@ -1,0 +1,27 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-1);
+  padding: var(--espace-1) var(--espace-2);
+  border: 1px solid transparent;
+  border-radius: var(--rayon-sm);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+:host(.verifie) {
+  background: var(--verifie-pale);
+  color: var(--verifie);
+}
+:host(.nouveau) {
+  background: var(--or-pale);
+  color: var(--nouveau-texte);
+}
+:host(.complet) {
+  border-color: currentColor;
+  color: var(--alerte);
+}
+:host(.exemple) {
+  border-color: var(--trait-champ);
+  color: var(--encre-douce);
+}

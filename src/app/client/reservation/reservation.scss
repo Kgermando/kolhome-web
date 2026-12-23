@@ -1,0 +1,24 @@
+header,
+.bloc,
+.bloc ul {
+  display: grid;
+  justify-items: start;
+  gap: var(--espace-2);
+}
+.bloc {
+  gap: var(--espace-3);
+}
+.bloc ul,
+.encadre {
+  width: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+}
+summary {
+  padding-block: var(--espace-3);
+  font-weight: 600;
+  cursor: pointer;
+}

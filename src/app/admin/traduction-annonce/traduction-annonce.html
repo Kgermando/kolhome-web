@@ -1,0 +1,65 @@
+@let id = 'traduction-' + langue();
+<form class="formulaire encadre" [formRoot]="f" [attr.aria-labelledby]="id + '-titre'">
+  <h3 [id]="id + '-titre'">{{ nomLangue() }}</h3>
+  @if (actuelle(); as t) {
+    @if (t.aRevoir) {
+      <p i18n="@@admin.traduction-annonce.texte-francais-change-depuis" class="note">
+        Le texte français a changé depuis cette traduction : relisez-la.
+      </p>
+    }
+  } @else {
+    <p i18n="@@admin.traduction-annonce.pas-encore-traduit-site" class="petit doux">
+      Pas encore traduit : le site montre le texte français.
+    </p>
+  }
+
+  <app-champ
+    i18n-aide="@@admin.traduction-annonce.laisser-vide-retirer-traduction"
+    i18n-libelle="@@admin.traduction-annonce.nom"
+    [pour]="id + '-nom'"
+    libelle="Nom"
+    aide="Laisser vide pour retirer la traduction."
+    [erreur]="premiereErreur(f.nom())"
+  >
+    <input
+      [id]="id + '-nom'"
+      class="saisie"
+      type="text"
+      [attr.lang]="langue()"
+      [attr.aria-describedby]="id + '-nom-note'"
+      [attr.aria-invalid]="!!premiereErreur(f.nom())"
+      [formField]="f.nom"
+    />
+  </app-champ>
+
+  <app-champ
+    i18n-libelle="@@admin.traduction-annonce.description"
+    [pour]="id + '-description'"
+    libelle="Description"
+    [erreur]="premiereErreur(f.description())"
+  >
+    <textarea
+      [id]="id + '-description'"
+      class="saisie"
+      [attr.lang]="langue()"
+      [attr.aria-describedby]="id + '-description-note'"
+      [formField]="f.description"
+    ></textarea>
+  </app-champ>
+
+  <label class="case">
+    <input type="checkbox" [formField]="f.relue" />
+    <span i18n="@@admin.traduction-annonce.relue"
+      >Relue par une personne qui parle cette langue</span
+    >
+  </label>
+  <p i18n="@@admin.traduction-annonce.seules-traductions-relues-sont" class="petit doux">
+    Seules les traductions relues sont proposées aux moteurs de recherche.
+  </p>
+
+  <p class="reussite" role="status">{{ action.message() }}</p>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+  <button appBouton variante="contour" type="submit" [disabled]="action.enCours()">
+    {{ bouton() }}
+  </button>
+</form>

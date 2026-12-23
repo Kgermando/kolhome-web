@@ -1,0 +1,50 @@
+:host {
+  /* En surimpression en bas de l'écran : apparaître ne déplace pas la page. */
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  display: grid;
+  padding-bottom: env(safe-area-inset-bottom);
+  pointer-events: none;
+}
+:host:has(.bandeau) {
+  pointer-events: auto;
+}
+.messages:empty {
+  display: none;
+}
+.bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2) var(--espace-4);
+  margin: 0;
+  padding: var(--espace-3) var(--espace-4);
+  background: var(--sable);
+  border-top: 1px solid var(--trait);
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 12%);
+  color: var(--encre);
+  font-size: 0.9375rem;
+}
+.hors-ligne {
+  background: var(--or-pale);
+}
+button {
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  text-decoration: underline;
+}
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

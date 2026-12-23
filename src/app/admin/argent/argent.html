@@ -1,0 +1,29 @@
+<div class="page-gestion">
+  <h1 i18n="@@admin.argent.argent" class="titre-1">Argent</h1>
+  <nav i18n-aria-label="@@admin.argent.argent" class="filtres" aria-label="Argent">
+    <a
+      i18n="@@admin.argent.paiements-recus"
+      routerLink="paiements"
+      routerLinkActive
+      ariaCurrentWhenActive="page"
+      >Paiements reçus</a
+    >
+    <a
+      i18n="@@admin.argent.remboursements"
+      routerLink="remboursements"
+      routerLinkActive
+      ariaCurrentWhenActive="page"
+      >Remboursements</a
+    >
+    @if (admin()) {
+      <a
+        i18n="@@admin.argent.proprietaires"
+        routerLink="versements"
+        routerLinkActive
+        ariaCurrentWhenActive="page"
+        >Propriétaires</a
+      >
+    }
+  </nav>
+  <router-outlet />
+</div>

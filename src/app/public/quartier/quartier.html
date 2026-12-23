@@ -1,0 +1,26 @@
+@let r = resultat();
+@if (r.etat === 'ok') {
+  @let q = r.valeur.quartier;
+  <div class="conteneur page">
+    <app-fil-ariane [etapes]="ariane()" />
+    <h1 class="titre-1" i18n="@@quartier.titre">Logements meublés, {{ q.nom }}, Kolwezi</h1>
+    <div class="entete">
+      <p class="intro" [attr.lang]="q.langueTexte">{{ q.texte }}</p>
+      <p class="compte" i18n="@@quartier.compte">
+        {r.valeur.liste.total, plural,
+          =0 {Aucun logement}
+          =1 {1 logement}
+          other {{{ r.valeur.liste.total }} logements}
+        }
+      </p>
+    </div>
+    <div class="outils">
+      <app-filtre-prix [actif]="prix() ?? null" />
+      <app-bascule-monnaie />
+    </div>
+    <app-grille-logements [logements]="r.valeur.liste.logements" />
+    <app-pagination [page]="r.valeur.liste.page" [pages]="r.valeur.liste.pages" />
+  </div>
+} @else {
+  <app-etat-page [etat]="r.etat" />
+}

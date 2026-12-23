@@ -1,0 +1,27 @@
+@if (pages() > 1) {
+  <nav aria-label="Pages" i18n-aria-label="@@pagination.titre">
+    @if (page() > 1) {
+      <a
+        appBouton
+        variante="contour"
+        [routerLink]="[]"
+        [queryParams]="{ page: page() === 2 ? null : page() - 1 }"
+        queryParamsHandling="merge"
+        i18n="@@pagination.precedent"
+        >Page précédente</a
+      >
+    }
+    <p class="petit" i18n="@@pagination.position">Page {{ page() }} sur {{ pages() }}</p>
+    @if (page() < pages()) {
+      <a
+        appBouton
+        variante="contour"
+        [routerLink]="[]"
+        [queryParams]="{ page: page() + 1 }"
+        queryParamsHandling="merge"
+        i18n="@@pagination.suivant"
+        >Page suivante</a
+      >
+    }
+  </nav>
+}

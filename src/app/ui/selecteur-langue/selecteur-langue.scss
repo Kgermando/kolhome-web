@@ -1,0 +1,23 @@
+a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-2);
+  min-height: 44px;
+  padding: 0 var(--espace-4);
+  color: var(--encre);
+  font-size: 0.9375rem;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--sable);
+  }
+  &[aria-current] {
+    color: var(--or-texte);
+    font-weight: 600;
+  }
+  app-icone {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,0 +1,20 @@
+<nav aria-label="Langue" i18n-aria-label="@@langue.choisir">
+  <ul>
+    @for (l of liens(); track l.code) {
+      <li>
+        <a
+          [href]="l.href"
+          [attr.hreflang]="l.code"
+          [attr.lang]="l.code"
+          [attr.aria-current]="l.code === langue ? 'true' : null"
+          (click)="retenir(l.code)"
+        >
+          <span>{{ l.nom }}</span>
+          @if (l.code === langue) {
+            <app-icone nom="coche" />
+          }
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

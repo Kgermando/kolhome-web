@@ -1,0 +1,155 @@
+<form class="formulaire" [formRoot]="f">
+  <fieldset>
+    <legend i18n="@@espace.formulaire-annonce.type-logement">Type de logement</legend>
+    <div class="choix">
+      <label
+        ><input type="radio" value="appartement" [formField]="f.type" /><span
+          i18n="@@espace.formulaire-annonce.type-appartement"
+          >Appartement</span
+        ></label
+      >
+      <label
+        ><input type="radio" value="maison" [formField]="f.type" /><span
+          i18n="@@espace.formulaire-annonce.type-maison"
+          >Maison</span
+        ></label
+      >
+    </div>
+  </fieldset>
+
+  <app-champ
+    i18n-aide="@@espace.formulaire-annonce.par-exemple-appartement-2"
+    i18n-libelle="@@espace.formulaire-annonce.nom-affiche-site"
+    pour="annonce-nom"
+    libelle="Nom affiché sur le site"
+    aide="Par exemple : Appartement 2 chambres près du marché. Sans numéro de téléphone."
+    [erreur]="premiereErreur(f.nom())"
+  >
+    <input
+      id="annonce-nom"
+      class="saisie"
+      type="text"
+      aria-describedby="annonce-nom-note"
+      [attr.aria-invalid]="!!premiereErreur(f.nom())"
+      [formField]="f.nom"
+    />
+  </app-champ>
+
+  <app-champ
+    i18n-libelle="@@espace.formulaire-annonce.quartier"
+    pour="annonce-quartier"
+    libelle="Quartier"
+    [erreur]="premiereErreur(f.quartier())"
+  >
+    <select
+      id="annonce-quartier"
+      class="saisie"
+      aria-describedby="annonce-quartier-note"
+      [attr.aria-invalid]="!!premiereErreur(f.quartier())"
+      [formField]="f.quartier"
+    >
+      <option i18n="@@espace.formulaire-annonce.choisir" value="">Choisir…</option>
+      @if (quartiers.hasValue()) {
+        @for (q of quartiers.value(); track q.slug) {
+          <option [value]="q.slug">{{ q.nom }}</option>
+        }
+      }
+    </select>
+  </app-champ>
+
+  <div class="deux">
+    <app-champ
+      i18n-aide="@@espace.formulaire-annonce.0-studio"
+      i18n-libelle="@@espace.formulaire-annonce.chambres"
+      pour="annonce-chambres"
+      libelle="Chambres"
+      aide="0 pour un studio."
+      [erreur]="premiereErreur(f.chambres())"
+    >
+      <input
+        id="annonce-chambres"
+        class="saisie"
+        type="number"
+        inputmode="numeric"
+        aria-describedby="annonce-chambres-note"
+        [formField]="f.chambres"
+      />
+    </app-champ>
+    <app-champ
+      i18n-libelle="@@espace.formulaire-annonce.personnes-plus"
+      pour="annonce-capacite"
+      libelle="Personnes au plus"
+      [erreur]="premiereErreur(f.capacite())"
+    >
+      <input
+        id="annonce-capacite"
+        class="saisie"
+        type="number"
+        inputmode="numeric"
+        aria-describedby="annonce-capacite-note"
+        [formField]="f.capacite"
+      />
+    </app-champ>
+  </div>
+
+  <app-champ
+    i18n-aide="@@espace.formulaire-annonce.offres-kolhome-sont-uniquement"
+    i18n-libelle="@@espace.formulaire-annonce.type-location"
+    pour="annonce-location"
+    libelle="Type de location"
+    aide="Les offres KolHome sont uniquement à la nuitée."
+  >
+    <select id="annonce-location" class="saisie" aria-describedby="annonce-location-note">
+      <option i18n="@@espace.formulaire-annonce.nuitee" value="nuitee" selected>Nuitée</option>
+    </select>
+  </app-champ>
+
+  <app-champ
+    i18n-aide="@@espace.formulaire-annonce.commission-kolhome-prise-prix"
+    i18n-libelle="@@espace.formulaire-annonce.prix-nuit-dollars"
+    pour="annonce-prix"
+    libelle="Prix d'une nuit, en dollars"
+    aide="La commission KolHome est prise sur ce prix."
+    [erreur]="premiereErreur(f.prix())"
+  >
+    <input
+      id="annonce-prix"
+      class="saisie"
+      type="number"
+      inputmode="decimal"
+      step="0.5"
+      aria-describedby="annonce-prix-note"
+      [attr.aria-invalid]="!!premiereErreur(f.prix())"
+      [formField]="f.prix"
+    />
+  </app-champ>
+
+  <fieldset>
+    <legend i18n="@@espace.formulaire-annonce.equipements">Équipements</legend>
+    <div class="choix">
+      @for (e of equipements; track e[0]) {
+        <label>
+          <input type="checkbox" [checked]="coche(e[0])" (change)="basculer(e[0])" />{{ e[1] }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <app-champ
+    i18n-aide="@@espace.formulaire-annonce.client-doit-savoir-acces"
+    i18n-libelle="@@espace.formulaire-annonce.description"
+    pour="annonce-description"
+    libelle="Description"
+    aide="Ce que le client doit savoir : accès, eau, électricité, règles de la maison."
+    [erreur]="premiereErreur(f.description())"
+  >
+    <textarea
+      id="annonce-description"
+      class="saisie"
+      aria-describedby="annonce-description-note"
+      [formField]="f.description"
+    ></textarea>
+  </app-champ>
+
+  <button appBouton type="submit" [disabled]="envoi() || f().submitting()">{{ bouton() }}</button>
+</form>

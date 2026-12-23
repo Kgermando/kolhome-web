@@ -1,0 +1,38 @@
+<div class="page-gestion">
+  <div class="entete-page">
+    <h1 i18n="@@proprietaire.logements.mes-logements" class="titre-1">Mes logements</h1>
+    <a
+      i18n="@@proprietaire.logements.ajouter"
+      appBouton
+      routerLink="/proprietaire/logements/nouveau"
+      >Ajouter</a
+    >
+  </div>
+  @if (liste.hasValue()) {
+    <ul class="cartes">
+      @for (a of liste.value().annonces; track a.id) {
+        <li>
+          <app-carte-annonce
+            [annonce]="a"
+            [lien]="'/proprietaire/logements/' + a.id"
+            [pourProprietaire]="true"
+          />
+          @if (a.remarque && a.statut === 'brouillon') {
+            <p i18n="@@proprietaire.logements.corriger" class="petit alerte">
+              À corriger : {{ a.remarque }}
+            </p>
+          }
+        </li>
+      } @empty {
+        <li i18n="@@proprietaire.logements.ajoutez-premier-logement-kolhome" class="note">
+          Ajoutez votre premier logement. KolHome le visite, puis le met en ligne.
+        </li>
+      }
+    </ul>
+    <app-pagination [page]="liste.value().page" [pages]="liste.value().pages" />
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@proprietaire.logements.chargement" role="status">Chargement…</p>
+  }
+</div>

@@ -1,0 +1,11 @@
+:host {
+  display: grid;
+  gap: var(--espace-2);
+}
+ul {
+  display: grid;
+  gap: var(--espace-1);
+  padding-left: var(--espace-4);
+  color: var(--encre-douce);
+  list-style: disc;
+}

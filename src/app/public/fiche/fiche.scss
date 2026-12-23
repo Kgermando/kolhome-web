@@ -1,0 +1,229 @@
+.page {
+  display: grid;
+  // minmax(0, …) : la galerie défile au lieu d'élargir la page.
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-6);
+  padding-block: var(--espace-6) 0;
+}
+header,
+section {
+  display: grid;
+  gap: var(--espace-2);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+.lieu {
+  color: var(--encre-douce);
+}
+
+/* Téléphone : les photos défilent. Grand écran : mosaïque. */
+.galerie {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+
+  ul {
+    display: flex;
+    gap: var(--espace-3);
+  }
+  li {
+    flex: 0 0 min(88%, 640px);
+    scroll-snap-align: start;
+  }
+}
+@media (min-width: 960px) {
+  .galerie {
+    overflow: visible;
+
+    ul {
+      display: grid;
+      // 2 photos : côte à côte. 3 ou 4 : une grande, les autres empilées. 5 et plus : 1 + 4.
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--espace-2);
+    }
+    ul:has(li:nth-child(3)) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    ul:has(li:nth-child(3)) li:first-child {
+      grid-row: span 2;
+    }
+    ul:has(li:nth-child(4)) li:first-child {
+      grid-row: span 3;
+    }
+    ul:has(li:nth-child(5)) {
+      grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    }
+    ul:has(li:nth-child(5)) li:first-child {
+      grid-row: span 2;
+    }
+    li:first-child app-photo-logement {
+      height: 100%;
+    }
+  }
+}
+.unique {
+  max-width: 760px;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-8);
+}
+.contenu {
+  display: grid;
+  gap: var(--espace-8);
+  align-content: start;
+}
+.contenu > section + section {
+  padding-top: var(--espace-8);
+  border-top: 1px solid var(--trait);
+}
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3) var(--espace-6);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+}
+.contenu > .points {
+  padding: var(--espace-4);
+  border-radius: var(--rayon-md);
+  background: var(--sable);
+}
+.description {
+  max-width: 65ch;
+  white-space: pre-line;
+}
+video {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--rayon-md);
+  background: var(--nuit-profond);
+}
+
+.carte-resa {
+  display: grid;
+  gap: var(--espace-4);
+  align-content: start;
+  padding: var(--espace-6);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-lg);
+  background: var(--surface-carte);
+  box-shadow: 0 8px 28px rgb(20 32 44 / 10%);
+}
+.prix-nuit {
+  font-family: var(--font-titre);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+}
+.note {
+  color: var(--encre-douce);
+}
+
+/* Barre du bas, sur téléphone : le seul bouton or de l'écran. */
+.barre-resa {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-4);
+  margin-inline: calc(-1 * var(--espace-4));
+  padding: var(--espace-3) var(--espace-4) calc(var(--espace-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--trait);
+  background: var(--fond);
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 8%);
+
+  .prix-nuit {
+    font-size: 1.125rem;
+  }
+}
+.resa-large {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding-bottom: var(--espace-12);
+  }
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+  .carte-resa {
+    position: sticky;
+    top: calc(72px + var(--espace-6));
+  }
+  .resa-large {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+  }
+  .barre-resa {
+    display: none;
+  }
+}
+
+.disponibilites {
+  gap: var(--espace-3);
+}
+.calendrier-attente {
+  max-width: 400px;
+  height: 400px;
+  border-radius: var(--rayon-md);
+  background: var(--sable);
+}
+.consigne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2) var(--espace-4);
+}
+.effacer {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.devis {
+  padding-block: var(--espace-3);
+  border-block: 1px solid var(--trait);
+
+  .total {
+    font-size: 1.0625rem;
+
+    dt {
+      color: var(--encre);
+      font-weight: 600;
+    }
+  }
+}
+.astuce {
+  color: var(--encre-douce);
+}
+.barre-resa .prix-nuit {
+  display: grid;
+  line-height: 1.2;
+
+  .petit {
+    color: var(--encre-douce);
+    font-family: var(--font-texte);
+    font-weight: 500;
+  }
+}

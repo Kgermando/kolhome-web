@@ -1,0 +1,10 @@
+.bloc {
+  display: grid;
+  gap: var(--espace-3);
+}
+.voyageurs {
+  max-width: 400px;
+}
+button {
+  justify-self: start;
+}

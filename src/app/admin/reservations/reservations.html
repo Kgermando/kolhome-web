@@ -1,0 +1,82 @@
+<div class="page-gestion">
+  <h1 i18n="@@admin.reservations.reservations" class="titre-1">Réservations</h1>
+  <form class="recherche" role="search" (submit)="chercher($event)">
+    <label i18n="@@admin.reservations.chercher" for="recherche" class="sr-only">Chercher</label>
+    <input
+      i18n-placeholder="@@admin.reservations.reference-nom-telephone"
+      id="recherche"
+      class="saisie"
+      type="search"
+      placeholder="Référence, nom, téléphone…"
+      [value]="recherche()"
+      (input)="lire($event)"
+    />
+    <button i18n="@@admin.reservations.chercher" appBouton type="submit">Chercher</button>
+  </form>
+  <nav
+    i18n-aria-label="@@admin.reservations.filtrer-par-statut"
+    class="filtres"
+    aria-label="Filtrer par statut"
+  >
+    @for (f of filtres; track f.valeur) {
+      <a
+        routerLink="."
+        [queryParams]="{ statut: f.valeur || null, page: null }"
+        queryParamsHandling="merge"
+        [attr.aria-current]="statut() === f.valeur ? 'page' : null"
+        >{{ f.libelle }}</a
+      >
+    }
+  </nav>
+  @if (liste.hasValue()) {
+    <ul class="cartes">
+      @for (r of liste.value(); track r.id) {
+        <li class="carte">
+          <p>
+            <a [routerLink]="['/admin/reservations', r.id]"
+              ><strong>{{ r.reference }}</strong></a
+            >
+            · {{ statuts[r.statut] }}
+          </p>
+          <p i18n="@@admin.reservations.du-au">
+            {{ r.logement.nom }} · du {{ r.arrivee | date: 'd MMM' }} au
+            {{ r.depart | date: 'd MMM y' }}
+          </p>
+          <p class="petit doux">
+            {{ r.client.nom }} · {{ r.client.telephone }} · {{ r.total | montant }}
+          </p>
+        </li>
+      } @empty {
+        <li i18n="@@admin.reservations.aucune-reservation" class="doux">Aucune réservation.</li>
+      }
+    </ul>
+    <div class="actions">
+      @if (pageCourante() !== '1') {
+        <a
+          i18n="@@admin.reservations.precedentes"
+          appBouton
+          variante="contour"
+          routerLink="."
+          [queryParams]="{ page: pageSuivante(-1) }"
+          queryParamsHandling="merge"
+          >Précédentes</a
+        >
+      }
+      @if (liste.value().length === 30) {
+        <a
+          i18n="@@admin.reservations.suivantes"
+          appBouton
+          variante="contour"
+          routerLink="."
+          [queryParams]="{ page: pageSuivante(1) }"
+          queryParamsHandling="merge"
+          >Suivantes</a
+        >
+      }
+    </div>
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@admin.reservations.chargement" role="status">Chargement…</p>
+  }
+</div>

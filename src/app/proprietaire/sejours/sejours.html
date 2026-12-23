@@ -1,0 +1,46 @@
+<div class="page-gestion">
+  <h1 i18n="@@proprietaire.sejours.sejours" class="titre-1">Séjours</h1>
+  <p i18n="@@proprietaire.sejours.seuls-sejours-dont-acompte" class="petit doux">
+    Seuls les séjours dont l'acompte est reçu apparaissent ici.
+  </p>
+  @if (liste.hasValue()) {
+    <ul class="cartes">
+      @for (s of liste.value(); track s.id) {
+        <li class="carte">
+          <p i18n="@@proprietaire.sejours.du-au">
+            <strong>du {{ s.arrivee | date: 'd MMM' }} au {{ s.depart | date: 'd MMM y' }}</strong>
+            ·
+            {{ s.logement }}
+          </p>
+          <p i18n="@@proprietaire.sejours.pers">
+            {{ s.client }} · {{ s.personnes }} pers. · <span class="code">{{ s.reference }}</span>
+          </p>
+          @if (s.statut === 'annulee') {
+            <p i18n="@@proprietaire.sejours.annule" class="petit alerte">Annulé</p>
+            @if (s.partProprietaireCents > 0) {
+              <p i18n="@@proprietaire.sejours.annulation-tardive-kolhome-garde" class="petit">
+                Annulation tardive : KolHome a gardé une partie du paiement ·
+                <strong>votre part {{ s.partProprietaireCents | dollars }}</strong>
+                {{ etatVersement(s) }}
+              </p>
+            }
+          } @else {
+            <p i18n="@@proprietaire.sejours.prix-commission-part" class="petit">
+              Prix {{ s.totalCents | dollars }} · commission {{ s.commissionCents | dollars }} ·
+              <strong>votre part {{ s.partProprietaireCents | dollars }}</strong>
+              {{ etatVersement(s) }}
+            </p>
+          }
+        </li>
+      } @empty {
+        <li i18n="@@proprietaire.sejours.aucun-sejour-instant" class="doux">
+          Aucun séjour pour l'instant.
+        </li>
+      }
+    </ul>
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@proprietaire.sejours.chargement" role="status">Chargement…</p>
+  }
+</div>

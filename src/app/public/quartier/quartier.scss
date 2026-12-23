@@ -1,0 +1,24 @@
+.page {
+  display: grid;
+  gap: var(--espace-6);
+  padding-block: var(--espace-6) var(--espace-12);
+}
+.entete {
+  display: grid;
+  gap: var(--espace-2);
+}
+.compte {
+  color: var(--encre-douce);
+  font-weight: 600;
+}
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3) var(--espace-6);
+  padding: var(--espace-4);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-lg);
+  background: var(--sable);
+}

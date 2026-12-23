@@ -1,0 +1,107 @@
+:host {
+  position: relative;
+  display: block;
+}
+.declencheur {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-1);
+  min-height: 44px;
+  padding: 0 var(--espace-3);
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: var(--fond);
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--encre-douce);
+  }
+  app-icone {
+    width: 20px;
+    height: 20px;
+  }
+  .chevron {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.15s;
+  }
+  &[aria-expanded='true'] .chevron {
+    transform: rotate(180deg);
+  }
+}
+/* Sur petit téléphone, l'icône suffit : le libellé reste lu par les lecteurs d'écran. */
+@media (max-width: 479px) {
+  .libelle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.panneau {
+  position: absolute;
+  top: calc(100% + var(--espace-2));
+  right: 0;
+  z-index: 20;
+  width: min(280px, calc(100vw - 2 * var(--espace-4)));
+  padding: var(--espace-2) 0;
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  background: var(--fond);
+  box-shadow: 0 8px 24px rgb(20 32 44 / 12%);
+
+  &[hidden] {
+    display: none;
+  }
+}
+.qui {
+  padding: var(--espace-2) var(--espace-4) var(--espace-3);
+  border-bottom: 1px solid var(--trait);
+
+  .nom {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+.liens {
+  padding: var(--espace-1) 0;
+  border-bottom: 1px solid var(--trait);
+}
+.liens a,
+.action {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--espace-4);
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sable);
+  }
+}
+.rubrique {
+  padding: var(--espace-3) var(--espace-4) var(--espace-1);
+  color: var(--encre-douce);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.pied {
+  margin-top: var(--espace-1);
+  padding-top: var(--espace-1);
+  border-top: 1px solid var(--trait);
+}

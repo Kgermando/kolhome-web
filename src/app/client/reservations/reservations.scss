@@ -1,0 +1,22 @@
+ul,
+.vide,
+footer {
+  display: grid;
+  justify-items: start;
+  gap: var(--espace-4);
+}
+.encadre {
+  width: 100%;
+  gap: var(--espace-1);
+}
+.petit {
+  color: var(--encre-douce);
+}
+.statut {
+  color: var(--encre);
+  font-weight: 700;
+
+  &.bon {
+    color: var(--verifie);
+  }
+}

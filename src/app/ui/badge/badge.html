@@ -1,0 +1,15 @@
+@switch (type()) {
+  @case ('verifie') {
+    <app-icone nom="certification" />
+    <ng-container i18n="@@badge.verifie">Vérifié par KolHome</ng-container>
+  }
+  @case ('nouveau') {
+    <ng-container i18n="@@badge.nouveau">Nouveau</ng-container>
+  }
+  @case ('complet') {
+    <ng-container i18n="@@badge.complet">Complet</ng-container>
+  }
+  @case ('exemple') {
+    <ng-container i18n="@@badge.exemple">Annonce d'exemple</ng-container>
+  }
+}

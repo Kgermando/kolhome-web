@@ -1,0 +1,36 @@
+<div class="page-gestion">
+  <div class="entete-page">
+    <h1 i18n="@@admin.logements.logements" class="titre-1">Logements</h1>
+    <a i18n="@@admin.logements.ajouter-logement" appBouton routerLink="/admin/logements/nouveau"
+      >Ajouter un logement</a
+    >
+  </div>
+  <nav
+    i18n-aria-label="@@admin.logements.filtrer-par-statut"
+    class="filtres"
+    aria-label="Filtrer par statut"
+  >
+    @for (f of filtres; track f.valeur) {
+      <a
+        routerLink="."
+        [queryParams]="{ statut: f.valeur || null }"
+        [attr.aria-current]="(statut() ?? '') === f.valeur ? 'page' : null"
+        >{{ f.libelle }}</a
+      >
+    }
+  </nav>
+  @if (liste.hasValue()) {
+    <ul class="cartes">
+      @for (a of liste.value().annonces; track a.id) {
+        <li><app-carte-annonce [annonce]="a" [lien]="'/admin/logements/' + a.id" /></li>
+      } @empty {
+        <li i18n="@@admin.logements.aucun-logement-ici" class="doux">Aucun logement ici.</li>
+      }
+    </ul>
+    <app-pagination [page]="liste.value().page" [pages]="liste.value().pages" />
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@admin.logements.chargement" role="status">Chargement…</p>
+  }
+</div>

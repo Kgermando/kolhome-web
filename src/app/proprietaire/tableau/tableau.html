@@ -1,0 +1,72 @@
+<div class="page-gestion">
+  <h1 i18n="@@proprietaire.tableau.bonjour" class="titre-1">
+    Bonjour{{ compte.utilisateur() ? ' ' + compte.utilisateur()!.nom.split(' ')[0] : '' }}
+  </h1>
+  @if (tableau.hasValue()) {
+    @let t = tableau.value();
+    @if (t.annoncesACorriger) {
+      <p i18n="@@proprietaire.tableau.kolhome-renvoye-annonce-corriger" class="note">
+        KolHome vous a renvoyé {{ t.annoncesACorriger }} annonce(s) à corriger.
+        <a routerLink="/proprietaire/logements">Voir mes logements</a>
+      </p>
+    }
+    <ul class="tuiles">
+      <li i18n="@@proprietaire.tableau.recevoir" class="tuile">
+        <strong>{{ t.aRecevoirCents | dollars }}</strong><span>à recevoir</span>
+      </li>
+      <li i18n="@@proprietaire.tableau.deja-recus" class="tuile">
+        <strong>{{ t.recuCents | dollars }}</strong><span>déjà reçus</span>
+      </li>
+      <li i18n="@@proprietaire.tableau.sejours-venir" class="tuile">
+        <strong>{{ t.sejoursAVenir }}</strong><span>séjours à venir</span>
+      </li>
+      <li i18n="@@proprietaire.tableau.logements-ligne" class="tuile">
+        <strong>{{ t.logementsPublies }}</strong><span>logements en ligne</span>
+      </li>
+    </ul>
+    <p i18n="@@proprietaire.tableau.kolhome-verse-part-chaque" class="petit doux">
+      KolHome vous verse votre part chaque semaine, une fois la date d'arrivée passée et le séjour
+      payé. Si le client annule tard, vous recevez votre part de ce qu'il a payé et qui ne lui est
+      pas remboursé.
+    </p>
+  } @else if (tableau.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@proprietaire.tableau.chargement" role="status">Chargement…</p>
+  }
+
+  <section class="section" aria-labelledby="titre-prochains">
+    <div class="entete-page">
+      <h2 i18n="@@proprietaire.tableau.prochains-sejours" id="titre-prochains" class="titre-3">
+        Prochains séjours
+      </h2>
+      <a i18n="@@proprietaire.tableau.tout-voir" routerLink="/proprietaire/sejours">Tout voir</a>
+    </div>
+    @for (s of prochains(); track s.id) {
+      <article class="carte">
+        <p i18n="@@proprietaire.tableau.du-au">
+          <strong
+            >du {{ s.arrivee | date: 'EEE d MMM' }} au {{ s.depart | date: 'EEE d MMM' }}</strong
+          >
+        </p>
+        <p i18n="@@proprietaire.tableau.pers">
+          {{ s.logement }} · {{ s.client }} · {{ s.personnes }} pers.
+        </p>
+        <p i18n="@@proprietaire.tableau.part" class="petit doux">
+          Votre part : {{ s.partProprietaireCents | dollars }}
+        </p>
+      </article>
+    } @empty {
+      <p i18n="@@proprietaire.tableau.aucun-sejour-prevu-instant" class="doux">
+        Aucun séjour prévu pour l'instant.
+      </p>
+    }
+  </section>
+
+  <a
+    i18n="@@proprietaire.tableau.ajouter-logement"
+    appBouton
+    routerLink="/proprietaire/logements/nouveau"
+    >Ajouter un logement</a
+  >
+</div>

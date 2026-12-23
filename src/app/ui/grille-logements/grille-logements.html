@@ -1,0 +1,10 @@
+<ul>
+  @for (l of logements(); track l.id) {
+    <li><app-carte-logement [logement]="l" [prioritaire]="$first" /></li>
+  } @empty {
+    <li class="vide" i18n="@@logements.aucun">
+      Aucun logement ne correspond pour le moment. Essayez une autre tranche de prix ou un autre
+      quartier.
+    </li>
+  }
+</ul>

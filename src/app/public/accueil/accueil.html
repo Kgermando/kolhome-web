@@ -1,0 +1,84 @@
+<section class="hero">
+  <div class="conteneur">
+    <h1 class="affiche" i18n="@@accueil.accroche">Votre <em>chez-vous</em> à Kolwezi.</h1>
+    <p class="intro" i18n="@@accueil.intro">
+      Choisissez un appartement ou une maison selon votre budget, puis réservez depuis votre
+      téléphone.
+    </p>
+    <app-recherche-logement [quartiers]="quartiers()" />
+  </div>
+</section>
+
+@if (vedettes().length) {
+  <section class="conteneur bloc" aria-labelledby="titre-vedettes">
+    <div class="entete-bloc">
+      <h2 id="titre-vedettes" class="titre-1" i18n="@@accueil.vedettes.titre">
+        Logements disponibles
+      </h2>
+      <a class="voir-tout" routerLink="/logements" i18n="@@accueil.vedettes.tout"
+        >Voir tous les logements</a
+      >
+    </div>
+    <app-grille-logements [logements]="vedettes()" />
+  </section>
+}
+
+<section class="etapes-fond" aria-labelledby="titre-etapes">
+  <div class="conteneur bloc">
+    <h2 id="titre-etapes" class="titre-1" i18n="@@accueil.etapes.titre">Comment réserver</h2>
+    <ol class="etapes">
+      <li>
+        <span class="pastille"><app-icone nom="lieu" /></span>
+        <h3 class="titre-3" i18n="@@accueil.etapes.choisir">Choisissez un logement</h3>
+        <p i18n="@@accueil.etapes.choisir.texte">Regardez les photos, la vidéo et le quartier.</p>
+      </li>
+      <li>
+        <span class="pastille"><app-icone nom="calendrier" /></span>
+        <h3 class="titre-3" i18n="@@accueil.etapes.dates">Choisissez vos dates</h3>
+        <p i18n="@@accueil.etapes.dates.texte">
+          Les dates sont gardées le temps de votre paiement.
+        </p>
+      </li>
+      <li>
+        <span class="pastille"><app-icone nom="telephone" /></span>
+        <h3 class="titre-3" i18n="@@accueil.etapes.payer">Payez par mobile money</h3>
+        <p i18n="@@accueil.etapes.payer.texte">
+          M-Pesa, Airtel Money ou Orange Money. Notre équipe confirme votre réservation.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="conteneur bloc verifie" aria-labelledby="titre-verifie">
+  <span class="pastille grande"><app-icone nom="certification" /></span>
+  <div>
+    <app-badge type="verifie" />
+    <h2 id="titre-verifie" class="titre-2" i18n="@@accueil.verifie.titre">
+      Des logements réels et contrôlés
+    </h2>
+    <p class="intro" i18n="@@accueil.verifie.texte">
+      L'équipe KolHome contrôle, photographie et filme chaque logement avant sa mise en ligne.
+    </p>
+  </div>
+</section>
+
+@if (quartiers().length) {
+  <section class="quartiers-fond" aria-labelledby="titre-quartiers">
+    <div class="conteneur bloc">
+      <h2 id="titre-quartiers" class="titre-1" i18n="@@accueil.quartiers.titre">
+        Les quartiers de Kolwezi
+      </h2>
+      <ul class="quartiers">
+        @for (q of quartiers(); track q.id) {
+          <li>
+            <span class="pastille"><app-icone nom="lieu" /></span>
+            <h3 class="titre-3">
+              <a [routerLink]="['/kolwezi', q.slug]">{{ q.nom }}</a>
+            </h3>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

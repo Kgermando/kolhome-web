@@ -1,0 +1,33 @@
+@let l = logement();
+<article>
+  <div class="visuel">
+    <app-photo-logement
+      [logement]="l"
+      [photo]="l.photo"
+      [prioritaire]="prioritaire()"
+      sizes="(min-width: 960px) 352px, (min-width: 640px) 50vw, 100vw"
+    />
+    <!-- Un logement complet ne se dit pas nouveau : au plus deux badges par carte. -->
+    @if (l.nouveau && !l.complet) {
+      <span class="coin"><app-badge type="nouveau" /></span>
+    }
+  </div>
+  <div class="ligne">
+    <h2 class="titre-3">
+      <a [routerLink]="['/logement', l.slug]" [attr.lang]="l.langueTexte">{{ l.nom }}</a>
+    </h2>
+    <app-prix [cents]="l.prixNuitCents" />
+  </div>
+  <p class="petit infos">{{ infos() }}</p>
+  <div class="badges">
+    @if (l.verifie) {
+      <app-badge type="verifie" />
+    }
+    @if (l.exemple) {
+      <app-badge type="exemple" />
+    }
+    @if (l.complet) {
+      <app-badge type="complet" />
+    }
+  </div>
+</article>

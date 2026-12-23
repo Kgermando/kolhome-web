@@ -1,0 +1,45 @@
+<div class="conteneur page-client">
+  <h1 class="titre-1" i18n="@@reservations.titre">Mes réservations</h1>
+  @if (liste.hasValue()) {
+    <ul>
+      @for (r of liste.value(); track r.id) {
+        <li class="encadre">
+          <h2 class="titre-3">
+            <a [routerLink]="['/compte/reservations', r.id]">{{ r.logement.nom }}</a>
+          </h2>
+          <p class="petit">
+            {{ r.logement.quartier }} ·
+            <ng-container i18n="@@sejour.du-au"
+              >du {{ r.arrivee | date: 'd MMM' }} au {{ r.depart | date: 'd MMM y' }}</ng-container
+            >
+            · {{ r.total | montant }}
+          </p>
+          <p class="petit statut" [class.bon]="r.statut === 'confirmee'">{{ statuts[r.statut] }}</p>
+        </li>
+      } @empty {
+        <li class="vide">
+          <p i18n="@@reservations.aucune">Vous n'avez pas encore de réservation.</p>
+          <a appBouton routerLink="/logements" i18n="@@logements.voir">Voir les logements</a>
+        </li>
+      }
+    </ul>
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageErreur(e) }}</p>
+  } @else {
+    <p role="status" i18n="@@chargement">Chargement…</p>
+  }
+  @if (compte.utilisateur(); as u) {
+    <footer>
+      <p class="petit">{{ u.nom }} · {{ u.telephone }}</p>
+      <button
+        appBouton
+        variante="contour"
+        type="button"
+        (click)="deconnecter()"
+        i18n="@@compte.deconnecter"
+      >
+        Se déconnecter
+      </button>
+    </footer>
+  }
+</div>

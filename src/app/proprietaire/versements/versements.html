@@ -1,0 +1,31 @@
+<div class="page-gestion">
+  <h1 i18n="@@proprietaire.versements.versements-recus" class="titre-1">Versements reçus</h1>
+  @if (liste.hasValue()) {
+    <ul class="cartes">
+      @for (v of liste.value(); track v.id) {
+        <li class="carte">
+          <p class="montant">{{ v.montantCents | dollars }}</p>
+          <p i18n="@@proprietaire.versements.sejour">
+            {{ v.creeLe | date: 'd MMMM y' }} · {{ v.operateur }} · {{ v.reservations }} séjour(s)
+          </p>
+          <p i18n="@@proprietaire.versements.reference" class="petit">
+            Référence : <span class="code">{{ v.reference }}</span>
+          </p>
+          <p i18n="@@proprietaire.versements.telecharger-releve-pdf" class="petit">
+            <a [href]="'/api/v1/proprietaire/reversements/' + v.id + '/releve.pdf'" download
+              >Télécharger le relevé (PDF)</a
+            >
+          </p>
+        </li>
+      } @empty {
+        <li i18n="@@proprietaire.versements.aucun-versement-instant" class="doux">
+          Aucun versement pour l'instant.
+        </li>
+      }
+    </ul>
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@proprietaire.versements.chargement" role="status">Chargement…</p>
+  }
+</div>

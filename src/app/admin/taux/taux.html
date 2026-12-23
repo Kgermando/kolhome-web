@@ -1,0 +1,83 @@
+<div class="page-gestion">
+  <h1 i18n="@@admin.taux.taux-change" class="titre-1">Taux de change</h1>
+  <p i18n="@@admin.taux.api-releve-chaque-jour" class="note">
+    L'API relève chaque jour le taux vendeur sur bcc.cd. Un taux qui s'écarte de plus de 5 % du
+    précédent n'est pas appliqué tant que vous ne l'avez pas accepté.
+  </p>
+  <p class="reussite" role="status">{{ action.message() }}</p>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+
+  @if (liste.hasValue()) {
+    <ul class="cartes">
+      @for (t of liste.value(); track t.id) {
+        <li class="carte">
+          <p i18n="@@admin.taux.fc-1">
+            <strong>{{ t.cdfParUsdE4 / 10000 | number: '1.2-4' }} FC</strong> pour 1 $ ·
+            {{ t.jour | date: 'dd/MM/yyyy' }}
+          </p>
+          <p class="petit doux">
+            {{ source(t) }} ·
+            {{ etats[t.statut] }}
+          </p>
+          @if (t.statut === 'suspect') {
+            <div class="actions">
+              <button
+                i18n="@@admin.taux.accepter"
+                appBouton
+                type="button"
+                (click)="decider(t, true)"
+              >
+                Accepter
+              </button>
+              <button
+                i18n="@@admin.taux.refuser"
+                appBouton
+                variante="contour"
+                type="button"
+                (click)="decider(t, false)"
+              >
+                Refuser
+              </button>
+            </div>
+          }
+        </li>
+      } @empty {
+        <li i18n="@@admin.taux.aucun-taux-encore" class="doux">Aucun taux encore.</li>
+      }
+    </ul>
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  }
+
+  <section class="section" aria-labelledby="titre-saisie">
+    <h2 i18n="@@admin.taux.saisir-taux-jour" id="titre-saisie" class="titre-3">
+      Saisir le taux du jour
+    </h2>
+    <p i18n="@@admin.taux.seulement-si-bcc-cd" class="petit doux">
+      Seulement si bcc.cd ne répond pas. Recopiez le cours vendeur du dollar.
+    </p>
+    <label i18n="@@admin.taux.francs-1" for="taux" class="petit">Francs pour 1 $</label>
+    <div class="actions">
+      <input
+        id="taux"
+        class="saisie court"
+        type="text"
+        inputmode="decimal"
+        [value]="saisie()"
+        (input)="lire($event)"
+      />
+      <button
+        appBouton
+        type="button"
+        [disabled]="!saisie() || action.enCours()"
+        (click)="enregistrer()"
+      >
+        @if (aConfirmer()) {
+          <ng-container i18n="@@admin.taux.je-confirme">Je confirme ce taux</ng-container>
+        } @else {
+          <ng-container i18n="@@admin.taux.enregistrer">Enregistrer</ng-container>
+        }
+      </button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,32 @@
+<div class="page-gestion">
+  <p i18n="@@admin.nouveau-logement.tous-logements" class="petit">
+    <a routerLink="/admin/logements">Tous les logements</a>
+  </p>
+  <h1 i18n="@@admin.nouveau-logement.nouveau-logement" class="titre-1">Nouveau logement</h1>
+  <div class="formulaire">
+    <label i18n="@@admin.nouveau-logement.proprietaire" for="proprietaire" class="petit"
+      ><strong>Propriétaire</strong></label
+    >
+    <select id="proprietaire" class="saisie" (change)="choisir($event)">
+      <option i18n="@@admin.nouveau-logement.choisir" value="">Choisir…</option>
+      @if (proprietaires.hasValue()) {
+        @for (p of proprietaires.value(); track p.id) {
+          <option [value]="p.id">{{ p.nom }} · {{ p.telephone }}</option>
+        }
+      }
+    </select>
+    <p i18n="@@admin.nouveau-logement.pas-dans-liste-creez" class="petit doux">
+      Pas dans la liste ? <a routerLink="/admin/comptes">Créez d'abord son compte.</a>
+    </p>
+  </div>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+  <app-formulaire-annonce
+    i18n-bouton="@@admin.nouveau-logement.creer-brouillon"
+    bouton="Créer le brouillon"
+    [envoi]="action.enCours()"
+    (enregistre)="creer($event)"
+  />
+  <p i18n="@@admin.nouveau-logement.ajouterez-photos-etape-suivante" class="petit doux">
+    Vous ajouterez les photos à l'étape suivante.
+  </p>
+</div>

@@ -1,0 +1,30 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-2);
+  min-height: 48px;
+  padding: 0 var(--espace-6);
+  border: 1px solid transparent;
+  border-radius: var(--rayon-md);
+  font: 700 0.9375rem/1.25rem var(--font-texte);
+  text-decoration: none;
+  cursor: pointer;
+}
+:host(.principal) {
+  background: var(--or);
+  color: var(--on-or);
+}
+:host(.secondaire) {
+  background: var(--nuit);
+  color: var(--on-nuit);
+}
+:host(.contour) {
+  background: transparent;
+  border-color: var(--trait-champ);
+  color: inherit;
+}
+:host(:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

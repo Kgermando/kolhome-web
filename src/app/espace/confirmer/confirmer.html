@@ -1,0 +1,28 @@
+@if (ouvert()) {
+  <div class="question" role="group" [attr.aria-label]="libelle()">
+    <p>{{ question() }}</p>
+    <div class="actions">
+      <button #boutonOui appBouton type="button" (click)="valider()">{{ oui() }}</button>
+      <button
+        i18n="@@espace.confirmer.annuler"
+        appBouton
+        variante="contour"
+        type="button"
+        (click)="fermer()"
+      >
+        Annuler
+      </button>
+    </div>
+  </div>
+} @else {
+  <button
+    #boutonDepart
+    appBouton
+    [variante]="variante()"
+    type="button"
+    [disabled]="desactive()"
+    (click)="ouvert.set(true)"
+  >
+    {{ libelle() }}
+  </button>
+}

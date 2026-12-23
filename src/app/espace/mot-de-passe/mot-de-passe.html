@@ -1,0 +1,82 @@
+<div class="page-gestion">
+  <h1 i18n="@@espace.mot-de-passe.mon-compte" class="titre-1">Mon compte</h1>
+  @if (compte.utilisateur(); as u) {
+    <p>{{ u.nom }} · {{ u.telephone }}</p>
+  }
+  <section class="section" aria-labelledby="titre-mdp">
+    <h2 i18n="@@espace.mot-de-passe.changer-mot-passe" id="titre-mdp" class="titre-3">
+      Changer le mot de passe
+    </h2>
+    <p i18n="@@espace.mot-de-passe.faire-premiere-connexion-si" class="petit doux">
+      À faire dès votre première connexion si KolHome vous a donné un mot de passe provisoire.
+    </p>
+    <form class="formulaire" [formRoot]="f">
+      <app-champ
+        i18n-libelle="@@espace.mot-de-passe.mot-passe-actuel"
+        pour="mdp-ancien"
+        libelle="Mot de passe actuel"
+        [erreur]="premiereErreur(f.ancien())"
+      >
+        <input
+          id="mdp-ancien"
+          class="saisie"
+          type="password"
+          autocomplete="current-password"
+          aria-describedby="mdp-ancien-note"
+          [formField]="f.ancien"
+        />
+      </app-champ>
+      <app-champ
+        i18n-aide="@@espace.mot-de-passe.8-caracteres-moins"
+        i18n-libelle="@@espace.mot-de-passe.nouveau-mot-passe"
+        pour="mdp-nouveau"
+        libelle="Nouveau mot de passe"
+        aide="8 caractères au moins."
+        [erreur]="premiereErreur(f.nouveau())"
+      >
+        <input
+          id="mdp-nouveau"
+          class="saisie"
+          type="password"
+          autocomplete="new-password"
+          aria-describedby="mdp-nouveau-note"
+          [formField]="f.nouveau"
+        />
+      </app-champ>
+      <p class="reussite" role="status">{{ reussite() }}</p>
+      <p class="alerte" role="alert">{{ erreur() }}</p>
+      <button
+        i18n="@@espace.mot-de-passe.changer-mot-passe"
+        appBouton
+        type="submit"
+        [disabled]="f().submitting()"
+      >
+        Changer le mot de passe
+      </button>
+    </form>
+  </section>
+  <section class="section" aria-labelledby="titre-autres">
+    <h2 i18n="@@espace.mot-de-passe.aussi" id="titre-autres" class="titre-3">Aussi</h2>
+    <div class="actions">
+      <a
+        i18n="@@espace.mot-de-passe.mes-reservations-voyageur"
+        appBouton
+        variante="contour"
+        routerLink="/compte/reservations"
+        >Mes réservations de voyageur</a
+      >
+      <a i18n="@@espace.mot-de-passe.voir-site" appBouton variante="contour" routerLink="/"
+        >Voir le site</a
+      >
+      <button
+        i18n="@@espace.mot-de-passe.deconnecter"
+        appBouton
+        variante="contour"
+        type="button"
+        (click)="deconnecter()"
+      >
+        Se déconnecter
+      </button>
+    </div>
+  </section>
+</div>

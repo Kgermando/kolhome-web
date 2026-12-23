@@ -1,0 +1,22 @@
+<div class="page-gestion">
+  <p i18n="@@proprietaire.nouveau.mes-logements" class="petit">
+    <a routerLink="/proprietaire/logements">Mes logements</a>
+  </p>
+  <h1 i18n="@@proprietaire.nouveau.ajouter-logement" class="titre-1">Ajouter un logement</h1>
+  <ol class="etapes petit">
+    <li i18n="@@proprietaire.nouveau.1-decrivez-logement">
+      <strong>1. Décrivez le logement</strong>
+    </li>
+    <li i18n="@@proprietaire.nouveau.2-ajoutez-photos">2. Ajoutez les photos</li>
+    <li i18n="@@proprietaire.nouveau.3-envoyez-kolhome-qui">
+      3. Envoyez à KolHome, qui visite puis met en ligne
+    </li>
+  </ol>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+  <app-formulaire-annonce
+    i18n-bouton="@@proprietaire.nouveau.continuer"
+    bouton="Continuer"
+    [envoi]="action.enCours()"
+    (enregistre)="creer($event)"
+  />
+</div>

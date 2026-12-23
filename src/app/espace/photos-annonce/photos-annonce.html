@@ -1,0 +1,72 @@
+<section class="section" aria-labelledby="titre-photos">
+  <h2 i18n="@@espace.photos-annonce.photos" id="titre-photos" class="titre-3">
+    Photos ({{ annonce().photos.length }})
+  </h2>
+  @if (annonce().photos.length) {
+    <ul class="grille">
+      @for (p of annonce().photos; track p.id; let premiere = $first) {
+        <li class="carte">
+          <img
+            [ngSrc]="'photo:' + p.chemin"
+            [ngSrcset]="srcset"
+            sizes="(min-width: 720px) 240px, 45vw"
+            width="320"
+            height="240"
+            [alt]="texteAlt(p, premiere)"
+          />
+          @if (premiere) {
+            <p i18n="@@espace.photos-annonce.photo-principale" class="petit">Photo principale</p>
+          } @else if (modifiable()) {
+            <button
+              i18n="@@espace.photos-annonce.mettre-premier"
+              appBouton
+              variante="contour"
+              type="button"
+              [disabled]="action.enCours()"
+              (click)="mettreEnPremier(p.id)"
+            >
+              Mettre en premier
+            </button>
+          }
+          @if (modifiable()) {
+            <app-confirmer
+              i18n-libelle="@@espace.photos-annonce.retirer"
+              i18n-oui="@@espace.photos-annonce.retirer"
+              i18n-question="@@espace.photos-annonce.retirer-cette-photo"
+              libelle="Retirer"
+              question="Retirer cette photo ?"
+              oui="Retirer"
+              (valide)="retirer(p.id)"
+            />
+          }
+        </li>
+      }
+    </ul>
+  } @else {
+    <p i18n="@@espace.photos-annonce.ajoutez-moins-photo-salon" class="note">
+      Ajoutez au moins une photo : salon, chambres, cuisine, salle de bain.
+    </p>
+  }
+
+  @if (modifiable()) {
+    <div class="ajout">
+      <label i18n="@@espace.photos-annonce.piece-prochaines-photos" for="photo-piece" class="petit"
+        >Pièce sur les prochaines photos</label
+      >
+      <select id="photo-piece" class="saisie" (change)="choisirPiece($event)">
+        @for (p of pieces; track p[0]) {
+          <option [value]="p[0]" [selected]="p[0] === piece()">{{ p[1] }}</option>
+        }
+      </select>
+      <label class="envoi">
+        <input type="file" accept="image/*" multiple (change)="envoyer($event)" />
+        <span i18n="@@espace.photos-annonce.ajouter-photos">Ajouter des photos</span>
+      </label>
+      <p i18n="@@espace.photos-annonce.photos-prises-lumiere-jour" class="petit doux">
+        Photos prises à la lumière du jour, à l'horizontale. Elles sont réduites avant l'envoi.
+      </p>
+    </div>
+  }
+  <p class="reussite" role="status">{{ progression() || action.message() }}</p>
+  <p class="alerte" role="alert">{{ action.erreur() }}</p>
+</section>
