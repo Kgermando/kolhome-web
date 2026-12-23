@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -29,9 +30,18 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.scss"
-            ]
+            "styles": ["src/styles.scss"],
+            "server": "src/main.server.ts",
+            "outputMode": "server",
+            "security": {
+              "allowedHosts": ["localhost", "127.0.0.1"]
+            },
+            "ssr": {
+              "entry": "src/server.ts"
+            },
+            "polyfills": ["@angular/localize/init"],
+            "localize": true,
+            "i18nMissingTranslation": "error"
           },
           "configurations": {
             "production": {
@@ -47,12 +57,23 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "localize": ["fr-CD"],
+              "baseHref": "/fr/"
+            },
+            "en": {
+              "localize": ["en"],
+              "baseHref": "/en/"
+            },
+            "sw": {
+              "localize": ["sw-CD"],
+              "baseHref": "/sw/"
             }
           },
           "defaultConfiguration": "production"
@@ -65,12 +86,46 @@
             },
             "development": {
               "buildTarget": "kolhome-web:build:development"
+            },
+            "en": {
+              "buildTarget": "kolhome-web:build:development,en"
+            },
+            "sw": {
+              "buildTarget": "kolhome-web:build:development,sw"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4300,
+            "proxyConfig": "proxy.conf.json"
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "kolhome-web:build:production",
+            "outputPath": "src/locale",
+            "format": "xlf"
+          }
+        }
+      },
+      "i18n": {
+        "sourceLocale": {
+          "code": "fr-CD",
+          "subPath": "fr"
+        },
+        "locales": {
+          "en": {
+            "translation": "src/locale/messages.en.xlf",
+            "subPath": "en"
+          },
+          "sw-CD": {
+            "translation": "src/locale/messages.sw.xlf",
+            "subPath": "sw"
+          }
         }
       }
     }

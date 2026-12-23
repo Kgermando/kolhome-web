@@ -1,1 +1,5 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/jetons';
+@use './styles/typographie';
+@use './styles/base';
+@use './styles/formulaires';
+@use './styles/gestion';

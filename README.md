@@ -1,59 +1,25 @@
-# KolhomeWeb
+# kolhome-web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+Site KolHome : Angular avec rendu serveur (SSR), trois langues et PWA. L'API Go doit tourner (voir `../kolhome-api`).
 
-## Development server
+| Commande | Effet |
+| --- | --- |
+| `npm start` | Développement en français : http://localhost:4300/fr/ |
+| `npm run start:en`, `npm run start:sw` | Développement en anglais ou en swahili |
+| `npm run build` puis `npm run ssr` | Les trois langues, comme en production : http://localhost:4000. Le build écrit aussi une version Brotli et gzip des fichiers ; le serveur les envoie compressés |
+| `npm test` | Tests |
+| `npm run i18n` | Met à jour `src/locale/messages.xlf` après un changement de texte |
 
-To start a local development server, run:
+`ng serve` ne sert qu'une langue. Pendant le développement, les adresses /en/ et /sw/ sont relayées vers le site compilé (`npm run build` puis `npm run ssr`, port 4000) : sans lui, le choix de langue affiche une erreur.
 
-```bash
-ng serve
-```
+- Variables du serveur : voir `.env.example`.
+- Nouveau texte : `npm run i18n`, puis `python3 outils/traductions.py [nouveaux.txt]`, avec une ligne `id|anglais|swahili` par texte.
+- Trois espaces : client (`/fr/compte`, `src/app/client/`), propriétaire (`/fr/proprietaire`, `src/app/proprietaire/`), admin (`/fr/admin`, `src/app/admin/`). Éléments communs aux deux espaces de gestion : `src/app/espace/`.
+- Pages privées : rendues dans le navigateur, avec `noindex`. Toutes les pages, y compris les espaces propriétaire et admin, existent en français, anglais et swahili.
+- Le bouton Google n'apparaît que si l'API a un `GOOGLE_CLIENT_ID` (voir `../kolhome-api/README.md`).
+- Traductions : `src/locale/messages.en.xlf` et `messages.sw.xlf`. Les textes marqués `needs-review-translation` sont des brouillons.
+- Une langue relue s'ouvre aux moteurs de recherche avec `relue: true` dans `src/app/core/langue/langues.ts`.
+- Application installable : bandeau « Installer » (Android) ou explication du geste (iPhone), message hors connexion et nouvelle version (`src/app/core/pwa/`, `src/app/ui/bandeau-appli/`). Hors connexion, les pages et logements déjà vus restent lisibles.
+- Traductions des annonces : saisies par l'équipe sur la fiche du logement (espace admin). Sans traduction, le site anglais et swahili montre le texte français.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Mise en ligne : voir `../DEPLOIEMENT-RAILWAY.md`.

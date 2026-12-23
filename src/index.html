@@ -1,13 +1,57 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>KolhomeWeb</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>KolHome</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href="polices/poppins-400-v1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="polices/poppins-600-v1.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Ici et non en SCSS : l'adresse reste fixe, ce qui permet le préchargement. Poppins, licence OFL. */
+      @font-face {
+        font-family: 'Poppins';
+        src: url('polices/poppins-400-v1.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Poppins';
+        src: url('polices/poppins-500-v1.woff2') format('woff2');
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Poppins';
+        src: url('polices/poppins-600-v1.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Poppins';
+        src: url('polices/poppins-700-v1.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
+      /* Police d'attente aux mêmes mesures : le texte ne bouge pas à l'arrivée de Poppins. */
+      @font-face {
+        font-family: 'Poppins attente';
+        src:
+          local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'),
+          local('Roboto-Regular');
+        size-adjust: 112.16%;
+        ascent-override: 93.62%;
+        descent-override: 31.21%;
+        line-gap-override: 8.92%;
+      }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icons/icone-masquable-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>KolHome : activez JavaScript pour réserver. / Enable JavaScript to book.</noscript>
+  </body>
 </html>
