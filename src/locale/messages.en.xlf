@@ -647,7 +647,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logements.ajouter-logement" datatype="html">
@@ -679,7 +679,7 @@
         <target state="needs-review-translation">Loading…</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.html</context>
-          <context context-type="linenumber">33,36</context>
+          <context context-type="linenumber">34,37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logements.verifier" datatype="html">
@@ -687,7 +687,7 @@
         <target state="needs-review-translation">To check</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logements.en-ligne" datatype="html">
@@ -695,7 +695,7 @@
         <target state="needs-review-translation">Online</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.ts</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="linenumber">12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logements.brouillons" datatype="html">
@@ -703,7 +703,7 @@
         <target state="needs-review-translation">Drafts</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.ts</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logements.suspendues" datatype="html">
@@ -711,7 +711,7 @@
         <target state="needs-review-translation">Suspended</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.ts</context>
-          <context context-type="linenumber">13</context>
+          <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logements.archivees" datatype="html">
@@ -719,7 +719,7 @@
         <target state="needs-review-translation">Archived</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.ts</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="linenumber">15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logements.toutes" datatype="html">
@@ -727,7 +727,7 @@
         <target state="needs-review-translation">All</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/logements/logements.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.nouveau-logement.tous-logements" datatype="html">
@@ -3380,12 +3380,20 @@
           <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="api.stockage-absent" datatype="html">
+        <source>L&apos;envoi de photos n&apos;est pas encore configuré. Prévenez l&apos;équipe technique.</source>
+        <target state="needs-review-translation">Photo upload is not configured yet. Please notify the technical team.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="api.piece-inconnue" datatype="html">
         <source>Choisissez la pièce montrée sur la photo.</source>
         <target state="needs-review-translation">Choose the room shown in the photo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.prix-invalide" datatype="html">
@@ -3393,7 +3401,7 @@
         <target state="needs-review-translation">The price per night must be between 5 $ and 2,000 $.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.publication-incomplete" datatype="html">
@@ -3401,7 +3409,7 @@
         <target state="needs-review-translation">Set the commission and verify the listing before publishing.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.quartier-inconnu" datatype="html">
@@ -3409,7 +3417,7 @@
         <target state="needs-review-translation">Choose a neighbourhood and an owner from the list.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reference-invalide" datatype="html">
@@ -3417,7 +3425,7 @@
         <target state="needs-review-translation">This transaction reference is incorrect.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reference-utilisee" datatype="html">
@@ -3425,7 +3433,7 @@
         <target state="needs-review-translation">This reference has already been used.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.remarque-requise" datatype="html">
@@ -3433,7 +3441,7 @@
         <target state="needs-review-translation">Write what the owner needs to fix.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.requete-invalide" datatype="html">
@@ -3441,7 +3449,7 @@
         <target state="needs-review-translation">The information sent is incorrect.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reservation-introuvable" datatype="html">
@@ -3449,7 +3457,7 @@
         <target state="needs-review-translation">This booking does not exist.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.role-invalide" datatype="html">
@@ -3457,7 +3465,7 @@
         <target state="needs-review-translation">Choose owner or team.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.sejours-a-venir" datatype="html">
@@ -3465,7 +3473,7 @@
         <target state="needs-review-translation">Clients still have bookings for this listing.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.statut-impossible" datatype="html">
@@ -3473,7 +3481,7 @@
         <target state="needs-review-translation">This listing has changed in the meantime. Reload the page.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.suspendre-avant" datatype="html">
@@ -3481,7 +3489,7 @@
         <target state="needs-review-translation">Suspend the listing before removing the badge.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.taux-ecart" datatype="html">
@@ -3489,7 +3497,7 @@
         <target state="needs-review-translation">This rate differs by more than 5 % from the last one. Check it, then confirm.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.taux-invalide" datatype="html">
@@ -3497,7 +3505,7 @@
         <target state="needs-review-translation">This rate is incorrect. Enter the number of francs for 1 dollar.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.telephone-invalide" datatype="html">
@@ -3505,7 +3513,7 @@
         <target state="needs-review-translation">This phone number is incorrect.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.telephone-pris" datatype="html">
@@ -3513,7 +3521,7 @@
         <target state="needs-review-translation">An account already exists with this number. Look for it in the list.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.trop-de-photos" datatype="html">
@@ -3521,7 +3529,7 @@
         <target state="needs-review-translation">A listing has 15 photos at most. Remove one first.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.type-invalide" datatype="html">
@@ -3529,7 +3537,7 @@
         <target state="needs-review-translation">Choose apartment or house.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.versement-introuvable" datatype="html">
@@ -3537,7 +3545,7 @@
         <target state="needs-review-translation">This payout does not exist.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="equipement.wifi" datatype="html">
@@ -4693,7 +4701,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/proprietaire/logements/logements.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="proprietaire.logements.ajouter" datatype="html">
@@ -4725,7 +4733,7 @@
         <target state="needs-review-translation">Loading…</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/proprietaire/logements/logements.html</context>
-          <context context-type="linenumber">35,38</context>
+          <context context-type="linenumber">36,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="proprietaire.nouveau.mes-logements" datatype="html">

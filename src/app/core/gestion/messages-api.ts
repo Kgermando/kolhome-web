@@ -37,6 +37,7 @@ export const MESSAGES_GESTION: Record<string, string> = {
   photo_lourde: $localize`:@@api.photo-lourde:Cette photo est absente ou trop lourde.`,
   photo_petite: $localize`:@@api.photo-petite:Cette photo est trop petite. Prenez-la avec l'appareil photo du téléphone.`,
   photo_requise: $localize`:@@api.photo-requise:Ajoutez au moins une photo.`,
+  stockage_absent: $localize`:@@api.stockage-absent:L'envoi de photos n'est pas encore configuré. Prévenez l'équipe technique.`,
   piece_inconnue: $localize`:@@api.piece-inconnue:Choisissez la pièce montrée sur la photo.`,
   prix_invalide: $localize`:@@api.prix-invalide:Le prix d'une nuit doit être entre 5 $ et 2 000 $.`,
   publication_incomplete: $localize`:@@api.publication-incomplete:Fixez la commission et vérifiez le logement avant de publier.`,

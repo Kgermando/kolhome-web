@@ -1,3 +1,4 @@
+import './serveur/charger-env';
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
@@ -7,20 +8,26 @@ import {
 import express from 'express';
 import { join } from 'node:path';
 import { compresserPage } from './serveur/compresser-html';
+import { hotesAutorises } from './serveur/configuration';
 import { versionsCompressees } from './serveur/compresses';
 import { fichiersStatiques } from './serveur/fichiers';
+import { journal } from './serveur/journal';
 import { accueilAvecBarre, racine, versLangueParDefaut } from './serveur/langue';
 import { relaisApi } from './serveur/relais-api';
 import { robots } from './serveur/robots';
 
 const app = express();
 app.disable('x-powered-by');
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({ allowedHosts: hotesAutorises() });
 // Faux sous « ng serve », qui ne sert qu'une langue et gère lui-même le préfixe /fr/.
 const serveurReel = isMainModule(import.meta.url) || Boolean(process.env['pm_id']);
 
+if (serveurReel) {
+  app.use(journal);
+}
 app.get('/robots.txt', robots);
-if (process.env['RELAIS_API'] === 'true') {
+// Sous « ng serve », proxy.conf.json fait ce relais.
+if (serveurReel) {
   app.use(['/api', '/medias', '/sitemap.xml'], relaisApi);
 }
 const dossierNavigateur = join(import.meta.dirname, '../browser');

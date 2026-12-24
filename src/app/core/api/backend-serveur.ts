@@ -1,6 +1,7 @@
 import { FetchBackend, HttpBackend, HttpEvent, HttpRequest } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { adresseApi } from '../../../serveur/configuration';
 
 /**
  * Pendant le rendu serveur, envoie les appels /api directement à l'API Go (API_URL).
@@ -9,7 +10,7 @@ import { Observable } from 'rxjs';
 @Injectable()
 export class BackendServeur implements HttpBackend {
   private readonly fetch = inject(FetchBackend);
-  private readonly api = process.env['API_URL'] ?? 'http://localhost:8090';
+  private readonly api = adresseApi();
 
   handle(requete: HttpRequest<unknown>): Observable<HttpEvent<unknown>> {
     const url = new URL(requete.url, this.api);

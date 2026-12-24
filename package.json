@@ -10,7 +10,7 @@
     "start:en": "ng serve --configuration=en",
     "start:sw": "ng serve --configuration=sw",
     "i18n": "ng extract-i18n",
-    "ssr": "RELAIS_API=true node dist/kolhome-web/server/server.mjs"
+    "ssr": "node dist/kolhome-web/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
