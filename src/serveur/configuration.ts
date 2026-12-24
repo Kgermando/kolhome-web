@@ -29,10 +29,14 @@ export function adresseApi(env: Environnement = process.env): string {
   return `${protocole}://${hote}${port}`;
 }
 
-/** Adresse publique du site (liens partagés, plan du site, liens entre langues), sans barre finale. */
+/**
+ * Adresse publique du site (liens partagés, plan du site, liens entre langues), sans barre finale.
+ * SITE_URL peut en donner plusieurs, séparées par des virgules (même valeur que sur l'API) :
+ * la première est l'adresse officielle.
+ */
 export function adresseSite(env: Environnement = process.env): string {
-  const brute = env['SITE_URL']?.trim();
-  return brute ? brute.replace(/\/+$/, '') : 'http://localhost:4000';
+  const premiere = env['SITE_URL']?.split(',')[0]?.trim();
+  return premiere ? premiere.replace(/\/+$/, '') : 'http://localhost:4000';
 }
 
 /** Port d'écoute du site. Railway donne le sien dans PORT. */

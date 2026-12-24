@@ -22,6 +22,9 @@ describe('adresseSite et portSite', () => {
   it('lisent SITE_URL et PORT, sinon les valeurs locales', () => {
     expect(adresseSite({})).toBe('http://localhost:4000');
     expect(adresseSite({ SITE_URL: 'https://kolhome-drc.com/' })).toBe('https://kolhome-drc.com');
+    expect(adresseSite({ SITE_URL: 'https://kolhome-drc.com, https://kolhome-web-production.up.railway.app' })).toBe(
+      'https://kolhome-drc.com',
+    );
     expect(portSite({})).toBe('4000');
     expect(portSite({ PORT: '8080' })).toBe('8080');
   });
