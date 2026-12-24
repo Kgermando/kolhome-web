@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { FormField, FormRoot, form, required } from '@angular/forms/signals';
+import { FormField, FormRoot, form, pattern, required } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { messageErreur } from '../../core/api/messages-erreur';
@@ -9,7 +9,7 @@ import { Seo } from '../../core/seo/seo';
 import { Bouton } from '../../ui/bouton/bouton';
 import { Champ } from '../../ui/champ/champ';
 import { BoutonGoogle } from '../bouton-google/bouton-google';
-import { premiereErreur } from '../formulaires';
+import { FORMAT_TELEPHONE, premiereErreur } from '../formulaires';
 
 @Component({
   selector: 'app-connexion',
@@ -32,6 +32,9 @@ export class Connexion {
     (p) => {
       required(p.telephone, {
         message: $localize`:@@champ.telephone.requis:Indiquez votre numéro.`,
+      });
+      pattern(p.telephone, FORMAT_TELEPHONE, {
+        message: $localize`:@@erreur.telephone:Ce numéro de téléphone est incorrect.`,
       });
       required(p.motDePasse, {
         message: $localize`:@@champ.mot-de-passe.requis:Indiquez votre mot de passe.`,

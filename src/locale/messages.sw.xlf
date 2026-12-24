@@ -2156,7 +2156,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/connexion/connexion.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/inscription/inscription.html</context>
@@ -2204,7 +2204,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/inscription/inscription.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="connexion.oubli" datatype="html">
@@ -2227,9 +2227,9 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="champ.mot-de-passe.requis" datatype="html">
-        <source>Indiquez votre mot de passe.</source>
-        <target state="needs-review-translation">Andika nenosiri lako.</target>
+      <trans-unit id="erreur.telephone" datatype="html">
+        <source>Ce numéro de téléphone est incorrect.</source>
+        <target state="needs-review-translation">Namba hii ya simu si sahihi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/connexion/connexion.ts</context>
           <context context-type="linenumber">37</context>
@@ -2237,6 +2237,22 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/inscription/inscription.ts</context>
           <context context-type="linenumber">38</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/api/messages-erreur.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="champ.mot-de-passe.requis" datatype="html">
+        <source>Indiquez votre mot de passe.</source>
+        <target state="needs-review-translation">Andika nenosiri lako.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/client/connexion/connexion.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/client/inscription/inscription.ts</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="echeance.reste" datatype="html">
@@ -2297,7 +2313,7 @@
         <target state="needs-review-translation">Nenosiri lazima liwe na angalau herufi 8.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/inscription/inscription.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">44</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/api/messages-erreur.ts</context>
@@ -2794,14 +2810,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/client/reserver/reserver.ts</context>
           <context context-type="linenumber">85</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="erreur.telephone" datatype="html">
-        <source>Ce numéro de téléphone est incorrect.</source>
-        <target state="needs-review-translation">Namba hii ya simu si sahihi.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/core/api/messages-erreur.ts</context>
-          <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="erreur.telephone-pris" datatype="html">
