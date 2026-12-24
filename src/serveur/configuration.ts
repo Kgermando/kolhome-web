@@ -1,82 +1,41 @@
 /**
- * Réglages du serveur du site. Les valeurs viennent du fichier .env (voir charger-env.ts)
- * ou des variables de l'hébergeur ; sans elles, elles sont remplies automatiquement.
+ * Réglages du serveur du site, lus dans les variables d'environnement (fichier .env en local,
+ * chargé par charger-env.ts ; variables du service sur Railway, toujours prioritaires).
+ * Les noms de domaine autorisés ne sont pas ici : Angular lit lui-même NG_ALLOWED_HOSTS.
  */
 type Environnement = Record<string, string | undefined>;
 
-/** Adresse publique de l'API sur Railway, utilisée quand API_URL n'est pas définie. */
-const API_RAILWAY = 'https://kolhome-api-production.up.railway.app';
-
-function surRailway(env: Environnement): boolean {
-  return Boolean(env['RAILWAY_ENVIRONMENT_NAME'] ?? env['RAILWAY_PUBLIC_DOMAIN']);
-}
-
-function sansBarreFinale(adresse: string): string {
-  return adresse.replace(/\/+$/, '');
-}
+/** Port de l'API Go, ajouté quand API_URL ne donne qu'un nom de machine (ex. kolhome-api.railway.internal). */
+const PORT_API = '8090';
 
 /**
- * API_URL, sinon l'API Railway en ligne, sinon l'API locale.
- * Une adresse sans « http:// » est complétée (réseau privé de Railway : http) ; illisible, elle est ignorée.
+ * Adresse de l'API Go, normalisée : `kolhome-api.railway.internal`, `kolhome-api.railway.internal:8090`
+ * et `http://kolhome-api.railway.internal:8090/` donnent tous `http://kolhome-api.railway.internal:8090`.
+ * Sans protocole : http pour une machine privée (localhost, *.internal, nom sans point), https sinon.
+ * Une machine privée en http sans port reçoit le port de l'API ; une adresse publique garde 80/443.
  */
 export function adresseApi(env: Environnement = process.env): string {
-  const parDefaut = surRailway(env) ? API_RAILWAY : 'http://localhost:8090';
-  const texte = env['API_URL']?.trim();
-  if (!texte) {
-    return parDefaut;
+  const brute = env['API_URL']?.trim();
+  if (!brute) {
+    return `http://localhost:${PORT_API}`;
   }
-  try {
-    return sansBarreFinale(new URL(texte.includes('://') ? texte : `http://${texte}`).href);
-  } catch {
-    console.warn(`API_URL : adresse ignorée, illisible : ${texte}`);
-    return parDefaut;
-  }
+  const avecProtocole = /^https?:\/\//i.test(brute);
+  const hote = brute.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  const nom = hote.replace(/:\d+$/, '');
+  const avecPort = hote !== nom;
+  const privee = nom === 'localhost' || nom.endsWith('.internal') || !nom.includes('.');
+  const protocole = avecProtocole ? brute.slice(0, brute.indexOf('://')).toLowerCase() : privee ? 'http' : 'https';
+  const port = !avecPort && protocole === 'http' && privee ? `:${PORT_API}` : '';
+  return `${protocole}://${hote}${port}`;
 }
 
-/**
- * Adresses données dans SITE_URL. Plusieurs sont permises, séparées par des virgules :
- * la première est l'adresse officielle, les autres sont seulement acceptées.
- * Une adresse sans « https:// » est complétée ; une adresse illisible est ignorée.
- */
-function adressesDonnees(env: Environnement): string[] {
-  const adresses: string[] = [];
-  for (const brute of (env['SITE_URL'] ?? '').split(',')) {
-    const texte = brute.trim();
-    if (!texte) {
-      continue;
-    }
-    try {
-      adresses.push(new URL(texte.includes('://') ? texte : `https://${texte}`).origin);
-    } catch {
-      console.warn(`SITE_URL : adresse ignorée, illisible : ${texte}`);
-    }
-  }
-  return adresses;
-}
-
-/** Première adresse de SITE_URL, sinon l'adresse donnée par Railway au site, sinon l'adresse locale. */
+/** Adresse publique du site (liens partagés, plan du site, liens entre langues), sans barre finale. */
 export function adresseSite(env: Environnement = process.env): string {
-  const [officielle] = adressesDonnees(env);
-  if (officielle) {
-    return officielle;
-  }
-  const domaine = env['RAILWAY_PUBLIC_DOMAIN'];
-  return domaine ? `https://${domaine}` : 'http://localhost:4000';
+  const brute = env['SITE_URL']?.trim();
+  return brute ? brute.replace(/\/+$/, '') : 'http://localhost:4000';
 }
 
-/**
- * Noms de domaine sous lesquels Angular accepte de rendre les pages : ceux de SITE_URL,
- * celui donné par Railway, celui de son contrôle de santé et l'adresse locale.
- * NG_ALLOWED_HOSTS, si elle est définie, est lue par Angular et passe avant cette liste.
- */
-export function hotesAutorises(env: Environnement = process.env): string[] {
-  const hotes = [adresseSite(env), ...adressesDonnees(env)].map((a) => new URL(a).hostname);
-  hotes.push('localhost', '127.0.0.1');
-  if (env['RAILWAY_PUBLIC_DOMAIN']) {
-    hotes.push(env['RAILWAY_PUBLIC_DOMAIN']);
-  }
-  if (surRailway(env)) {
-    hotes.push('healthcheck.railway.app');
-  }
-  return [...new Set(hotes)];
+/** Port d'écoute du site. Railway donne le sien dans PORT. */
+export function portSite(env: Environnement = process.env): string {
+  return env['PORT']?.trim() || '4000';
 }

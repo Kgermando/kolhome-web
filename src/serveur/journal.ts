@@ -1,4 +1,5 @@
 import { RequestHandler } from 'express';
+import { ipVisiteur } from './relais-api';
 
 /** Données d'une requête terminée, écrites sur une ligne par le journal. */
 export interface Passage {
@@ -26,15 +27,13 @@ export function ligneJournal(p: Passage, date = new Date()): string {
 export const journal: RequestHandler = (req, res, next) => {
   const debut = performance.now();
   res.on('finish', () => {
-    const transmis = req.headers['x-forwarded-for'];
-    const premiere = (Array.isArray(transmis) ? transmis[0] : transmis)?.split(',')[0]?.trim();
     console.log(
       ligneJournal({
         methode: req.method,
         chemin: req.originalUrl.split('?')[0],
         statut: res.statusCode,
         dureeMs: performance.now() - debut,
-        ip: premiere || req.socket.remoteAddress || '-',
+        ip: ipVisiteur(req) || '-',
       }),
     );
   });
