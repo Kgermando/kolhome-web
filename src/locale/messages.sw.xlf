@@ -34,12 +34,28 @@
           <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="admin.menu.comptes" datatype="html">
+        <source>Comptes</source>
+        <target state="needs-review-translation">Akaunti</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.menu.journal" datatype="html">
+        <source>Journal</source>
+        <target state="needs-review-translation">Kumbukumbu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="admin.menu.plus" datatype="html">
         <source>Plus</source>
         <target state="needs-review-translation">Zaidi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.menu.equipe-kolhome" datatype="html">
@@ -47,7 +63,7 @@
         <target state="needs-review-translation">Timu ya KolHome</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.argent.argent" datatype="html">
@@ -91,11 +107,19 @@
         <target state="needs-review-translation">Akaunti</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">2,5</context>
+          <context context-type="linenumber">3,4</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.voir-journal" datatype="html">
+        <source>Voir le journal</source>
+        <target state="needs-review-translation">Tazama kumbukumbu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">5,9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.mot-passe-provisoire" datatype="html">
@@ -103,7 +127,7 @@
         <target state="needs-review-translation">Nenosiri la muda la <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ p.nom }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> (<x id="INTERPOLATION_1" equiv-text="{{ p.telephone }}"/>):</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">7,9</context>
+          <context context-type="linenumber">12,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.donnez-personne-vive-voix" datatype="html">
@@ -111,7 +135,7 @@
         <target state="needs-review-translation">Mpe mtu huyo, ana kwa ana au kwa simu. Halitaonyeshwa tena. Atalibadilisha katika « Akaunti yangu ».</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">11,15</context>
+          <context context-type="linenumber">16,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.c-note" datatype="html">
@@ -119,79 +143,31 @@
         <target state="needs-review-translation">Imeandikwa</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">21,23</context>
+          <context context-type="linenumber">26,28</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.ajouter-compte" datatype="html">
-        <source> Ajouter un compte </source>
-        <target state="needs-review-translation">Ongeza akaunti</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">30,32</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.type-compte" datatype="html">
-        <source>Type de compte</source>
-        <target state="needs-review-translation">Aina ya akaunti</target>
+      <trans-unit id="admin.comptes.utilisateurs" datatype="html">
+        <source>Utilisateurs</source>
+        <target state="needs-review-translation">Watumiaji</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
           <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.role-proprietaire" datatype="html">
-        <source>Propriétaire</source>
-        <target state="needs-review-translation">Mmiliki</target>
+      <trans-unit id="admin.comptes.filtrer-role" datatype="html">
+        <source>Filtrer par rôle</source>
+        <target state="needs-review-translation">Chuja kwa jukumu</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">39,42</context>
+          <context context-type="linenumber">38,40</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.role-equipe" datatype="html">
-        <source>Équipe KolHome</source>
-        <target state="needs-review-translation">Timu ya KolHome</target>
+      <trans-unit id="admin.comptes.filtrer-statut" datatype="html">
+        <source>Filtrer par statut</source>
+        <target state="needs-review-translation">Chuja kwa hali</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">45,48</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.equipe-confirme-paiements-suit" datatype="html">
-        <source> L&apos;équipe confirme les paiements, suit les séjours et vérifie les logements. Commissions, publication, versements, comptes, taux et réglages restent à l&apos;admin. </source>
-        <target state="needs-review-translation">Timu inathibitisha malipo, inafuatilia makazi na kukagua makao. Kamisheni, uchapishaji, malipo kwa wamiliki, akaunti, viwango na mipangilio vinabaki kwa msimamizi.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">50,54</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.nom-complet" datatype="html">
-        <source>Nom complet</source>
-        <target state="needs-review-translation">Jina kamili</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">57,58</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.telephone" datatype="html">
-        <source>Téléphone</source>
-        <target state="needs-review-translation">Simu</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">71,72</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.creer-compte" datatype="html">
-        <source> Créer le compte </source>
-        <target state="needs-review-translation">Fungua akaunti</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">88,91</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.chercher-compte" datatype="html">
-        <source> Chercher un compte </source>
-        <target state="needs-review-translation">Tafuta akaunti</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">95,97</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.nom-ou-telephone" datatype="html">
@@ -199,11 +175,95 @@
         <target state="needs-review-translation">Jina au simu</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">98,101</context>
+          <context context-type="linenumber">66,69</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">105,108</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.desactive-court" datatype="html">
+        <source>Désactivé</source>
+        <target state="needs-review-translation">Imezimwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">88,91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.vous" datatype="html">
+        <source>Vous</source>
+        <target state="needs-review-translation">Wewe</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">92,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.inscrit-le" datatype="html">
+        <source>Inscrit le <x id="INTERPOLATION" equiv-text="{{ c.creeLe | date: &apos;longDate&apos; }}"/></source>
+        <target state="needs-review-translation">Alijiunga tarehe <x id="INTERPOLATION" equiv-text="{{ c.creeLe | date: &apos;longDate&apos; }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">99,100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.derniere-connexion" datatype="html">
+        <source>Dernière connexion : <x id="INTERPOLATION" equiv-text="{{ d | date: formatDate }}"/></source>
+        <target state="needs-review-translation">Kuingia mara ya mwisho: <x id="INTERPOLATION" equiv-text="{{ d | date: formatDate }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">103,104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.jamais-connecte" datatype="html">
+        <source>Pas encore de connexion</source>
+        <target state="needs-review-translation">Bado hajaingia</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">106,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role" datatype="html">
+        <source>Rôle</source>
+        <target state="needs-review-translation">Jukumu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">112,114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.changer-role" datatype="html">
+        <source>Changer le rôle</source>
+        <target state="needs-review-translation">Badilisha jukumu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">131,132</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">132,133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.desactiver" datatype="html">
+        <source>Désactiver</source>
+        <target state="needs-review-translation">Zima</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">143,145</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">144,145</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.reactiver" datatype="html">
+        <source>Réactiver</source>
+        <target state="needs-review-translation">Washa tena</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">153,155</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">154,155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.nouveau-mot-passe" datatype="html">
@@ -211,7 +271,7 @@
         <target state="needs-review-translation">Nenosiri jipya</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">123,124</context>
+          <context context-type="linenumber">163,165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.creer" datatype="html">
@@ -219,19 +279,23 @@
         <target state="needs-review-translation">Unda</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">126</context>
+          <context context-type="linenumber">165</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.rendre-proprietaire" datatype="html">
-        <source>Rendre propriétaire</source>
-        <target state="needs-review-translation">Fanya mmiliki</target>
+      <trans-unit id="admin.comptes.activite" datatype="html">
+        <source>Activité</source>
+        <target state="needs-review-translation">Shughuli</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">132,133</context>
+          <context context-type="linenumber">175,177</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.votre-compte" datatype="html">
+        <source> Votre compte : changez votre mot de passe dans « Mon compte ». </source>
+        <target state="needs-review-translation">Akaunti yako: badilisha nenosiri lako katika “Akaunti yangu”.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">134,135</context>
+          <context context-type="linenumber">180,182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.aucun-compte-trouve" datatype="html">
@@ -239,7 +303,175 @@
         <target state="needs-review-translation">Hakuna akaunti iliyopatikana.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">142,145</context>
+          <context context-type="linenumber">185,188</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.chargement" datatype="html">
+        <source>Chargement…</source>
+        <target state="needs-review-translation">Inapakia…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">192,196</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.ajouter-compte" datatype="html">
+        <source> Ajouter un compte </source>
+        <target state="needs-review-translation">Ongeza akaunti</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">198,200</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.type-compte" datatype="html">
+        <source>Type de compte</source>
+        <target state="needs-review-translation">Aina ya akaunti</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">202,204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role-proprietaire" datatype="html">
+        <source>Propriétaire</source>
+        <target state="needs-review-translation">Mmiliki</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">207,210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role-equipe" datatype="html">
+        <source>Équipe KolHome</source>
+        <target state="needs-review-translation">Timu ya KolHome</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">213,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role-admin" datatype="html">
+        <source>Admin</source>
+        <target state="needs-review-translation">Msimamizi</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">219,221</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.nom-complet" datatype="html">
+        <source>Nom complet</source>
+        <target state="needs-review-translation">Jina kamili</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">228,229</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.telephone" datatype="html">
+        <source>Téléphone</source>
+        <target state="needs-review-translation">Simu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">242,243</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.creer-compte" datatype="html">
+        <source> Créer le compte </source>
+        <target state="needs-review-translation">Fungua akaunti</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">259,262</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-tous" datatype="html">
+        <source>Tous</source>
+        <target state="needs-review-translation">Wote</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-clients" datatype="html">
+        <source>Clients</source>
+        <target state="needs-review-translation">Wateja</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-proprietaires" datatype="html">
+        <source>Propriétaires</source>
+        <target state="needs-review-translation">Wamiliki</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-equipe" datatype="html">
+        <source>Équipe</source>
+        <target state="needs-review-translation">Timu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-admins" datatype="html">
+        <source>Admins</source>
+        <target state="needs-review-translation">Wasimamizi</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.statut-tous" datatype="html">
+        <source>Actifs et désactivés</source>
+        <target state="needs-review-translation">Hai na zilizozimwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.statut-actifs" datatype="html">
+        <source>Actifs</source>
+        <target state="needs-review-translation">Hai</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.statut-desactives" datatype="html">
+        <source>Désactivés</source>
+        <target state="needs-review-translation">Zilizozimwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-client" datatype="html">
+        <source>Réserve et paie ses séjours.</source>
+        <target state="needs-review-translation">Anahifadhi na kulipia makazi.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-proprietaire" datatype="html">
+        <source>Ajoute ses logements, bloque des dates, suit ses versements.</source>
+        <target state="needs-review-translation">Anaongeza nyumba zake, anazuia tarehe, anafuatilia malipo yake.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-equipe" datatype="html">
+        <source>Confirme les paiements, suit les séjours, vérifie les logements.</source>
+        <target state="needs-review-translation">Anathibitisha malipo, anafuatilia makazi, anakagua nyumba.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-admin" datatype="html">
+        <source>Tous les droits : commissions, publication, versements, comptes, journal, taux et réglages.</source>
+        <target state="needs-review-translation">Haki zote: kamisheni, kuchapisha, malipo, akaunti, kumbukumbu, viwango na mipangilio.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.ecrivez-nom-complet" datatype="html">
@@ -247,7 +479,7 @@
         <target state="needs-review-translation">Andika jina kamili.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.ecrivez-numero" datatype="html">
@@ -255,7 +487,55 @@
         <target state="needs-review-translation">Andika nambari.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.total-aucun" datatype="html">
+        <source>Aucun compte</source>
+        <target state="needs-review-translation">Hakuna akaunti</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.total-un" datatype="html">
+        <source>1 compte</source>
+        <target state="needs-review-translation">Akaunti 1</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.total-plusieurs" datatype="html">
+        <source><x id="nombre" equiv-text="total"/> comptes</source>
+        <target state="needs-review-translation">Akaunti <x id="nombre" equiv-text="total"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.question-role" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> deviendra « <x id="role" equiv-text="role"/> ». Ses droits changent tout de suite.</source>
+        <target state="needs-review-translation"><x id="nom" equiv-text="c.nom"/> atakuwa “<x id="role" equiv-text="role"/>”. Haki zake zinabadilika mara moja.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.question-desactiver" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> ne pourra plus se connecter et ses appareils seront déconnectés.</source>
+        <target state="needs-review-translation"><x id="nom" equiv-text="c.nom"/> hataweza kuingia tena na vifaa vyake vitatolewa.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.question-reactiver" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> pourra de nouveau se connecter.</source>
+        <target state="needs-review-translation"><x id="nom" equiv-text="c.nom"/> ataweza kuingia tena.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.question-mot-de-passe" datatype="html">
@@ -263,23 +543,147 @@
         <target state="needs-review-translation">Je, umehakikisha kwamba ni <x id="nom" equiv-text="c.nom"/> kweli? Vifaa vyake vitaondolewa kwenye akaunti.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">172</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.question-proprietaire" datatype="html">
-        <source><x id="nom" equiv-text="c.nom"/> pourra ajouter ses logements.</source>
-        <target state="needs-review-translation"><x id="nom" equiv-text="c.nom"/> ataweza kuongeza makao yake.</target>
+      <trans-unit id="admin.comptes.role-change" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> est maintenant « <x id="role" equiv-text="this.roles[role]"/> ».</source>
+        <target state="needs-review-translation"><x id="nom" equiv-text="c.nom"/> sasa ni “<x id="role" equiv-text="this.roles[role]"/>”.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">179</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.devenu-proprietaire" datatype="html">
-        <source><x id="nom" equiv-text="c.nom"/> est maintenant propriétaire.</source>
-        <target state="needs-review-translation"><x id="nom" equiv-text="c.nom"/> sasa ni mmiliki.</target>
+      <trans-unit id="admin.comptes.desactive" datatype="html">
+        <source>Le compte de <x id="nom" equiv-text="c.nom"/> est désactivé.</source>
+        <target state="needs-review-translation">Akaunti ya <x id="nom" equiv-text="c.nom"/> imezimwa.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.reactive" datatype="html">
+        <source>Le compte de <x id="nom" equiv-text="c.nom"/> est réactivé.</source>
+        <target state="needs-review-translation">Akaunti ya <x id="nom" equiv-text="c.nom"/> imewashwa tena.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">192</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.titre-compte" datatype="html">
+        <source>Activité de <x id="INTERPOLATION" equiv-text="{{ nom() || &apos;…&apos; }}"/></source>
+        <target state="needs-review-translation">Shughuli za <x id="INTERPOLATION" equiv-text="{{ nom() || &apos;…&apos; }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.titre" datatype="html">
+        <source>Journal</source>
+        <target state="needs-review-translation">Kumbukumbu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.tout-voir" datatype="html">
+        <source>Tout le journal</source>
+        <target state="needs-review-translation">Kumbukumbu zote</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">11,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.explication" datatype="html">
+        <source> Connexions et changements faits par chaque compte. Les simples consultations ne sont pas notées. </source>
+        <target state="needs-review-translation">Kuingia na mabadiliko yaliyofanywa na kila akaunti. Kutazama tu hakurekodiwi.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">15,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.filtrer" datatype="html">
+        <source>Filtrer le journal</source>
+        <target state="needs-review-translation">Chuja kumbukumbu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.refuse" datatype="html">
+        <source>Refusé</source>
+        <target state="needs-review-translation">Imekataliwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.inconnu" datatype="html">
+        <source>Compte non reconnu</source>
+        <target state="needs-review-translation">Akaunti haijatambuliwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">53,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.adresse-ip" datatype="html">
+        <source>adresse IP <x id="INTERPOLATION" equiv-text="{{ e.ip }}"/></source>
+        <target state="needs-review-translation">Anwani ya IP <x id="INTERPOLATION" equiv-text="{{ e.ip }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">59,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.voir-objet" datatype="html">
+        <source>Voir l&apos;objet</source>
+        <target state="needs-review-translation">Tazama kipengee</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">64,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.vide" datatype="html">
+        <source>Rien dans le journal pour l&apos;instant.</source>
+        <target state="needs-review-translation">Bado hakuna kitu katika kumbukumbu.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">70,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.chargement" datatype="html">
+        <source>Chargement…</source>
+        <target state="needs-review-translation">Inapakia…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">77,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.tout" datatype="html">
+        <source>Tout</source>
+        <target state="needs-review-translation">Yote</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.connexions" datatype="html">
+        <source>Connexions</source>
+        <target state="needs-review-translation">Kuingia</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.actions" datatype="html">
+        <source>Actions</source>
+        <target state="needs-review-translation">Vitendo</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logement.tous-logements" datatype="html">
@@ -939,16 +1343,24 @@
           <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.plus.comptes-proprietaires-equipe-mots" datatype="html">
+      <trans-unit id="admin.plus.comptes-roles" datatype="html">
         <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/comptes&quot;
-          &gt;"/>Comptes<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Propriétaires, équipe, mots de passe oubliés<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
+          &gt;"/>Comptes<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Utilisateurs, rôles, désactivation, mots de passe oubliés<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
         &gt;"/></source>
         <target state="needs-review-translation"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/comptes&quot;
-          &gt;"/>Akaunti<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Wamiliki, timu, manenosiri yaliyosahaulika<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
+          &gt;"/>Akaunti<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Watumiaji, majukumu, kuzima, nenosiri lililosahaulika<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
         &gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
           <context context-type="linenumber">6,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.plus.journal" datatype="html">
+        <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/journal&quot;&gt;"/>Journal<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Connexions et actions de chaque compte<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
+        <target state="needs-review-translation"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/journal&quot;&gt;"/>Kumbukumbu<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Kuingia na vitendo vya kila akaunti<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
+          <context context-type="linenumber">11,13</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.plus.taux-change-taux-bcc" datatype="html">
@@ -956,7 +1368,7 @@
         <target state="needs-review-translation"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/taux&quot;&gt;"/>Kiwango cha ubadilishaji<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Kiwango cha BCC, uingizaji wa dharura<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">11,13</context>
+          <context context-type="linenumber">14,16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.plus.reglages-whatsapp-numeros-marchands" datatype="html">
@@ -964,7 +1376,7 @@
         <target state="needs-review-translation"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/reglages&quot;&gt;"/>Mipangilio<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>WhatsApp, nambari za mfanyabiashara<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">14,16</context>
+          <context context-type="linenumber">17,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.plus.mon-compte-mot-passe" datatype="html">
@@ -972,7 +1384,7 @@
         <target state="needs-review-translation"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/compte&quot;&gt;"/>Akaunti yangu<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Nenosiri, kutoka<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">18,20</context>
+          <context context-type="linenumber">21,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.plus.voir-site" datatype="html">
@@ -980,7 +1392,7 @@
         <target state="needs-review-translation"><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot;&gt;"/>Tazama tovuti<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">20,22</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.reglages.reglages" datatype="html">
@@ -2948,6 +3360,302 @@
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="journal.action.connexion" datatype="html">
+        <source>Connexion</source>
+        <target state="needs-review-translation">Kuingia</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.google" datatype="html">
+        <source>Connexion avec Google</source>
+        <target state="needs-review-translation">Kuingia kwa Google</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.inscription" datatype="html">
+        <source>Création de son compte</source>
+        <target state="needs-review-translation">Ameunda akaunti yake</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.deconnexion" datatype="html">
+        <source>Déconnexion</source>
+        <target state="needs-review-translation">Kutoka</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.mot-de-passe" datatype="html">
+        <source>Changement de son mot de passe</source>
+        <target state="needs-review-translation">Amebadilisha nenosiri lake</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.compte-cree" datatype="html">
+        <source>Création d&apos;un compte</source>
+        <target state="needs-review-translation">Akaunti imeundwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.role" datatype="html">
+        <source>Changement de rôle</source>
+        <target state="needs-review-translation">Jukumu limebadilishwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.actif" datatype="html">
+        <source>Activation ou désactivation d&apos;un compte</source>
+        <target state="needs-review-translation">Akaunti imewashwa au kuzimwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.provisoire" datatype="html">
+        <source>Mot de passe provisoire créé</source>
+        <target state="needs-review-translation">Nenosiri la muda limeundwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.proprietaire" datatype="html">
+        <source>Client rendu propriétaire</source>
+        <target state="needs-review-translation">Mteja amefanywa mmiliki</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.paiement-confirme" datatype="html">
+        <source>Paiement confirmé</source>
+        <target state="needs-review-translation">Malipo yamethibitishwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.paiement-rejete" datatype="html">
+        <source>Paiement rejeté</source>
+        <target state="needs-review-translation">Malipo yamekataliwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.rembourse" datatype="html">
+        <source>Remboursement fait</source>
+        <target state="needs-review-translation">Marejesho yamefanywa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.annulation-equipe" datatype="html">
+        <source>Séjour annulé par l&apos;équipe</source>
+        <target state="needs-review-translation">Makazi yameghairiwa na timu</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.logement-cree" datatype="html">
+        <source>Logement ajouté</source>
+        <target state="needs-review-translation">Nyumba imeongezwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.logement-modifie" datatype="html">
+        <source>Logement modifié</source>
+        <target state="needs-review-translation">Nyumba imehaririwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.prix" datatype="html">
+        <source>Prix changé</source>
+        <target state="needs-review-translation">Bei imebadilishwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.statut" datatype="html">
+        <source>Statut d&apos;un logement changé</source>
+        <target state="needs-review-translation">Hali ya nyumba imebadilishwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.commission" datatype="html">
+        <source>Commission fixée</source>
+        <target state="needs-review-translation">Kamisheni imewekwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.verification" datatype="html">
+        <source>Vérification d&apos;un logement</source>
+        <target state="needs-review-translation">Ukaguzi wa nyumba</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.traduction" datatype="html">
+        <source>Traduction d&apos;un logement</source>
+        <target state="needs-review-translation">Tafsiri ya nyumba</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.photo-ajoutee" datatype="html">
+        <source>Photo ajoutée</source>
+        <target state="needs-review-translation">Picha imeongezwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.photo-retiree" datatype="html">
+        <source>Photo retirée</source>
+        <target state="needs-review-translation">Picha imeondolewa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.photo-premiere" datatype="html">
+        <source>Photo principale changée</source>
+        <target state="needs-review-translation">Picha kuu imebadilishwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.versement" datatype="html">
+        <source>Versement enregistré</source>
+        <target state="needs-review-translation">Malipo kwa mmiliki yamerekodiwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.taux-saisi" datatype="html">
+        <source>Taux saisi</source>
+        <target state="needs-review-translation">Kiwango kimeingizwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.taux-decide" datatype="html">
+        <source>Taux confirmé ou refusé</source>
+        <target state="needs-review-translation">Kiwango kimethibitishwa au kukataliwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.whatsapp" datatype="html">
+        <source>Numéro WhatsApp changé</source>
+        <target state="needs-review-translation">Namba ya WhatsApp imebadilishwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.operateur" datatype="html">
+        <source>Numéro marchand changé</source>
+        <target state="needs-review-translation">Namba ya mfanyabiashara imebadilishwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.reservation" datatype="html">
+        <source>Réservation faite</source>
+        <target state="needs-review-translation">Uhifadhi umefanywa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.paiement-declare" datatype="html">
+        <source>Paiement déclaré</source>
+        <target state="needs-review-translation">Malipo yametangazwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.annulation-client" datatype="html">
+        <source>Séjour annulé par le client</source>
+        <target state="needs-review-translation">Makazi yameghairiwa na mteja</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.envoi" datatype="html">
+        <source>Logement envoyé pour vérification</source>
+        <target state="needs-review-translation">Nyumba imetumwa kwa ukaguzi</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.dates-bloquees" datatype="html">
+        <source>Dates bloquées</source>
+        <target state="needs-review-translation">Tarehe zimezuiwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.dates-debloquees" datatype="html">
+        <source>Dates débloquées</source>
+        <target state="needs-review-translation">Tarehe zimefunguliwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.detail.active" datatype="html">
+        <source>compte réactivé</source>
+        <target state="needs-review-translation">akaunti imewashwa tena</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.detail.desactive" datatype="html">
+        <source>compte désactivé</source>
+        <target state="needs-review-translation">akaunti imezimwa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="gestion.libelles.brouillon" datatype="html">
         <source>Brouillon</source>
         <target state="needs-review-translation">Rasimu</target>
@@ -3180,12 +3888,28 @@
           <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="api.compte-admin" datatype="html">
-        <source>Un compte admin change son mot de passe lui-même.</source>
-        <target state="needs-review-translation">Akaunti ya msimamizi hubadilisha nenosiri lake yenyewe.</target>
+      <trans-unit id="api.soi-meme" datatype="html">
+        <source>Vous ne pouvez pas changer votre propre compte ici.</source>
+        <target state="needs-review-translation">Huwezi kubadilisha akaunti yako mwenyewe hapa.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
           <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="api.dernier-admin" datatype="html">
+        <source>C&apos;est le dernier admin actif. Nommez d&apos;abord un autre admin.</source>
+        <target state="needs-review-translation">Huyu ni msimamizi wa mwisho aliye hai. Teua msimamizi mwingine kwanza.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="api.compte-invalide" datatype="html">
+        <source>Ce compte est incorrect.</source>
+        <target state="needs-review-translation">Akaunti hii si sahihi.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.compte-introuvable" datatype="html">
@@ -3193,7 +3917,7 @@
         <target state="needs-review-translation">Akaunti hii haipo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.dates-invalides" datatype="html">
@@ -3201,7 +3925,7 @@
         <target state="needs-review-translation">Chagua tarehe ya kuwasili na tarehe ya kuondoka.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.dates-prises" datatype="html">
@@ -3209,7 +3933,7 @@
         <target state="needs-review-translation">Baadhi ya tarehe hizi zimekwisha chukuliwa.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.deja-decide" datatype="html">
@@ -3217,7 +3941,7 @@
         <target state="needs-review-translation">Mtu amekwisha shughulikia ombi hili.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.deja-fait" datatype="html">
@@ -3225,7 +3949,7 @@
         <target state="needs-review-translation">Marejesho haya yamekwisha andikwa kuwa yamefanyika.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.depart-avant-arrivee" datatype="html">
@@ -3233,7 +3957,7 @@
         <target state="needs-review-translation">Kuondoka lazima kuwe baada ya kuwasili.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.description-longue" datatype="html">
@@ -3241,7 +3965,7 @@
         <target state="needs-review-translation">Maelezo yanazidi herufi 2 000.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.equipement-inconnu" datatype="html">
@@ -3249,7 +3973,7 @@
         <target state="needs-review-translation">Huduma iliyochaguliwa haipo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.erreur-interne" datatype="html">
@@ -3257,7 +3981,7 @@
         <target state="needs-review-translation">Hitilafu imetokea. Jaribu tena baadaye.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.exemple" datatype="html">
@@ -3265,7 +3989,7 @@
         <target state="needs-review-translation">Tangazo la mfano haliwezi kuthibitishwa.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.langue-invalide" datatype="html">
@@ -3273,7 +3997,7 @@
         <target state="needs-review-translation">Chagua Kiingereza au Kiswahili.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.montant-change" datatype="html">
@@ -3281,7 +4005,7 @@
         <target state="needs-review-translation">Kiasi cha kulipa kimebadilika. Pakia ukurasa upya kabla ya kuhifadhi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.mot-de-passe-court" datatype="html">
@@ -3289,7 +4013,7 @@
         <target state="needs-review-translation">Nenosiri lazima liwe na herufi 8 au zaidi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.motif-requis" datatype="html">
@@ -3297,7 +4021,7 @@
         <target state="needs-review-translation">Andika sababu, mteja ataisoma.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.nom-annonce-invalide" datatype="html">
@@ -3305,7 +4029,7 @@
         <target state="needs-review-translation">Jina lazima liwe na herufi kati ya 3 na 80.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.nom-invalide" datatype="html">
@@ -3313,7 +4037,7 @@
         <target state="needs-review-translation">Andika jina kamili.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.non-connecte" datatype="html">
@@ -3321,7 +4045,7 @@
         <target state="needs-review-translation">Ingia ili kuendelea.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.numero-invalide" datatype="html">
@@ -3329,7 +4053,7 @@
         <target state="needs-review-translation">Nambari hii ya mfanyabiashara si sahihi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.operateur-inconnu" datatype="html">
@@ -3337,7 +4061,7 @@
         <target state="needs-review-translation">Chagua mtoa huduma aliyetumika.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.page-invalide" datatype="html">
@@ -3345,7 +4069,7 @@
         <target state="needs-review-translation">Nambari ya ukurasa si sahihi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.paiement-introuvable" datatype="html">
@@ -3353,7 +4077,7 @@
         <target state="needs-review-translation">Malipo haya hayapo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-illisible" datatype="html">
@@ -3361,7 +4085,7 @@
         <target state="needs-review-translation">Picha hii haisomeki. Jaribu picha ya JPEG.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-lourde" datatype="html">
@@ -3369,7 +4093,7 @@
         <target state="needs-review-translation">Picha hii haipo au ni kubwa mno.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-petite" datatype="html">
@@ -3377,7 +4101,7 @@
         <target state="needs-review-translation">Picha hii ni ndogo mno. Ipige kwa kamera ya simu.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-requise" datatype="html">
@@ -3385,7 +4109,7 @@
         <target state="needs-review-translation">Ongeza angalau picha moja.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.stockage-absent" datatype="html">
@@ -3393,7 +4117,7 @@
         <target state="needs-review-translation">Kutuma picha bado hakujawekwa. Tafadhali mjulishe timu ya kiufundi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.piece-inconnue" datatype="html">
@@ -3401,7 +4125,7 @@
         <target state="needs-review-translation">Chagua chumba kinachoonyeshwa kwenye picha.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.prix-invalide" datatype="html">
@@ -3409,7 +4133,7 @@
         <target state="needs-review-translation">Bei ya usiku mmoja lazima iwe kati ya 5 $ na 2 000 $.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.publication-incomplete" datatype="html">
@@ -3417,7 +4141,7 @@
         <target state="needs-review-translation">Weka kamisheni na uthibitishe makao kabla ya kuchapisha.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.quartier-inconnu" datatype="html">
@@ -3425,7 +4149,7 @@
         <target state="needs-review-translation">Chagua mtaa na mmiliki kutoka kwenye orodha.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reference-invalide" datatype="html">
@@ -3433,7 +4157,7 @@
         <target state="needs-review-translation">Kumbukumbu hii ya muamala si sahihi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reference-utilisee" datatype="html">
@@ -3441,7 +4165,7 @@
         <target state="needs-review-translation">Kumbukumbu hii imekwisha tumika.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.remarque-requise" datatype="html">
@@ -3449,7 +4173,7 @@
         <target state="needs-review-translation">Andika anachopaswa kurekebisha mmiliki.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.requete-invalide" datatype="html">
@@ -3457,7 +4181,7 @@
         <target state="needs-review-translation">Taarifa zilizotumwa si sahihi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reservation-introuvable" datatype="html">
@@ -3465,15 +4189,15 @@
         <target state="needs-review-translation">Uhifadhi huu haupo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="api.role-invalide" datatype="html">
-        <source>Choisissez propriétaire ou équipe.</source>
-        <target state="needs-review-translation">Chagua mmiliki au timu.</target>
+      <trans-unit id="api.role-invalide-tous" datatype="html">
+        <source>Choisissez client, propriétaire, équipe ou admin.</source>
+        <target state="needs-review-translation">Chagua mteja, mmiliki, timu au msimamizi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.sejours-a-venir" datatype="html">
@@ -3481,7 +4205,7 @@
         <target state="needs-review-translation">Bado kuna wateja waliohifadhi makao haya.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.statut-impossible" datatype="html">
@@ -3489,7 +4213,7 @@
         <target state="needs-review-translation">Tangazo hili limebadilika wakati huo. Pakia ukurasa upya.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.suspendre-avant" datatype="html">
@@ -3497,7 +4221,7 @@
         <target state="needs-review-translation">Simamisha tangazo kabla ya kuondoa beji.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.taux-ecart" datatype="html">
@@ -3505,7 +4229,7 @@
         <target state="needs-review-translation">Kiwango hiki kinatofautiana kwa zaidi ya 5 % na cha mwisho. Kikague, kisha uthibitishe.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.taux-invalide" datatype="html">
@@ -3513,7 +4237,7 @@
         <target state="needs-review-translation">Kiwango hiki si sahihi. Andika idadi ya faranga kwa dola 1.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.telephone-invalide" datatype="html">
@@ -3521,7 +4245,7 @@
         <target state="needs-review-translation">Nambari hii ya simu si sahihi.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.telephone-pris" datatype="html">
@@ -3529,7 +4253,7 @@
         <target state="needs-review-translation">Akaunti yenye nambari hii tayari ipo. Itafute kwenye orodha.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.trop-de-photos" datatype="html">
@@ -3537,7 +4261,7 @@
         <target state="needs-review-translation">Tangazo lina picha 15 zaidi. Ondoa moja kwanza.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.type-invalide" datatype="html">
@@ -3545,7 +4269,7 @@
         <target state="needs-review-translation">Chagua fleti au nyumba.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.versement-introuvable" datatype="html">
@@ -3553,7 +4277,7 @@
         <target state="needs-review-translation">Malipo haya hayapo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="equipement.wifi" datatype="html">

@@ -2,8 +2,8 @@
   <nav [attr.aria-label]="titre()">
     <p class="nom">{{ titre() }}</p>
     <ul>
-      @for (l of liens(); track l.chemin) {
-        <li>
+      @for (l of visibles(); track l.chemin) {
+        <li [class.large]="l.large">
           <a
             [routerLink]="l.chemin"
             routerLinkActive="actif"

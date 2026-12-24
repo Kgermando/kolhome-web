@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+.detail {
+  color: var(--encre-douce);
+}
+.pastille-refus {
+  padding: 2px var(--espace-2);
+  border: 1px solid var(--alerte);
+  border-radius: 999px;
+  color: var(--alerte);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.refuse {
+  border-color: var(--alerte);
+}

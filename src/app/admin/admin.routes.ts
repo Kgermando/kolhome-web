@@ -24,6 +24,19 @@ const LIENS: LienEspace[] = [
     libelle: $localize`:@@admin.menu.logements:Logements`,
     icone: 'logement',
   },
+  {
+    chemin: '/admin/comptes',
+    libelle: $localize`:@@admin.menu.comptes:Comptes`,
+    icone: 'personnes',
+    roles: ['admin'],
+  },
+  {
+    chemin: '/admin/journal',
+    libelle: $localize`:@@admin.menu.journal:Journal`,
+    icone: 'journal',
+    roles: ['admin'],
+    large: true,
+  },
   { chemin: '/admin/plus', libelle: $localize`:@@admin.menu.plus:Plus`, icone: 'menu' },
 ];
 
@@ -85,6 +98,11 @@ export const routesAdmin: Routes = [
         path: 'comptes',
         canActivate: seulAdmin,
         loadComponent: () => import('./comptes/comptes').then((m) => m.Comptes),
+      },
+      {
+        path: 'journal',
+        canActivate: seulAdmin,
+        loadComponent: () => import('./journal/journal').then((m) => m.JournalAdmin),
       },
       {
         path: 'taux',

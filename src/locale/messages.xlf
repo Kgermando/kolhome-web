@@ -30,18 +30,32 @@
           <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="admin.menu.comptes" datatype="html">
+        <source>Comptes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.menu.journal" datatype="html">
+        <source>Journal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="admin.menu.plus" datatype="html">
         <source>Plus</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.menu.equipe-kolhome" datatype="html">
         <source>Équipe KolHome</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/admin.routes.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.argent.argent" datatype="html">
@@ -80,173 +94,514 @@
         <source>Comptes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">2,5</context>
+          <context context-type="linenumber">3,4</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.voir-journal" datatype="html">
+        <source>Voir le journal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">5,9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.mot-passe-provisoire" datatype="html">
         <source> Mot de passe provisoire de <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ p.nom }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> (<x id="INTERPOLATION_1" equiv-text="{{ p.telephone }}"/>) : </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">7,9</context>
+          <context context-type="linenumber">12,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.donnez-personne-vive-voix" datatype="html">
         <source> Donnez-le à la personne, de vive voix ou par téléphone. Il ne sera plus affiché. Elle le changera dans « Mon compte ». </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">11,15</context>
+          <context context-type="linenumber">16,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.c-note" datatype="html">
         <source> C&apos;est noté </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">21,23</context>
+          <context context-type="linenumber">26,28</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.ajouter-compte" datatype="html">
-        <source> Ajouter un compte </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">30,32</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.type-compte" datatype="html">
-        <source>Type de compte</source>
+      <trans-unit id="admin.comptes.utilisateurs" datatype="html">
+        <source>Utilisateurs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
           <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.role-proprietaire" datatype="html">
-        <source>Propriétaire</source>
+      <trans-unit id="admin.comptes.filtrer-role" datatype="html">
+        <source>Filtrer par rôle</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">39,42</context>
+          <context context-type="linenumber">38,40</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.role-equipe" datatype="html">
-        <source>Équipe KolHome</source>
+      <trans-unit id="admin.comptes.filtrer-statut" datatype="html">
+        <source>Filtrer par statut</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">45,48</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.equipe-confirme-paiements-suit" datatype="html">
-        <source> L&apos;équipe confirme les paiements, suit les séjours et vérifie les logements. Commissions, publication, versements, comptes, taux et réglages restent à l&apos;admin. </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">50,54</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.nom-complet" datatype="html">
-        <source>Nom complet</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">57,58</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.telephone" datatype="html">
-        <source>Téléphone</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">71,72</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.creer-compte" datatype="html">
-        <source> Créer le compte </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">88,91</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="admin.comptes.chercher-compte" datatype="html">
-        <source> Chercher un compte </source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">95,97</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.nom-ou-telephone" datatype="html">
         <source>Nom ou téléphone</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">98,101</context>
+          <context context-type="linenumber">66,69</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">105,108</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.desactive-court" datatype="html">
+        <source>Désactivé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">88,91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.vous" datatype="html">
+        <source>Vous</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">92,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.inscrit-le" datatype="html">
+        <source>Inscrit le <x id="INTERPOLATION" equiv-text="{{ c.creeLe | date: &apos;longDate&apos; }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">99,100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.derniere-connexion" datatype="html">
+        <source>Dernière connexion : <x id="INTERPOLATION" equiv-text="{{ d | date: formatDate }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">103,104</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.jamais-connecte" datatype="html">
+        <source>Pas encore de connexion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">106,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role" datatype="html">
+        <source>Rôle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">112,114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.changer-role" datatype="html">
+        <source>Changer le rôle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">131,132</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">132,133</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.desactiver" datatype="html">
+        <source>Désactiver</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">143,145</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">144,145</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.reactiver" datatype="html">
+        <source>Réactiver</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">153,155</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">154,155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.nouveau-mot-passe" datatype="html">
         <source>Nouveau mot de passe</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">123,124</context>
+          <context context-type="linenumber">163,165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.creer" datatype="html">
         <source>Créer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">126</context>
+          <context context-type="linenumber">165</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.rendre-proprietaire" datatype="html">
-        <source>Rendre propriétaire</source>
+      <trans-unit id="admin.comptes.activite" datatype="html">
+        <source>Activité</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">132,133</context>
+          <context context-type="linenumber">175,177</context>
         </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.votre-compte" datatype="html">
+        <source> Votre compte : changez votre mot de passe dans « Mon compte ». </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">134,135</context>
+          <context context-type="linenumber">180,182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.aucun-compte-trouve" datatype="html">
         <source>Aucun compte trouvé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
-          <context context-type="linenumber">142,145</context>
+          <context context-type="linenumber">185,188</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.chargement" datatype="html">
+        <source>Chargement…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">192,196</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.ajouter-compte" datatype="html">
+        <source> Ajouter un compte </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">198,200</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.type-compte" datatype="html">
+        <source>Type de compte</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">202,204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role-proprietaire" datatype="html">
+        <source>Propriétaire</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">207,210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role-equipe" datatype="html">
+        <source>Équipe KolHome</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">213,216</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.role-admin" datatype="html">
+        <source>Admin</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">219,221</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.nom-complet" datatype="html">
+        <source>Nom complet</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">228,229</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.telephone" datatype="html">
+        <source>Téléphone</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">242,243</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.creer-compte" datatype="html">
+        <source> Créer le compte </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.html</context>
+          <context context-type="linenumber">259,262</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-tous" datatype="html">
+        <source>Tous</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-clients" datatype="html">
+        <source>Clients</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-proprietaires" datatype="html">
+        <source>Propriétaires</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-equipe" datatype="html">
+        <source>Équipe</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.filtre-admins" datatype="html">
+        <source>Admins</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.statut-tous" datatype="html">
+        <source>Actifs et désactivés</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.statut-actifs" datatype="html">
+        <source>Actifs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.statut-desactives" datatype="html">
+        <source>Désactivés</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-client" datatype="html">
+        <source>Réserve et paie ses séjours.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-proprietaire" datatype="html">
+        <source>Ajoute ses logements, bloque des dates, suit ses versements.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-equipe" datatype="html">
+        <source>Confirme les paiements, suit les séjours, vérifie les logements.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.droits-admin" datatype="html">
+        <source>Tous les droits : commissions, publication, versements, comptes, journal, taux et réglages.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.ecrivez-nom-complet" datatype="html">
         <source>Écrivez le nom complet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.ecrivez-numero" datatype="html">
         <source>Écrivez le numéro.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.total-aucun" datatype="html">
+        <source>Aucun compte</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.total-un" datatype="html">
+        <source>1 compte</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.total-plusieurs" datatype="html">
+        <source><x id="nombre" equiv-text="total"/> comptes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.question-role" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> deviendra « <x id="role" equiv-text="role"/> ». Ses droits changent tout de suite.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.question-desactiver" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> ne pourra plus se connecter et ses appareils seront déconnectés.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.question-reactiver" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> pourra de nouveau se connecter.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.comptes.question-mot-de-passe" datatype="html">
         <source>Avez-vous vérifié que c’est bien <x id="nom" equiv-text="c.nom"/> ? Ses appareils seront déconnectés.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">172</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.question-proprietaire" datatype="html">
-        <source><x id="nom" equiv-text="c.nom"/> pourra ajouter ses logements.</source>
+      <trans-unit id="admin.comptes.role-change" datatype="html">
+        <source><x id="nom" equiv-text="c.nom"/> est maintenant « <x id="role" equiv-text="this.roles[role]"/> ».</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">179</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.comptes.devenu-proprietaire" datatype="html">
-        <source><x id="nom" equiv-text="c.nom"/> est maintenant propriétaire.</source>
+      <trans-unit id="admin.comptes.desactive" datatype="html">
+        <source>Le compte de <x id="nom" equiv-text="c.nom"/> est désactivé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">191</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.comptes.reactive" datatype="html">
+        <source>Le compte de <x id="nom" equiv-text="c.nom"/> est réactivé.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/comptes/comptes.ts</context>
+          <context context-type="linenumber">192</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.titre-compte" datatype="html">
+        <source>Activité de <x id="INTERPOLATION" equiv-text="{{ nom() || &apos;…&apos; }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.titre" datatype="html">
+        <source>Journal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.tout-voir" datatype="html">
+        <source>Tout le journal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">11,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.explication" datatype="html">
+        <source> Connexions et changements faits par chaque compte. Les simples consultations ne sont pas notées. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">15,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.filtrer" datatype="html">
+        <source>Filtrer le journal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.refuse" datatype="html">
+        <source>Refusé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.inconnu" datatype="html">
+        <source>Compte non reconnu</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">53,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.adresse-ip" datatype="html">
+        <source>adresse IP <x id="INTERPOLATION" equiv-text="{{ e.ip }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">59,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.voir-objet" datatype="html">
+        <source>Voir l&apos;objet</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">64,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.vide" datatype="html">
+        <source>Rien dans le journal pour l&apos;instant.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">70,73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.chargement" datatype="html">
+        <source>Chargement…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.html</context>
+          <context context-type="linenumber">77,80</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.tout" datatype="html">
+        <source>Tout</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.connexions" datatype="html">
+        <source>Connexions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="admin.journal.actions" datatype="html">
+        <source>Actions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/journal/journal.ts</context>
+          <context context-type="linenumber">15</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.logement.tous-logements" datatype="html">
@@ -826,41 +1181,48 @@
           <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="admin.plus.comptes-proprietaires-equipe-mots" datatype="html">
+      <trans-unit id="admin.plus.comptes-roles" datatype="html">
         <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/comptes&quot;
-          &gt;"/>Comptes<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Propriétaires, équipe, mots de passe oubliés<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
+          &gt;"/>Comptes<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Utilisateurs, rôles, désactivation, mots de passe oubliés<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a
         &gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
           <context context-type="linenumber">6,10</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="admin.plus.journal" datatype="html">
+        <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/journal&quot;&gt;"/>Journal<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Connexions et actions de chaque compte<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="admin.plus.taux-change-taux-bcc" datatype="html">
         <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/taux&quot;&gt;"/>Taux de change<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Taux BCC, saisie de secours<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">11,13</context>
+          <context context-type="linenumber">14,16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.plus.reglages-whatsapp-numeros-marchands" datatype="html">
         <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/reglages&quot;&gt;"/>Réglages<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>WhatsApp, numéros marchands<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">14,16</context>
+          <context context-type="linenumber">17,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.plus.mon-compte-mot-passe" datatype="html">
         <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/admin/compte&quot;&gt;"/>Mon compte<x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Mot de passe, déconnexion<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">18,20</context>
+          <context context-type="linenumber">21,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.plus.voir-site" datatype="html">
         <source><x id="START_LINK" ctype="x-a" equiv-text="&lt;a routerLink=&quot;/&quot;&gt;"/>Voir le site<x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/admin/plus/plus.html</context>
-          <context context-type="linenumber">20,22</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="admin.reglages.reglages" datatype="html">
@@ -2593,6 +2955,265 @@
           <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="journal.action.connexion" datatype="html">
+        <source>Connexion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.google" datatype="html">
+        <source>Connexion avec Google</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.inscription" datatype="html">
+        <source>Création de son compte</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.deconnexion" datatype="html">
+        <source>Déconnexion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.mot-de-passe" datatype="html">
+        <source>Changement de son mot de passe</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.compte-cree" datatype="html">
+        <source>Création d&apos;un compte</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.role" datatype="html">
+        <source>Changement de rôle</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.actif" datatype="html">
+        <source>Activation ou désactivation d&apos;un compte</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.provisoire" datatype="html">
+        <source>Mot de passe provisoire créé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.proprietaire" datatype="html">
+        <source>Client rendu propriétaire</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.paiement-confirme" datatype="html">
+        <source>Paiement confirmé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.paiement-rejete" datatype="html">
+        <source>Paiement rejeté</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.rembourse" datatype="html">
+        <source>Remboursement fait</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.annulation-equipe" datatype="html">
+        <source>Séjour annulé par l&apos;équipe</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.logement-cree" datatype="html">
+        <source>Logement ajouté</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.logement-modifie" datatype="html">
+        <source>Logement modifié</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.prix" datatype="html">
+        <source>Prix changé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.statut" datatype="html">
+        <source>Statut d&apos;un logement changé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.commission" datatype="html">
+        <source>Commission fixée</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.verification" datatype="html">
+        <source>Vérification d&apos;un logement</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.traduction" datatype="html">
+        <source>Traduction d&apos;un logement</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.photo-ajoutee" datatype="html">
+        <source>Photo ajoutée</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.photo-retiree" datatype="html">
+        <source>Photo retirée</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.photo-premiere" datatype="html">
+        <source>Photo principale changée</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.versement" datatype="html">
+        <source>Versement enregistré</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.taux-saisi" datatype="html">
+        <source>Taux saisi</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.taux-decide" datatype="html">
+        <source>Taux confirmé ou refusé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.whatsapp" datatype="html">
+        <source>Numéro WhatsApp changé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.operateur" datatype="html">
+        <source>Numéro marchand changé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.reservation" datatype="html">
+        <source>Réservation faite</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.paiement-declare" datatype="html">
+        <source>Paiement déclaré</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.annulation-client" datatype="html">
+        <source>Séjour annulé par le client</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.envoi" datatype="html">
+        <source>Logement envoyé pour vérification</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.dates-bloquees" datatype="html">
+        <source>Dates bloquées</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.action.dates-debloquees" datatype="html">
+        <source>Dates débloquées</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.detail.active" datatype="html">
+        <source>compte réactivé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="journal.detail.desactive" datatype="html">
+        <source>compte désactivé</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/actions-journal.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="gestion.libelles.brouillon" datatype="html">
         <source>Brouillon</source>
         <context-group purpose="location">
@@ -2796,333 +3417,347 @@
           <context context-type="linenumber">13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="api.compte-admin" datatype="html">
-        <source>Un compte admin change son mot de passe lui-même.</source>
+      <trans-unit id="api.soi-meme" datatype="html">
+        <source>Vous ne pouvez pas changer votre propre compte ici.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
           <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="api.dernier-admin" datatype="html">
+        <source>C&apos;est le dernier admin actif. Nommez d&apos;abord un autre admin.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="api.compte-invalide" datatype="html">
+        <source>Ce compte est incorrect.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.compte-introuvable" datatype="html">
         <source>Ce compte n&apos;existe pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.dates-invalides" datatype="html">
         <source>Choisissez une date d&apos;arrivée et une date de départ.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.dates-prises" datatype="html">
         <source>Une partie de ces dates est déjà prise.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.deja-decide" datatype="html">
         <source>Quelqu&apos;un a déjà traité cette demande.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">18</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.deja-fait" datatype="html">
         <source>Ce remboursement est déjà marqué comme fait.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.depart-avant-arrivee" datatype="html">
         <source>Le départ doit être après l&apos;arrivée.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.description-longue" datatype="html">
         <source>La description dépasse 2 000 caractères.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.equipement-inconnu" datatype="html">
         <source>Un équipement choisi n&apos;existe pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.erreur-interne" datatype="html">
         <source>Une erreur est survenue. Réessayez plus tard.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.exemple" datatype="html">
         <source>Une annonce d&apos;exemple ne peut pas être vérifiée.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.langue-invalide" datatype="html">
         <source>Choisissez l&apos;anglais ou le swahili.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.montant-change" datatype="html">
         <source>Le montant à verser a changé. Rechargez la page avant d&apos;enregistrer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.mot-de-passe-court" datatype="html">
         <source>Le mot de passe doit avoir au moins 8 caractères.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.motif-requis" datatype="html">
         <source>Écrivez le motif, le client le lira.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.nom-annonce-invalide" datatype="html">
         <source>Le nom doit avoir entre 3 et 80 caractères.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.nom-invalide" datatype="html">
         <source>Indiquez le nom complet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.non-connecte" datatype="html">
         <source>Connectez-vous pour continuer.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.numero-invalide" datatype="html">
         <source>Ce numéro marchand est incorrect.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.operateur-inconnu" datatype="html">
         <source>Choisissez l&apos;opérateur utilisé.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.page-invalide" datatype="html">
         <source>Le numéro de page est incorrect.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.paiement-introuvable" datatype="html">
         <source>Ce paiement n&apos;existe pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-illisible" datatype="html">
         <source>Cette photo ne peut pas être lue. Essayez une photo JPEG.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-lourde" datatype="html">
         <source>Cette photo est absente ou trop lourde.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-petite" datatype="html">
         <source>Cette photo est trop petite. Prenez-la avec l&apos;appareil photo du téléphone.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.photo-requise" datatype="html">
         <source>Ajoutez au moins une photo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.stockage-absent" datatype="html">
         <source>L&apos;envoi de photos n&apos;est pas encore configuré. Prévenez l&apos;équipe technique.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.piece-inconnue" datatype="html">
         <source>Choisissez la pièce montrée sur la photo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.prix-invalide" datatype="html">
         <source>Le prix d&apos;une nuit doit être entre 5 $ et 2 000 $.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.publication-incomplete" datatype="html">
         <source>Fixez la commission et vérifiez le logement avant de publier.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.quartier-inconnu" datatype="html">
         <source>Choisissez un quartier et un propriétaire de la liste.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reference-invalide" datatype="html">
         <source>Cette référence de transaction est incorrecte.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reference-utilisee" datatype="html">
         <source>Cette référence a déjà été utilisée.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.remarque-requise" datatype="html">
         <source>Écrivez ce que le propriétaire doit corriger.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.requete-invalide" datatype="html">
         <source>Les informations envoyées sont incorrectes.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.reservation-introuvable" datatype="html">
         <source>Cette réservation n&apos;existe pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="api.role-invalide" datatype="html">
-        <source>Choisissez propriétaire ou équipe.</source>
+      <trans-unit id="api.role-invalide-tous" datatype="html">
+        <source>Choisissez client, propriétaire, équipe ou admin.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.sejours-a-venir" datatype="html">
         <source>Des clients ont encore réservé ce logement.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.statut-impossible" datatype="html">
         <source>Cette annonce a changé entre-temps. Rechargez la page.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.suspendre-avant" datatype="html">
         <source>Suspendez l&apos;annonce avant de retirer le badge.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.taux-ecart" datatype="html">
         <source>Ce taux s&apos;écarte de plus de 5 % du dernier. Vérifiez-le, puis confirmez.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.taux-invalide" datatype="html">
         <source>Ce taux est incorrect. Écrivez le nombre de francs pour 1 dollar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.telephone-invalide" datatype="html">
         <source>Ce numéro de téléphone est incorrect.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.telephone-pris" datatype="html">
         <source>Un compte existe déjà avec ce numéro. Cherchez-le dans la liste.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.trop-de-photos" datatype="html">
         <source>Une annonce a 15 photos au maximum. Retirez-en une d&apos;abord.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.type-invalide" datatype="html">
         <source>Choisissez appartement ou maison.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="api.versement-introuvable" datatype="html">
         <source>Ce versement n&apos;existe pas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/gestion/messages-api.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="equipement.wifi" datatype="html">

@@ -195,3 +195,36 @@ export interface Compte {
   nom: string;
   telephone: string;
 }
+
+/** Un compte vu par l'admin (page Comptes). */
+export interface CompteGere extends Compte {
+  actif: boolean;
+  creeLe: string;
+  derniereConnexion: string | null;
+}
+
+export interface ListeComptes {
+  comptes: CompteGere[];
+  total: number;
+  page: number;
+  pages: number;
+}
+
+/** Une ligne du journal : auteur null pour une tentative de connexion sans compte reconnu. */
+export interface EntreeJournal {
+  id: string;
+  creeLe: string;
+  auteur: { id: string; nom: string; role: Compte['role'] } | null;
+  action: string;
+  statut: number;
+  cible: string | null;
+  detail: string;
+  ip: string;
+}
+
+export interface ListeJournal {
+  entrees: EntreeJournal[];
+  total: number;
+  page: number;
+  pages: number;
+}

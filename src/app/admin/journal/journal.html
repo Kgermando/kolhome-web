@@ -1,0 +1,79 @@
+<div class="page-gestion">
+  <div class="entete-page">
+    <h1 class="titre-1">
+      @if (compte()) {
+        <span i18n="@@admin.journal.titre-compte">Activité de {{ nom() || '…' }}</span>
+      } @else {
+        <span i18n="@@admin.journal.titre">Journal</span>
+      }
+    </h1>
+    @if (compte()) {
+      <a i18n="@@admin.journal.tout-voir" routerLink="/admin/journal">Tout le journal</a>
+    }
+  </div>
+  <p i18n="@@admin.journal.explication" class="doux">
+    Connexions et changements faits par chaque compte. Les simples consultations ne sont pas
+    notées.
+  </p>
+
+  <nav i18n-aria-label="@@admin.journal.filtrer" class="filtres" aria-label="Filtrer le journal">
+    @for (f of filtres; track f.valeur) {
+      <a
+        routerLink="."
+        [queryParams]="{ type: f.valeur || null, page: null }"
+        queryParamsHandling="merge"
+        [attr.aria-current]="(type() ?? '') === f.valeur ? 'page' : null"
+        >{{ f.libelle }}</a
+      >
+    }
+  </nav>
+
+  @if (liste.hasValue()) {
+    <ul class="cartes">
+      @for (e of liste.value().entrees; track e.id) {
+        <li class="carte" [class.refuse]="refuse(e)">
+          <p class="ligne">
+            <strong>{{ libelleAction(e.action) }}</strong>
+            @if (e.detail) {
+              <span class="detail">{{ detail(e) }}</span>
+            }
+            @if (refuse(e)) {
+              <span i18n="@@admin.journal.refuse" class="pastille-refus">Refusé</span>
+            }
+          </p>
+          <p class="petit">
+            @if (e.auteur; as a) {
+              <a
+                routerLink="/admin/journal"
+                [queryParams]="{ compte: a.id, nom: a.nom, page: null }"
+                >{{ a.nom }}</a
+              >
+              <span class="doux"> · {{ roles[a.role] }}</span>
+            } @else {
+              <span i18n="@@admin.journal.inconnu" class="doux">Compte non reconnu</span>
+            }
+          </p>
+          <p class="petit doux">
+            <time [attr.datetime]="e.creeLe">{{ e.creeLe | date: formatDate }}</time>
+            @if (e.ip) {
+              · <span i18n="@@admin.journal.adresse-ip">adresse IP {{ e.ip }}</span>
+            }
+            @if (lienCible(e); as l) {
+              ·
+              <a i18n="@@admin.journal.voir-objet" [routerLink]="l.chemin" [queryParams]="l.params ?? null"
+                >Voir l'objet</a
+              >
+            }
+          </p>
+        </li>
+      } @empty {
+        <li i18n="@@admin.journal.vide" class="doux">Rien dans le journal pour l'instant.</li>
+      }
+    </ul>
+    <app-pagination [page]="liste.value().page" [pages]="liste.value().pages" />
+  } @else if (liste.error(); as e) {
+    <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+  } @else {
+    <p i18n="@@admin.journal.chargement" role="status">Chargement…</p>
+  }
+</div>

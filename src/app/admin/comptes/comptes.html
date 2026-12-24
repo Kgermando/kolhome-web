@@ -1,5 +1,10 @@
 <div class="page-gestion">
-  <h1 i18n="@@admin.comptes.comptes" class="titre-1">Comptes</h1>
+  <div class="entete-page">
+    <h1 i18n="@@admin.comptes.comptes" class="titre-1">Comptes</h1>
+    <a i18n="@@admin.comptes.voir-journal" appBouton variante="contour" routerLink="/admin/journal"
+      >Voir le journal</a
+    >
+  </div>
 
   @if (provisoire(); as p) {
     <section class="note section" role="status">
@@ -25,6 +30,169 @@
   <p class="reussite" role="status">{{ action.message() }}</p>
   <p class="alerte" role="alert">{{ action.erreur() }}</p>
 
+  <section class="section" aria-labelledby="titre-liste">
+    <h2 i18n="@@admin.comptes.utilisateurs" id="titre-liste" class="titre-3">Utilisateurs</h2>
+    <nav
+      i18n-aria-label="@@admin.comptes.filtrer-role"
+      class="filtres"
+      aria-label="Filtrer par rôle"
+    >
+      @for (f of filtresRole; track f.valeur) {
+        <a
+          routerLink="."
+          [queryParams]="{ role: f.valeur || null, page: null }"
+          queryParamsHandling="merge"
+          [attr.aria-current]="(role() ?? '') === f.valeur ? 'page' : null"
+          >{{ f.libelle }}</a
+        >
+      }
+    </nav>
+    <nav
+      i18n-aria-label="@@admin.comptes.filtrer-statut"
+      class="filtres"
+      aria-label="Filtrer par statut"
+    >
+      @for (f of filtresStatut; track f.valeur) {
+        <a
+          routerLink="."
+          [queryParams]="{ statut: f.valeur || null, page: null }"
+          queryParamsHandling="merge"
+          [attr.aria-current]="(statut() ?? '') === f.valeur ? 'page' : null"
+          >{{ f.libelle }}</a
+        >
+      }
+    </nav>
+    <label i18n="@@admin.comptes.nom-ou-telephone" for="compte-recherche" class="sr-only"
+      >Nom ou téléphone</label
+    >
+    <input
+      i18n-placeholder="@@admin.comptes.nom-ou-telephone"
+      id="compte-recherche"
+      class="saisie"
+      type="search"
+      placeholder="Nom ou téléphone"
+      [value]="recherche() ?? ''"
+      (change)="chercher($event)"
+    />
+
+    @if (liste.hasValue()) {
+      <p class="petit doux" role="status">{{ texteTotal(liste.value().total) }}</p>
+      <ul class="cartes">
+        @for (c of liste.value().comptes; track c.id) {
+          <li class="carte" [class.desactive]="!c.actif">
+            <p class="identite">
+              <strong>{{ c.nom }}</strong>
+              <span class="pastille">{{ roles[c.role] }}</span>
+              @if (!c.actif) {
+                <span i18n="@@admin.comptes.desactive-court" class="pastille alerte-pastille"
+                  >Désactivé</span
+                >
+              }
+              @if (estMoi(c)) {
+                <span i18n="@@admin.comptes.vous" class="pastille">Vous</span>
+              }
+            </p>
+            <p class="petit">
+              <a [href]="'tel:' + c.telephone">{{ c.telephone }}</a>
+            </p>
+            <p class="petit doux">
+              <span i18n="@@admin.comptes.inscrit-le">Inscrit le {{ c.creeLe | date: 'longDate' }}</span>
+              ·
+              @if (c.derniereConnexion; as d) {
+                <span i18n="@@admin.comptes.derniere-connexion"
+                  >Dernière connexion : {{ d | date: formatDate }}</span
+                >
+              } @else {
+                <span i18n="@@admin.comptes.jamais-connecte">Pas encore de connexion</span>
+              }
+            </p>
+
+            @if (!estMoi(c)) {
+              <div class="gestion-role">
+                <label i18n="@@admin.comptes.role" [for]="'role-' + c.id">Rôle</label>
+                <select
+                  class="saisie"
+                  [id]="'role-' + c.id"
+                  [attr.aria-describedby]="'droits-' + c.id"
+                  [value]="roleChoisi(c)"
+                  (change)="choisirRole(c, $event)"
+                >
+                  @for (r of listeRoles; track r) {
+                    <option [value]="r" [selected]="r === roleChoisi(c)">{{ roles[r] }}</option>
+                  }
+                </select>
+                <p class="petit doux" [id]="'droits-' + c.id">{{ droits[roleChoisi(c)] }}</p>
+              </div>
+              <div class="actions">
+                @if (roleChoisi(c) !== c.role) {
+                  <app-confirmer
+                    i18n-libelle="@@admin.comptes.changer-role"
+                    i18n-oui="@@admin.comptes.changer-role"
+                    libelle="Changer le rôle"
+                    oui="Changer le rôle"
+                    variante="secondaire"
+                    [question]="questionRole(c)"
+                    [desactive]="action.enCours()"
+                    (valide)="changerRole(c)"
+                  />
+                }
+                @if (c.actif) {
+                  <app-confirmer
+                    i18n-libelle="@@admin.comptes.desactiver"
+                    i18n-oui="@@admin.comptes.desactiver"
+                    libelle="Désactiver"
+                    oui="Désactiver"
+                    [question]="questionActif(c)"
+                    [desactive]="action.enCours()"
+                    (valide)="changerActif(c)"
+                  />
+                } @else {
+                  <app-confirmer
+                    i18n-libelle="@@admin.comptes.reactiver"
+                    i18n-oui="@@admin.comptes.reactiver"
+                    libelle="Réactiver"
+                    oui="Réactiver"
+                    [question]="questionActif(c)"
+                    [desactive]="action.enCours()"
+                    (valide)="changerActif(c)"
+                  />
+                }
+                <app-confirmer
+                  i18n-libelle="@@admin.comptes.nouveau-mot-passe"
+                  i18n-oui="@@admin.comptes.creer"
+                  libelle="Nouveau mot de passe"
+                  oui="Créer"
+                  [question]="questionMotDePasse(c)"
+                  [desactive]="action.enCours()"
+                  (valide)="reinitialiser(c)"
+                />
+                <a
+                  i18n="@@admin.comptes.activite"
+                  appBouton
+                  variante="contour"
+                  routerLink="/admin/journal"
+                  [queryParams]="{ compte: c.id, nom: c.nom }"
+                  >Activité</a
+                >
+              </div>
+            } @else {
+              <p i18n="@@admin.comptes.votre-compte" class="petit doux">
+                Votre compte : changez votre mot de passe dans « Mon compte ».
+              </p>
+            }
+          </li>
+        } @empty {
+          <li i18n="@@admin.comptes.aucun-compte-trouve" class="doux">Aucun compte trouvé.</li>
+        }
+      </ul>
+      <app-pagination [page]="liste.value().page" [pages]="liste.value().pages" />
+    } @else if (liste.error(); as e) {
+      <p class="alerte" role="alert">{{ messageApi(e) }}</p>
+    } @else {
+      <p i18n="@@admin.comptes.chargement" role="status">Chargement…</p>
+    }
+  </section>
+
   <section class="section" aria-labelledby="titre-ajout">
     <h2 i18n="@@admin.comptes.ajouter-compte" id="titre-ajout" class="titre-3">
       Ajouter un compte
@@ -45,11 +213,14 @@
               >Équipe KolHome</span
             ></label
           >
+          <label
+            ><input type="radio" value="admin" [formField]="f.role" /><span
+              i18n="@@admin.comptes.role-admin"
+              >Admin</span
+            ></label
+          >
         </div>
-        <p i18n="@@admin.comptes.equipe-confirme-paiements-suit" class="petit doux">
-          L'équipe confirme les paiements, suit les séjours et vérifie les logements. Commissions,
-          publication, versements, comptes, taux et réglages restent à l'admin.
-        </p>
+        <p class="petit doux">{{ droits[f.role().value()] }}</p>
       </fieldset>
       <app-champ
         i18n-libelle="@@admin.comptes.nom-complet"
@@ -88,62 +259,5 @@
         Créer le compte
       </button>
     </form>
-  </section>
-
-  <section class="section" aria-labelledby="titre-liste">
-    <h2 i18n="@@admin.comptes.chercher-compte" id="titre-liste" class="titre-3">
-      Chercher un compte
-    </h2>
-    <label i18n="@@admin.comptes.nom-ou-telephone" for="compte-recherche" class="sr-only"
-      >Nom ou téléphone</label
-    >
-    <input
-      i18n-placeholder="@@admin.comptes.nom-ou-telephone"
-      id="compte-recherche"
-      class="saisie"
-      type="search"
-      placeholder="Nom ou téléphone"
-      (change)="chercher($event)"
-    />
-    @if (liste.hasValue()) {
-      <ul class="cartes">
-        @for (c of liste.value(); track c.id) {
-          <li class="carte">
-            <p>
-              <strong>{{ c.nom }}</strong> · {{ roles[c.role] }}
-            </p>
-            <p class="petit">
-              <a [href]="'tel:' + c.telephone">{{ c.telephone }}</a>
-            </p>
-            @if (c.role !== 'admin') {
-              <div class="actions">
-                <app-confirmer
-                  i18n-libelle="@@admin.comptes.nouveau-mot-passe"
-                  i18n-oui="@@admin.comptes.creer"
-                  libelle="Nouveau mot de passe"
-                  [question]="questionMotDePasse(c)"
-                  oui="Créer"
-                  (valide)="reinitialiser(c)"
-                />
-                @if (c.role === 'client') {
-                  <app-confirmer
-                    i18n-libelle="@@admin.comptes.rendre-proprietaire"
-                    i18n-oui="@@admin.comptes.rendre-proprietaire"
-                    libelle="Rendre propriétaire"
-                    [question]="questionProprietaire(c)"
-                    oui="Rendre propriétaire"
-                    (valide)="rendreProprietaire(c)"
-                  />
-                }
-              </div>
-            }
-          </li>
-        } @empty {
-          <li i18n="@@admin.comptes.aucun-compte-trouve" class="doux">Aucun compte trouvé.</li>
-        }
-      </ul>
-    } @else if (liste.error(); as e) {
-      <p class="alerte" role="alert">{{ messageApi(e) }}</p>
-    }
   </section>
 </div>

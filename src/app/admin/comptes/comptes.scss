@@ -30,3 +30,37 @@ input[type='radio'] {
   margin: 0;
   accent-color: var(--encre);
 }
+.section > .filtres + .filtres {
+  margin-top: calc(-1 * var(--espace-2));
+}
+.identite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+.pastille {
+  padding: 2px var(--espace-2);
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  color: var(--encre-douce);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.alerte-pastille {
+  border-color: var(--alerte);
+  color: var(--alerte);
+}
+.desactive {
+  background: var(--sable);
+}
+.gestion-role {
+  display: grid;
+  gap: var(--espace-1);
+  max-width: 28rem;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}

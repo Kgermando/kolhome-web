@@ -43,6 +43,9 @@ a {
 .contenu {
   min-width: 0;
 }
+li.large {
+  display: none;
+}
 
 // Grand écran : une colonne à gauche.
 @media (min-width: 960px) {
@@ -70,6 +73,9 @@ a {
   ul {
     grid-auto-flow: row;
     gap: var(--espace-1);
+  }
+  li.large {
+    display: block;
   }
   a {
     display: flex;

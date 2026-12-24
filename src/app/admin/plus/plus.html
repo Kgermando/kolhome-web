@@ -2,10 +2,13 @@
   <h1 i18n="@@admin.plus.plus" class="titre-1">Plus</h1>
   <ul class="menu">
     @if (admin()) {
-      <li i18n="@@admin.plus.comptes-proprietaires-equipe-mots">
+      <li i18n="@@admin.plus.comptes-roles">
         <a routerLink="/admin/comptes"
-          >Comptes<span>Propriétaires, équipe, mots de passe oubliés</span></a
+          >Comptes<span>Utilisateurs, rôles, désactivation, mots de passe oubliés</span></a
         >
+      </li>
+      <li i18n="@@admin.plus.journal">
+        <a routerLink="/admin/journal">Journal<span>Connexions et actions de chaque compte</span></a>
       </li>
       <li i18n="@@admin.plus.taux-change-taux-bcc">
         <a routerLink="/admin/taux">Taux de change<span>Taux BCC, saisie de secours</span></a>
