@@ -15,6 +15,14 @@
     </a>
     <nav class="liens" aria-label="Menu principal" i18n-aria-label="@@entete.menu">
       <a
+        routerLink="/"
+        routerLinkActive="actif"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        i18n="@@entete.lien-accueil"
+        >Accueil</a
+      >
+      <a
         class="large"
         routerLink="/logements"
         routerLinkActive="actif"
